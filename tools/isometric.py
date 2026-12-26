@@ -68,7 +68,8 @@ base_y = 92
 H = int(base_y + (max_col + 7) * TH / 2 + 56)
 origin_x = 30 + 6 * TW / 2
 
-DUR = 36  # snake loop seconds
+DUR = 28  # snake loop seconds
+PHASE = 0.45  # start mid-graph, in the dense cube area
 _path = []
 for _col in range(max_col + 1):
     _rows = range(7) if _col % 2 == 0 else range(6, -1, -1)
@@ -94,8 +95,11 @@ def cube(row, col, level, count):
     if level == 0:
         return base
     t = _index[(row, col)] / len(_path)
+    eat = (t - PHASE) % 1
+    start = "0" if t < PHASE else "1"
     anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-            f'keyTimes="0;{t:.4f};{min(t + 0.003, 1):.4f};0.99;1" values="1;1;0;0;1"/>')
+            f'keyTimes="0;{eat:.4f};{min(eat + 0.003, 1):.4f};0.99;1" '
+            f'values="{start};{start};0;0;{start}"/>')
     return (base + f'<g>{anim}<polygon points="{left}" fill="{left_c}"/>'
             f'<polygon points="{right}" fill="{right_c}"/>'
             f'<polygon points="{top}" fill="{top_c}"/></g>')
@@ -106,12 +110,12 @@ def snake():
     segs = ""
     colors = ["#f5f0ff", "#e9d5ff", "#c4b5fd", "#a78bfa", "#8b5cf6", "#7148d6", "#573da3"]
     for i, color in enumerate(colors):
-        w = 13 - i * 1.1
+        w = 17 - i * 1.4
         segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" '
-                 f'begin="{-i * DUR / len(_path) * 1.7:.2f}s" path="{motion}"/>'
+                 f'begin="{-PHASE * DUR - i * DUR / len(_path) * 1.7:.2f}s" path="{motion}"/>'
                  f'<polygon points="0,{-w/2:.1f} {w:.1f},0 0,{w/2:.1f} {-w:.1f},0" fill="{color}" '
                  f'stroke="#241b2e" stroke-width="0.7"/></g>')
-    segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" path="{motion}"/>'
+    segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" begin="{-PHASE * DUR:.2f}s" path="{motion}"/>'
              f'<circle cx="-2.5" cy="-2" r="1.5" fill="#241b2e"/>'
              f'<circle cx="2.5" cy="-2" r="1.5" fill="#241b2e"/></g>')
     return segs
