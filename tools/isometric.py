@@ -100,9 +100,9 @@ def cube(row, col, level, count):
     anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
             f'keyTimes="0;{eat:.4f};{min(eat + 0.003, 1):.4f};0.99;1" '
             f'values="{start};{start};0;0;{start}"/>')
-    return (base + f'<g>{anim}<polygon points="{left}" fill="{left_c}" stroke="#1c0a40" stroke-width="0.8"/>'
-            f'<polygon points="{right}" fill="{right_c}" stroke="#1c0a40" stroke-width="0.8"/>'
-            f'<polygon points="{top}" fill="{top_c}" stroke="#1c0a40" stroke-width="0.8"/></g>')
+    return (base + f'<g>{anim}<polygon points="{left}" fill="{left_c}"/>'
+            f'<polygon points="{right}" fill="{right_c}"/>'
+            f'<polygon points="{top}" fill="{top_c}"/></g>')
 
 def snake():
     motion = "M" + " L".join(f"{top_center(r, c)[0]:.1f},{top_center(r, c)[1] - 4:.1f}"
@@ -120,9 +120,9 @@ def snake():
         begin = -PHASE * DUR - i * DUR / len(_path) * 1.7
         segs += (
             f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" begin="{begin:.2f}s" path="{motion}"/>'
-            f'<polygon points="{-w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} 0,{th:.1f} {-w/2:.1f},{th/2:.1f}" fill="{left_c}" stroke="#1c0a40" stroke-width="0.8"/>'
-            f'<polygon points="{w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} 0,{th:.1f} {w/2:.1f},{th/2:.1f}" fill="{right_c}" stroke="#1c0a40" stroke-width="0.8"/>'
-            f'<polygon points="0,{-ch:.1f} {w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} {-w/2:.1f},{-ch+th/2:.1f}" fill="{top_c}" stroke="#1c0a40" stroke-width="0.8"/>'
+            f'<polygon points="{-w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} 0,{th:.1f} {-w/2:.1f},{th/2:.1f}" fill="{left_c}"/>'
+            f'<polygon points="{w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} 0,{th:.1f} {w/2:.1f},{th/2:.1f}" fill="{right_c}"/>'
+            f'<polygon points="0,{-ch:.1f} {w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} {-w/2:.1f},{-ch+th/2:.1f}" fill="{top_c}"/>'
             f'</g>')
     # eyes on the head cube top face + tongue
     segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" begin="{-PHASE * DUR:.2f}s" path="{motion}"/>'
@@ -140,7 +140,7 @@ legend = ""
 for i, level in enumerate(range(5)):
     x = W - 150 + i * 24
     top_c, _, _ = SHADES[level]
-    legend += f'<polygon points="{x},{H-24} {x+8},{H-20} {x},{H-16} {x-8},{H-20}" fill="{top_c}" stroke="#1c0a40" stroke-width="0.8"/>'
+    legend += f'<polygon points="{x},{H-24} {x+8},{H-20} {x},{H-16} {x-8},{H-20}" fill="{top_c}"/>'
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="'Segoe UI', Ubuntu, sans-serif">
 <text x="28" y="36" fill="{ACCENT}" font-size="19" font-weight="700">{USER} Contributions</text>
