@@ -25,16 +25,25 @@ export default {
     const TW=15, TH=7.5, W=Math.floor((maxCol+7)*TW/2+60), baseY=92;
     const H=Math.floor(baseY+(maxCol+7)*TH/2+56), ox=30+6*TW/2;
     const ease=t=>{const u=t-1;return 1+2.2*u**3+1.2*u**2;};
+    const BASE={1:"#8f6fe0",2:"#b79ced",3:"#d3b8fa",4:"#f5eaff"};
+    const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);
+      const c=v=>Math.round(Math.min(255,v*f)).toString(16).padStart(2,"0");
+      return "#"+c(n>>16)+c(n>>8&255)+c(n&255);};
+    const L=[-0.45,-0.35,0.82], norm=v=>{const m=Math.hypot(...v);return v.map(x=>x/m);};
+    const lam=n=>0.28+0.72*Math.max(0,norm(n).reduce((a,v,i)=>a+v*norm(L)[i],0));
     let polys="";
     for (const c of list.sort((a,b)=>(a.row+a.col)-(b.row+b.col)||a.col-b.col)) {
       const x=ox+(c.col-c.row)*TW/2, y=baseY+(c.col+c.row)*TH/2;
       polys+=`<polygon points="${x},${y} ${x+TW/2},${y+TH/2} ${x},${y+TH} ${x-TW/2},${y+TH/2}" fill="${SHADES[0][0]}"/>`;
       if (!c.level) continue;
-      const h=6+54*Math.sqrt(c.count/maxCount), [tc,lc,rc]=SHADES[c.level];
+      const h=6+54*Math.sqrt(c.count/maxCount), base=BASE[c.level];
+      const tc=shade(base,lam([0,0,1])), lc=shade(base,lam([-1,0.5,0])), rc=shade(base,lam([0.5,-1,0]));
       const pts=f=>{const hh=2+(h-2)*f;return {
         top:`${x},${(y-hh).toFixed(1)} ${x+TW/2},${(y-hh+TH/2).toFixed(1)} ${x},${(y-hh+TH).toFixed(1)} ${x-TW/2},${(y-hh+TH/2).toFixed(1)}`,
         left:`${x-TW/2},${(y-hh+TH/2).toFixed(1)} ${x},${(y-hh+TH).toFixed(1)} ${x},${y+TH} ${x-TW/2},${y+TH/2}`,
         right:`${x+TW/2},${(y-hh+TH/2).toFixed(1)} ${x},${(y-hh+TH).toFixed(1)} ${x},${y+TH} ${x+TW/2},${y+TH/2}`};};
+      const sx=h*0.55, sy=h*0.28;
+      polys+=`<polygon points="${x-TW/2+sx},${y+TH/2+sy} ${x+sx},${y+TH+sy} ${x+TW/2+sx},${y+TH/2+sy} ${x+TW/2},${y+TH/2} ${x},${y+TH} ${x-TW/2},${y+TH/2}" fill="#1e1038" opacity="0.30"/>`;
       const begin=(c.col*0.03+c.row*0.01).toFixed(2);
       const rise=face=>`<animate attributeName="points" dur="1.2s" begin="${begin}s" fill="freeze" keyTimes="0;0.35;0.7;1" values="${[0,0.35,0.7,1].map(t=>pts(Math.max(ease(t),0.01))[face]).join(";")}"/>`;
       polys+=`<polygon points="${pts(0.01).left}" fill="${lc}" stroke="#3d2878" stroke-width="0.005" stroke-linejoin="round">${rise("left")}</polygon>`
