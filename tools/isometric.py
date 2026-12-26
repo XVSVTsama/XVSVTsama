@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Generate assets/contributions.svg: isometric 3D contribution graph, purple.
+Data: github.com/users/<user>/contributions (public) + GitHub API for totals.
+"""
+import json, math, os, pathlib, re, urllib.request
+
+USER = "XVSVTsama"
+ACCENT = "#8b5cf6"
+MUTED = "#9a8fb5"
+# level -> (top, left, right)
+SHADES = {
+    0: ("#3a3348", "#2c2638", "#241e30"),
+    1: ("#6d4fc2", "#573da3", "#463284"),
+    2: ("#8b5cf6", "#7148d6", "#5b3ab0"),
+    3: ("#a78bfa", "#8b5cf6", "#7148d6"),
+    4: ("#c4b5fd", "#a78bfa", "#8b5cf6"),
+}
+
+def fetch(url, headers=None):
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+def api(path):
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-stats-card"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    return json.loads(fetch(f"https://api.github.com{path}", headers))
+
+html = fetch(f"https://github.com/users/{USER}/contributions")
+cells = {}
+for m in re.finditer(r'data-date="([\d-]+)" id="contribution-day-component-(\d+)-(\d+)" data-level="(\d)"', html):
+    date, row, col, level = m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4))
+    cells[(row, col)] = {"date": date, "level": level, "count": 0}
+for m in re.finditer(r'for="contribution-day-component-(\d+)-(\d+)"[^>]*>([^<]*)</tool-tip>', html):
+    row, col, text = int(m.group(1)), int(m.group(2)), m.group(3)
+    cm = re.match(r"(\d+) contribution", text)
+    if (row, col) in cells and cm:
+        cells[(row, col)]["count"] = int(cm.group(1))
+assert len(cells) > 300, f"only {len(cells)} cells parsed"
+total = sum(c["count"] for c in cells.values())
+max_count = max(c["count"] for c in cells.values()) or 1
+
+user = api(f"/users/{USER}")
+repos = api(f"/users/{USER}/repos?per_page=100&type=owner")
+stars = sum(r["stargazers_count"] for r in repos if not r["fork"])
+
+TW, TH = 15.0, 7.5          # tile width / height (2:1 isometric)
+max_col = max(c for _, c in cells)
+W = int((max_col + 7) * TW / 2 + 60)
+base_y = 92
+H = int(base_y + (max_col + 7) * TH / 2 + 56)
+origin_x = 30 + 6 * TW / 2
+
+def cube(row, col, level, count):
+    x = origin_x + (col - row) * TW / 2
+    y = base_y + (col + row) * TH / 2
+    h = 2 if level == 0 else 6 + 54 * math.sqrt(count / max_count)
+    top_c, left_c, right_c = SHADES[level]
+    top = f"{x},{y-h} {x+TW/2},{y-h+TH/2} {x},{y-h+TH} {x-TW/2},{y-h+TH/2}"
+    left = f"{x-TW/2},{y-h+TH/2} {x},{y-h+TH} {x},{y+TH} {x-TW/2},{y+TH/2}"
+    right = f"{x+TW/2},{y-h+TH/2} {x},{y-h+TH} {x},{y+TH} {x+TW/2},{y+TH/2}"
+    return (f'<polygon points="{left}" fill="{left_c}"/>'
+            f'<polygon points="{right}" fill="{right_c}"/>'
+            f'<polygon points="{top}" fill="{top_c}"/>')
+
+# painter's order: back (small col+row) first
+polys = "".join(cube(r, c, cells[(r, c)]["level"], cells[(r, c)]["count"])
+                for r, c in sorted(cells, key=lambda k: (k[0] + k[1], k[1])))
+
+legend = ""
+for i, level in enumerate(range(5)):
+    x = W - 150 + i * 24
+    top_c, _, _ = SHADES[level]
+    legend += f'<polygon points="{x},{H-24} {x+8},{H-20} {x},{H-16} {x-8},{H-20}" fill="{top_c}"/>'
+
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="'Segoe UI', Ubuntu, sans-serif">
+<text x="28" y="36" fill="{ACCENT}" font-size="19" font-weight="700">{USER} Contributions</text>
+<text x="28" y="60" fill="{MUTED}" font-size="13">{total} contributions in the last year · {user["public_repos"]} public repos · {user["followers"]} followers · {stars} stars</text>
+{polys}
+<text x="{W-178}" y="{H-16}" fill="{MUTED}" font-size="11">Less</text>
+{legend}
+<text x="{W-24}" y="{H-16}" fill="{MUTED}" font-size="11">More</text>
+</svg>
+'''
+path = pathlib.Path(__file__).resolve().parent.parent / "assets" / "contributions.svg"
+path.write_text(svg, encoding="utf-8")
+print(f"wrote {path}: {W}x{H}, cells={len(cells)}, total={total}, max_day={max_count}")

@@ -34,6 +34,6 @@ Maintaining mihomo configs and rule sets, writing trilingual Concord documentati
 
 <div align="center">
 
-![GitHub stats](assets/stats.svg)
+![Isometric contributions](assets/contributions.svg)
 
 </div>

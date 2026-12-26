@@ -34,6 +34,6 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 
 <div align="center">
 
-![GitHub stats](assets/stats.svg)
+![Isometric contributions](assets/contributions.svg)
 
 </div>

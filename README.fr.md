@@ -34,6 +34,6 @@ Maintenance de configurations et de jeux de règles mihomo, rédaction de la doc
 
 <div align="center">
 
-![GitHub stats](assets/stats.svg)
+![Isometric contributions](assets/contributions.svg)
 
 </div>

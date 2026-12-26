@@ -34,6 +34,6 @@ Manutenzione di configurazioni e set di regole mihomo, documentazione trilingue 
 
 <div align="center">
 
-![GitHub stats](assets/stats.svg)
+![Isometric contributions](assets/contributions.svg)
 
 </div>
