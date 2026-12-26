@@ -28,12 +28,18 @@ while True:
     data = graphql('{ repository(owner: "XVSVTsama", name: "XVSVT-Clash-Config") '
                    f'{{ stargazers(first: 100{after}) {{ pageInfo {{ hasNextPage endCursor }} '
                    'edges { starredAt } } } }')
+    if "data" not in data or not data["data"].get("repository"):
+        print("graphql error:", data.get("errors"))
+        break
     page = data["data"]["repository"]["stargazers"]
     times += [datetime.fromisoformat(e["starredAt"].replace("Z", "+00:00")) for e in page["edges"]]
     if not page["pageInfo"]["hasNextPage"]:
         break
     cursor = page["pageInfo"]["endCursor"]
 times.sort()
+if not times:
+    print("no star data (token scope?), keeping existing svg")
+    raise SystemExit(0)
 assert times
 t0, t1 = times[0], max(times[-1], datetime.now(timezone.utc))
 W, H, L, R, T, B = 640, 240, 44, 20, 52, 34

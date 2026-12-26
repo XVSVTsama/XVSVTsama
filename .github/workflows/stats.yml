@@ -17,10 +17,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 tools/isometric.py
-          python3 tools/snake.py
-          python3 tools/lang_towers.py
-          python3 tools/star_history.py
+          python3 tools/isometric.py || echo "::warning::isometric failed"
+          python3 tools/snake.py || echo "::warning::snake failed"
+          python3 tools/lang_towers.py || echo "::warning::lang towers failed"
+          python3 tools/star_history.py || echo "::warning::star history failed"
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
