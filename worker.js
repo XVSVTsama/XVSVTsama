@@ -1,5 +1,5 @@
-const SHADES = {0:["#4c4464","#3d3654","#322b47"],1:["#9d7bea","#6d4fc2","#5b3ea8"],
-2:["#b79ced","#8463d6","#6d4fc2"],3:["#cdb4f6","#9d7bea","#8463d6"],4:["#e3d4fb","#cdb4f6","#9d7bea"]};
+const SHADES = {0:["#4c4464","#3d3654","#322b47"],1:["#7c5cd6","#6547b8","#4e3494"],
+2:["#9d7bea","#8463d6","#6d4fc2"],3:["#c4a6f5","#a985e8","#8f68d8"],4:["#eedcff","#d8bcff","#bd94f5"]};
 export default {
   async fetch(request) {
     if (new URL(request.url).pathname === "/stars") {
