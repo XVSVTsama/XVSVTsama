@@ -32,7 +32,7 @@ Manutenzione di configurazioni e set di regole mihomo, documentazione trilingue 
 
 <div align="center">
 
-![Isometric contributions](assets/contributions-da6c8b83.svg)
+![Isometric contributions](assets/contributions-9ab0f77d.svg)
 
 ![Typing](assets/typing.svg)
 

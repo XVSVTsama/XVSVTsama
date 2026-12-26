@@ -81,22 +81,51 @@ def _score(cell, heading, eaten_at, step):
     density = sum(_height((cell[0] + dr, cell[1] + dc))
                   for dr in (-1, 0, 1) for dc in (-2, -1, 0, 1, 2))
     fresh = 0 if step - eaten_at.get(cell, -999) > 90 else -400
-    return _height(cell) * 3 + density + fresh
+    return _height(cell) ** 2 / 4 + _height(cell) * 8 + density * 0.4 + fresh
 _path = [(3, 20)]
 _heading = (0, 1)
 _eaten = {(3, 20): 0}
 for _step in range(1, 420):
-    _r, _c = _path[-1]
-    _options = []
-    for _d in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
-        if _d == (-_heading[0], -_heading[1]):
-            continue  # never 180-degree turn
-        _cell = (_r + _d[0], _c + _d[1])
-        _body = _path[-5:]
-        _penalty = -1000 if _cell in _body else 0
-        _options.append((_score(_cell, _d, _eaten, _step) + _penalty, _d, _cell))
-    _options.sort(reverse=True)
-    _, _heading, _next = _options[0]
+    # full-graph analysis: score every cell, pick the best target
+    _target, _best = None, -1e18
+    for _cell in cells:
+        if _step - _eaten.get(_cell, -999) <= 70:
+            continue
+        _density = sum(_height((_cell[0] + dr, _cell[1] + dc))
+                       for dr in (-1, 0, 1) for dc in (-2, -1, 0, 1, 2))
+        _value = _height(_cell) ** 2 / 4 + _height(_cell) * 8 + _density * 0.4
+        _dist = abs(_cell[0] - _path[-1][0]) + abs(_cell[1] - _path[-1][1])
+        _value -= _dist * 2
+        if _value > _best:
+            _best, _target = _value, _cell
+    # BFS to target, first step cannot reverse heading or hit body
+    from collections import deque
+    _start = _path[-1]
+    _queue = deque([(_start, _heading, None)])
+    _seen = {(_start, _heading)}
+    _first = None
+    while _queue:
+        _cell, _head, _fst = _queue.popleft()
+        if _cell == _target and _fst is not None:
+            _first = _fst
+            break
+        for _d in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+            if _d == (-_head[0], -_head[1]):
+                continue
+            _nxt = (_cell[0] + _d[0], _cell[1] + _d[1])
+            if _nxt not in cells or (_nxt, _d) in _seen:
+                continue
+            if _fst is None and _nxt in _path[-5:]:
+                continue
+            _seen.add((_nxt, _d))
+            _queue.append((_nxt, _d, _fst or _d))
+    if _first is None:  # fallback: any non-reversing step
+        for _d in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+            if _d != (-_heading[0], -_heading[1]) and (_path[-1][0] + _d[0], _path[-1][1] + _d[1]) in cells:
+                _first = _d
+                break
+    _heading = _first
+    _next = (_path[-1][0] + _first[0], _path[-1][1] + _first[1])
     _path.append(_next)
     _eaten[_next] = _step
 _indices = {}
