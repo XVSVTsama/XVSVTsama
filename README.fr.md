@@ -5,7 +5,7 @@
 Salut, je suis XVSVT. J'aime que les choses soient bien faites et je préfère les construire moi-même plutôt que de me contenter d'à peu près.
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
-[![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)
+[![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=abonn%C3%A9s&color=informational)](https://github.com/XVSVTsama?tab=followers)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Italiano](README.it.md)
 
@@ -32,12 +32,12 @@ Salut, je suis XVSVT. J'aime que les choses soient bien faites et je préfère l
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=05547495&lang=fr" width="100%" alt="Isometric contributions">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=05547495&lang=fr" width="100%" alt="Contributions isométriques">
 
 
-<img src="assets/lang-towers-84709bdd.svg" width="100%" alt="Language towers">
+<img src="assets/lang-towers-84709bdd.svg" width="100%" alt="Tours de langages">
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=05547495" width="100%" alt="Star History Chart"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=05547495" width="100%" alt="Graphique d'historique des étoiles"></a>
 
 
 </div>

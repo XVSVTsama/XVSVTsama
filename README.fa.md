@@ -5,7 +5,7 @@
 سلام، من XVSVT هستم. دوست دارم کارها درست انجام شود و ترجیح می‌دهم خودم بسازم تا به «تقریباً درست» رضایت دهم.
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
-[![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)
+[![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=%D8%AF%D9%86%D8%A8%D8%A7%D9%84%E2%80%8C%DA%A9%D9%86%D9%86%D8%AF%DA%AF%D8%A7%D9%86&color=informational)](https://github.com/XVSVTsama?tab=followers)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Italiano](README.it.md)
 
@@ -32,12 +32,12 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=05547495&lang=fa" width="100%" alt="Isometric contributions">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=05547495&lang=fa" width="100%" alt="مشارکت‌های ایزومتریک">
 
 
-<img src="assets/lang-towers-3d8bec75.svg" width="100%" alt="Language towers">
+<img src="assets/lang-towers-3d8bec75.svg" width="100%" alt="برج‌های زبان">
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=05547495" width="100%" alt="Star History Chart"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=05547495" width="100%" alt="نمودار تاریخچهٔ ستاره‌ها"></a>
 
 
 </div>
