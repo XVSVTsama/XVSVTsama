@@ -71,14 +71,20 @@ origin_x = 30 + 6 * TW / 2
 DUR = 28  # snake loop seconds
 PHASE = 0.45  # start mid-graph, in the dense cube area
 _path = []
-for _col in range(max_col + 1):
-    _rows = range(7) if _col % 2 == 0 else range(6, -1, -1)
-    _path += [(r, _col) for r in _rows if (r, _col) in cells]
+for _row in range(7):
+    _cols = range(max_col + 1) if _row % 2 == 0 else range(max_col, -1, -1)
+    _path += [(_row, c) for c in _cols if (_row, c) in cells]
 _index = {p: i for i, p in enumerate(_path)}
 
 def top_center(row, col):
-    c = cells[(row, col)]
-    h = 2 if c["level"] == 0 else 6 + 54 * math.sqrt(c["count"] / max_count)
+    # smoothed hover height: average cube height of neighbours, halved
+    hs = []
+    for dr in (-1, 0, 1):
+        for dc in (-2, -1, 0, 1, 2):
+            n = cells.get((row + dr, col + dc))
+            if n:
+                hs.append(2 if n["level"] == 0 else 6 + 54 * math.sqrt(n["count"] / max_count))
+    h = (sum(hs) / len(hs)) * 0.55 + 8
     return (origin_x + (col - row) * TW / 2,
             base_y + (col + row) * TH / 2 - h + TH / 2)
 
