@@ -35,7 +35,7 @@ Salut, je suis XVSVT. J'aime que les choses soient bien faites et je préfère l
 <img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=05547495&lang=fr" width="100%" alt="Isometric contributions">
 
 
-<img src="assets/lang-towers-3b42d1e0.svg" width="100%" alt="Language towers">
+<img src="assets/lang-towers-84709bdd.svg" width="100%" alt="Language towers">
 
 <a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=05547495" width="100%" alt="Star History Chart"></a>
 
