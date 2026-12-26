@@ -10,6 +10,12 @@ Hi, I'm XVSVT, a sophomore in software engineering. I like things done properly 
 
 </div>
 
+<div align="center">
+
+<img src="assets/music-collage-cebc5768.jpg" width="70%" alt="Music">
+
+</div>
+
 ## Projects
 
 |  |  |

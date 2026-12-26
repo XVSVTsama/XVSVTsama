@@ -10,6 +10,12 @@ Salut, je suis XVSVT, en deuxième année de génie logiciel. J'aime que les cho
 
 </div>
 
+<div align="center">
+
+<img src="assets/music-collage-cebc5768.jpg" width="70%" alt="Music">
+
+</div>
+
 ## Projets
 
 |  |  |

@@ -10,6 +10,12 @@
 
 </div>
 
+<div align="center">
+
+<img src="assets/music-collage-cebc5768.jpg" width="70%" alt="Music">
+
+</div>
+
 ## 项目
 
 |  |  |

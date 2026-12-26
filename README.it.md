@@ -10,6 +10,12 @@ Ciao, sono XVSVT, al secondo anno di ingegneria del software. Mi piace fare le c
 
 </div>
 
+<div align="center">
+
+<img src="assets/music-collage-cebc5768.jpg" width="70%" alt="Music">
+
+</div>
+
 ## Progetti
 
 |  |  |
