@@ -82,10 +82,11 @@ def _score(cell, heading, eaten_at, step):
                   for dr in (-1, 0, 1) for dc in (-2, -1, 0, 1, 2))
     fresh = 0 if step - eaten_at.get(cell, -999) > 90 else -400
     return _height(cell) ** 2 / 4 + _height(cell) * 8 + density * 0.4 + fresh
-_path = [(3, 20)]
-_heading = (0, 1)
-_eaten = {(3, 20): 0}
-_states = {((3, 20), _heading)}
+_start_cell = (0, max_col)  # first snake: top-right corner, deterministic fate
+_path = [_start_cell]
+_heading = (1, 0)
+_eaten = {_start_cell: 0}
+_states = {(_start_cell, _heading)}
 _breaks = 0
 _cuboids = {c for c in cells if cells[c]["level"] > 0}
 _present = set(_cuboids)
@@ -223,10 +224,7 @@ def snake_overlay(row, col, x, y):
     for face_i, points in enumerate([left, right, top]):
         order = [1, 2, 0][face_i]
         colors = ";".join(sh[order] for sh in SNAKE_SHADES)
-        faces += (f'<polygon points="{points}" fill="{SNAKE_SHADES[0][order]}">'
-                  f'<animate attributeName="fill" dur="{DUR}s" repeatCount="indefinite" '
-                  f'begin="{-t_head * DUR:.2f}s" keyTimes="0;0.2;0.4;0.6;0.8;1" '
-                  f'values="{colors};{SNAKE_SHADES[-1][order]}"/></polygon>')
+        faces += f'<polygon points="{points}" fill="{SNAKE_SHADES[0][order]}"/>' 
     eyes = ""
     for i in idxs:
         nxt = _path[(i + 1) % n]

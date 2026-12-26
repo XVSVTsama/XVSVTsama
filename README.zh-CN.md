@@ -32,7 +32,7 @@
 
 <div align="center">
 
-![Isometric contributions](assets/contributions-zh-CN-42d75a59.svg)
+![Isometric contributions](assets/contributions-zh-CN-dcbb7d16.svg)
 
 ![Typing](assets/typing.svg)
 
