@@ -153,6 +153,7 @@ _indices = {}
 for _i, _p in enumerate(_path):
     _indices.setdefault(_p, []).append(_i)
 _index = {p: v[0] for p, v in _indices.items()}
+_layer = {}
 
 def top_center(row, col):
     # smoothed hover height: average cube height of neighbours, halved
@@ -238,12 +239,13 @@ def cube(row, col, level, count):
     base = (f'<polygon points="{x},{y} {x+TW/2},{y+TH/2} {x},{y+TH} {x-TW/2},{y+TH/2}" '
             f'fill="{SHADES[0][0]}"/>')
     if (row, col) not in _index:
+        _extra = _layer.get((row, col), "")
         if level == 0:
-            return base
+            return base + _extra
         return (base + f'<polygon points="{left}" fill="{left_c}"/>'
                 f'<polygon points="{right}" fill="{right_c}"/>'
-                f'<polygon points="{top}" fill="{top_c}"/>')
-    snake_cube = snake_overlay(row, col, x, y)
+                f'<polygon points="{top}" fill="{top_c}"/>' + _extra)
+    snake_cube = snake_overlay(row, col, x, y) + _layer.get((row, col), "")
     if level == 0:
         return base + snake_cube
     RESTORE_FRAC = 0.16
@@ -292,8 +294,6 @@ def cube(row, col, level, count):
             f'<polygon points="{top}" fill="{top_c}">{rise("top")}</polygon>'
             f'</g>' + snake_cube)
 
-polys = "".join(cube(r, c, cells[(r, c)]["level"], cells[(r, c)]["count"])
-                for r, c in sorted(cells, key=lambda k: (k[0] + k[1], k[1])))
 
 # --- reproduction: eggs at eaten-length thresholds, hatch into baby snakes (max 3) ---
 def _cell_xy(cell):
@@ -301,6 +301,7 @@ def _cell_xy(cell):
             base_y + (cell[1] + cell[0]) * TH / 2)
 eggs = ""
 _egg_cells = set()
+_layer = {}  # cell -> svg, same 3D layer as cuboids
 for _birth in (140, 280):
     if _birth < len(_path):
         _tail = _path[max(_birth - 5, 0)]  # egg drops from the tail
@@ -311,7 +312,7 @@ for _birth in (140, 280):
         _ex, _ey = _cell_xy(_tail)
         _t0, _t1 = _birth / len(_path) * 0.72, (_birth + 26) / len(_path) * 0.72
         _w, _th, _ch = TW * 0.92, TW * 0.46, TW * 0.46
-        eggs += (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+        _layer[_tail] = _layer.get(_tail, '') + (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
                  f'keyTimes="0;{_t0:.4f};{min(_t0+0.002,1):.4f};{_t1:.4f};{min(_t1+0.002,1):.4f};1" values="0;0;1;1;0;0"/>'
                  f'<polygon points="{_ex-_w/2},{_ey-_ch+_th/2} {_ex},{_ey-_ch+_th} {_ex},{_ey+_th} {_ex-_w/2},{_ey+_th/2}" fill="#f5d0fe"/>'
                  f'<polygon points="{_ex+_w/2},{_ey-_ch+_th/2} {_ex},{_ey-_ch+_th} {_ex},{_ey+_th} {_ex+_w/2},{_ey+_th/2}" fill="#e879f9"/>'
@@ -333,11 +334,13 @@ for _birth, _lag in ((166, 70), (306, 140)):
         _t0 = _i / len(_path) * 0.72
         _t1 = min((_i + BODY) / len(_path) * 0.72, 0.80)
         _top_c, _left_c, _right_c = SNAKE_SHADES[1]
-        babies += (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+        _layer[_cell] = _layer.get(_cell, '') + (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
                    f'keyTimes="0;{_t0:.4f};{min(_t0+0.001,1):.4f};{_t1:.4f};{min(_t1+0.001,1):.4f};1" values="0;0;1;1;0;0"/>'
                    f'<polygon points="{_x-_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x},{_y+_th} {_x-_w/2},{_y+_th/2}" fill="{_left_c}"/>'
                    f'<polygon points="{_x+_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x},{_y+_th} {_x+_w/2},{_y+_th/2}" fill="{_right_c}"/>'
                    f'<polygon points="{_x},{_y-_ch} {_x+_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x-_w/2},{_y-_ch+_th/2}" fill="{_top_c}"/></g>')
+polys = "".join(cube(r, c, cells[(r, c)]["level"], cells[(r, c)]["count"])
+                for r, c in sorted(cells, key=lambda k: (k[0] + k[1], k[1])))
 # --- endgame: freeze, fade, angel XVSVT descends, meteors, restore, angel leaves ---
 endgame_template = """
 <g opacity="0">
@@ -426,7 +429,7 @@ for _readme, angel_text in ANGEL.items():
 <text x="28" y="36" fill="{ACCENT}" font-size="19" font-weight="700">{USER} Contributions</text>
 <text x="28" y="60" fill="{MUTED}" font-size="13">{(SEASON[0] + " · ") if SEASON else ""}{total} contributions in the last year · {user["public_repos"]} public repos · {user["followers"]} followers · {stars} stars</text>
 {polys}
-{eggs}{babies}{endgame}
+{endgame}
 <text x="{W-178}" y="{H-16}" fill="{MUTED}" font-size="11">Less</text>
 {legend}
 <text x="{W-24}" y="{H-16}" fill="{MUTED}" font-size="11">More</text>
