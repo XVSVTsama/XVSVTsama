@@ -12,7 +12,7 @@ XVSVT입니다. 소프트웨어공학 2학년. 할 거면 제대로, 대충 맞�
 
 <div align="center">
 
-<img src="assets/music-collage-850ac11d.webp" width="100%" alt="Music">
+<img src="assets/music-collage-3c262899.webp" width="100%" alt="Music">
 
 </div>
 
