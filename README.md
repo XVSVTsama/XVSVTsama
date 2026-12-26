@@ -32,7 +32,9 @@ Hi, I'm XVSVT. I like things done properly and would rather build it myself than
 
 <div align="center">
 
-<img src="assets/lang-towers-447fe104.svg" width="30%" alt="Language towers"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=en" width="68%" alt="Isometric contributions">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=en" width="100%" alt="Isometric contributions">
+
+<img src="assets/lang-towers-447fe104.svg" width="100%" alt="Language towers">
 
 
 
