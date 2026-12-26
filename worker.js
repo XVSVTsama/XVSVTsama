@@ -59,11 +59,24 @@ export default {
             +`<polygon points="${pts(0.01).top}" fill="${tc}" stroke="#3d2878" stroke-width="0.005" stroke-linejoin="round">${rise("top")}</polygon>`
 ;
     }
-    const LANGS=[["Python",47.16,"#ffd343"],["JavaScript",36.08,"#f7df1e"],["HTML",7.65,"#e34c26"],["CSS",5.91,"#8b5cf6"],["Rust",2.86,"#dea584"],["Shell",0.34,"#89e051"]];
+    const COLORS={Python:"#ffd343",JavaScript:"#f7df1e",HTML:"#e34c26",CSS:"#8b5cf6",Rust:"#dea584",Shell:"#89e051",Kotlin:"#7f52ff",Go:"#00add8",TypeScript:"#3178c6"};
+    let LANGS=[];
+    try {
+      const repos=await (await fetch("https://api.github.com/users/XVSVTsama/repos?per_page=100",{headers:{"User-Agent":"xvsvt-worker"}})).json();
+      const totals={};
+      await Promise.all(repos.filter(r=>!r.fork).map(async r=>{
+        const langs=await (await fetch(r.languages_url,{headers:{"User-Agent":"xvsvt-worker"}})).json();
+        for (const [k,v] of Object.entries(langs)) totals[k]=(totals[k]||0)+v;
+      }));
+      const sorted=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,6);
+      const total=sorted.reduce((a,[,v])=>a+v,0);
+      LANGS=sorted.map(([name,v])=>[name,v/total*100,COLORS[name]||"#8b5cf6"]);
+    } catch {}
+    if (!LANGS.length) LANGS=[["Python",47.16,"#ffd343"]];
     const LT={en:"Language Towers","zh-CN":"语言塔","zh-TW":"語言塔",ja:"言語タワー",ru:"Языковые башни",fa:"برج‌های زبان",ko:"언어 타워",fr:"Tours de langages",it:"Torri dei linguaggi"};
     let towers=`<text x="28" y="${H-190}" fill="#8b5cf6" font-size="15" font-weight="700">${LT[lang]||LT.en}</text>`;
     LANGS.forEach(([name,pct,color],i)=>{
-      const cx=58+i*52, h=86*pct/47.16, tw=28, th=14, y=H-58;
+      const cx=58+i*52, h=86*pct/LANGS[0][1], tw=28, th=14, y=H-58;
       const pts=f=>{const hh=Math.max(h*f,0.01);return {
         left:`${cx-tw/2},${y-hh+th/2} ${cx},${y-hh+th} ${cx},${y+th} ${cx-tw/2},${y+th/2}`,
         right:`${cx+tw/2},${y-hh+th/2} ${cx},${y-hh+th} ${cx},${y+th} ${cx+tw/2},${y+th/2}`,
