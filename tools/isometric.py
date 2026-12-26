@@ -176,9 +176,20 @@ def cube(row, col, level, count):
     kt.append(1.0); vals.append(str(init))
     anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
             f'keyTimes="{";".join(f"{k:.4f}" for k in kt)}" values="{";".join(vals)}"/>')
-    return (base + f'<g>{anim}<polygon points="{left}" fill="{left_c}"/>'
-            f'<polygon points="{right}" fill="{right_c}"/>'
-            f'<polygon points="{top}" fill="{top_c}"/></g>' + snake_cube)
+    # regrow: rise from the ground over RISE seconds starting at restore time
+    RISE = 1.6 / DUR
+    flat_top = f"{x},{y-2} {x+TW/2},{y-2+TH/2} {x},{y-2+TH} {x-TW/2},{y-2+TH/2}"
+    flat_left = f"{x-TW/2},{y-2+TH/2} {x},{y-2+TH} {x},{y+TH} {x-TW/2},{y+TH/2}"
+    flat_right = f"{x+TW/2},{y-2+TH/2} {x},{y-2+TH} {x},{y+TH} {x+TW/2},{y+TH/2}"
+    r0, r1 = restore, min(restore + RISE, 1)
+    def rise(flat, full):
+        return (f'<animate attributeName="points" dur="{DUR}s" repeatCount="indefinite" '
+                f'keyTimes="0;{r0:.4f};{r1:.4f};1" values="{full};{flat};{full};{full}"/>')
+    return (base + f'<g>{anim}'
+            f'<polygon points="{left}" fill="{left_c}">{rise(flat_left, left)}</polygon>'
+            f'<polygon points="{right}" fill="{right_c}">{rise(flat_right, right)}</polygon>'
+            f'<polygon points="{top}" fill="{top_c}">{rise(flat_top, top)}</polygon>'
+            f'</g>' + snake_cube)
 
 def virtual_overlay(row, col):
     x = origin_x + (col - row) * TW / 2
