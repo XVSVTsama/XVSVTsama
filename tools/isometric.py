@@ -89,13 +89,21 @@ for _step in range(1, 420):
     # full-graph analysis: score every cell, pick the best target
     _target, _best = None, -1e18
     for _cell in cells:
-        if _step - _eaten.get(_cell, -999) <= 70:
-            continue
+        # time-decay penalty: recent eats in this region punish heavily,
+        # decaying exponentially with age (tau = 45 steps)
+        _penalty = 0.0
+        for _past, _when in _eaten.items():
+            _age = _step - _when
+            if _age > 220:
+                continue
+            _dist2 = (_cell[0] - _past[0]) ** 2 + (_cell[1] - _past[1]) ** 2
+            if _dist2 <= 36:
+                _penalty += 900 * math.exp(-_age / 45) / (1 + _dist2)
         _density = sum(_height((_cell[0] + dr, _cell[1] + dc))
                        for dr in (-1, 0, 1) for dc in (-2, -1, 0, 1, 2))
         _value = _height(_cell) ** 2 / 4 + _height(_cell) * 8 + _density * 0.4
         _dist = abs(_cell[0] - _path[-1][0]) + abs(_cell[1] - _path[-1][1])
-        _value -= _dist * 2
+        _value -= _dist * 2 + _penalty
         if _value > _best:
             _best, _target = _value, _cell
     # BFS to target, first step cannot reverse heading or hit body
