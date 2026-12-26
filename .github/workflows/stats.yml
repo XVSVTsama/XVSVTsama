@@ -1,8 +1,6 @@
 name: Update isometric contributions
 
 on:
-  schedule:
-    - cron: "23 18 * * *"
   workflow_dispatch:
 
 permissions:
