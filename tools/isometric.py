@@ -68,6 +68,19 @@ base_y = 92
 H = int(base_y + (max_col + 7) * TH / 2 + 56)
 origin_x = 30 + 6 * TW / 2
 
+DUR = 36  # snake loop seconds
+_path = []
+for _col in range(max_col + 1):
+    _rows = range(7) if _col % 2 == 0 else range(6, -1, -1)
+    _path += [(r, _col) for r in _rows if (r, _col) in cells]
+_index = {p: i for i, p in enumerate(_path)}
+
+def top_center(row, col):
+    c = cells[(row, col)]
+    h = 2 if c["level"] == 0 else 6 + 54 * math.sqrt(c["count"] / max_count)
+    return (origin_x + (col - row) * TW / 2,
+            base_y + (col + row) * TH / 2 - h + TH / 2)
+
 def cube(row, col, level, count):
     x = origin_x + (col - row) * TW / 2
     y = base_y + (col + row) * TH / 2
@@ -76,9 +89,32 @@ def cube(row, col, level, count):
     top = f"{x},{y-h} {x+TW/2},{y-h+TH/2} {x},{y-h+TH} {x-TW/2},{y-h+TH/2}"
     left = f"{x-TW/2},{y-h+TH/2} {x},{y-h+TH} {x},{y+TH} {x-TW/2},{y+TH/2}"
     right = f"{x+TW/2},{y-h+TH/2} {x},{y-h+TH} {x},{y+TH} {x+TW/2},{y+TH/2}"
-    return (f'<polygon points="{left}" fill="{left_c}"/>'
+    base = (f'<polygon points="{x},{y} {x+TW/2},{y+TH/2} {x},{y+TH} {x-TW/2},{y+TH/2}" '
+            f'fill="{SHADES[0][0]}"/>')
+    if level == 0:
+        return base
+    t = _index[(row, col)] / len(_path)
+    anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+            f'keyTimes="0;{t:.4f};{min(t + 0.003, 1):.4f};0.99;1" values="1;1;0;0;1"/>')
+    return (base + f'<g>{anim}<polygon points="{left}" fill="{left_c}"/>'
             f'<polygon points="{right}" fill="{right_c}"/>'
-            f'<polygon points="{top}" fill="{top_c}"/>')
+            f'<polygon points="{top}" fill="{top_c}"/></g>')
+
+def snake():
+    motion = "M" + " L".join(f"{top_center(r, c)[0]:.1f},{top_center(r, c)[1] - 4:.1f}"
+                              for r, c in _path)
+    segs = ""
+    colors = ["#f5f0ff", "#e9d5ff", "#c4b5fd", "#a78bfa", "#8b5cf6", "#7148d6", "#573da3"]
+    for i, color in enumerate(colors):
+        w = 13 - i * 1.1
+        segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" '
+                 f'begin="{-i * DUR / len(_path) * 1.7:.2f}s" path="{motion}"/>'
+                 f'<polygon points="0,{-w/2:.1f} {w:.1f},0 0,{w/2:.1f} {-w:.1f},0" fill="{color}" '
+                 f'stroke="#241b2e" stroke-width="0.7"/></g>')
+    segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" path="{motion}"/>'
+             f'<circle cx="-2.5" cy="-2" r="1.5" fill="#241b2e"/>'
+             f'<circle cx="2.5" cy="-2" r="1.5" fill="#241b2e"/></g>')
+    return segs
 
 # painter's order: back (small col+row) first
 polys = "".join(cube(r, c, cells[(r, c)]["level"], cells[(r, c)]["count"])
@@ -94,6 +130,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <text x="28" y="36" fill="{ACCENT}" font-size="19" font-weight="700">{USER} Contributions</text>
 <text x="28" y="60" fill="{MUTED}" font-size="13">{(SEASON[0] + " · ") if SEASON else ""}{total} contributions in the last year · {user["public_repos"]} public repos · {user["followers"]} followers · {stars} stars</text>
 {polys}
+{snake()}
 <text x="{W-178}" y="{H-16}" fill="{MUTED}" font-size="11">Less</text>
 {legend}
 <text x="{W-24}" y="{H-16}" fill="{MUTED}" font-size="11">More</text>

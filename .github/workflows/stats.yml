@@ -18,13 +18,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 tools/isometric.py || echo "::warning::isometric failed"
-          python3 tools/snake.py || echo "::warning::snake failed"
           python3 tools/lang_towers.py || echo "::warning::lang towers failed"
           python3 tools/star_history.py || echo "::warning::star history failed"
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contributions.svg assets/snake.svg assets/lang-towers.svg assets/star-history.svg
+          git add assets/contributions.svg assets/lang-towers.svg assets/star-history.svg
           git diff --cached --quiet || git commit -m "chore(profile): update isometric contributions"
           git push

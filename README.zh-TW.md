@@ -34,8 +34,6 @@
 
 ![Isometric contributions](assets/contributions.svg)
 
-![Snake eating contributions](assets/snake.svg)
-
 ![Typing](assets/typing.svg)
 
 ![Language towers](assets/lang-towers.svg)

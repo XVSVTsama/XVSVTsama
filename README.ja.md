@@ -34,8 +34,6 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 
 ![Isometric contributions](assets/contributions.svg)
 
-![Snake eating contributions](assets/snake.svg)
-
 ![Typing](assets/typing.svg)
 
 ![Language towers](assets/lang-towers.svg)

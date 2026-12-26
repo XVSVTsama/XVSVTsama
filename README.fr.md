@@ -34,8 +34,6 @@ Maintenance de configurations et de jeux de règles mihomo, rédaction de la doc
 
 ![Isometric contributions](assets/contributions.svg)
 
-![Snake eating contributions](assets/snake.svg)
-
 ![Typing](assets/typing.svg)
 
 ![Language towers](assets/lang-towers.svg)
