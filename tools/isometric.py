@@ -68,15 +68,41 @@ base_y = 92
 H = int(base_y + (max_col + 7) * TH / 2 + 56)
 origin_x = 30 + 6 * TW / 2
 
-DUR = 75  # snake loop seconds
-PHASE = 0.35  # start on the front stretch
-# perimeter loop: four sides, 90-degree corners only, never reverses, never vanishes
-_path = ([(0, c) for c in range(max_col + 1)]
-         + [(r, max_col) for r in range(1, 7)]
-         + [(6, c) for c in range(max_col - 1, -1, -1)]
-         + [(r, 0) for r in range(5, 0, -1)])
-_path = [p for p in _path if p in cells]
-_index = {p: i for i, p in enumerate(_path)}
+DUR = 110  # greedy run seconds
+PHASE = 0.0
+# real-time greedy decision: each step scores the 3 non-reversing directions
+# by target height + surrounding density, chooses the best; no fixed route
+def _height(cell):
+    c = cells.get(cell)
+    return 0 if not c or c["level"] == 0 else 6 + 54 * math.sqrt(c["count"] / max_count)
+def _score(cell, heading, eaten_at, step):
+    if cell not in cells:
+        return -1e9
+    density = sum(_height((cell[0] + dr, cell[1] + dc))
+                  for dr in (-1, 0, 1) for dc in (-2, -1, 0, 1, 2))
+    fresh = 0 if step - eaten_at.get(cell, -999) > 90 else -400
+    return _height(cell) * 3 + density + fresh
+_path = [(3, 20)]
+_heading = (0, 1)
+_eaten = {(3, 20): 0}
+for _step in range(1, 420):
+    _r, _c = _path[-1]
+    _options = []
+    for _d in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
+        if _d == (-_heading[0], -_heading[1]):
+            continue  # never 180-degree turn
+        _cell = (_r + _d[0], _c + _d[1])
+        _body = _path[-5:]
+        _penalty = -1000 if _cell in _body else 0
+        _options.append((_score(_cell, _d, _eaten, _step) + _penalty, _d, _cell))
+    _options.sort(reverse=True)
+    _, _heading, _next = _options[0]
+    _path.append(_next)
+    _eaten[_next] = _step
+_indices = {}
+for _i, _p in enumerate(_path):
+    _indices.setdefault(_p, []).append(_i)
+_index = {p: v[0] for p, v in _indices.items()}
 
 def top_center(row, col):
     # smoothed hover height: average cube height of neighbours, halved
@@ -98,11 +124,10 @@ BODY = len(SNAKE_SHADES)
 def snake_overlay(row, col, x, y):
     """Snake segment cube for this cell, visible while the body passes.
     Drawn in painter order with the contribution cubes, so occlusion is real."""
-    idx = _index[(row, col)]
+    idxs = _indices[(row, col)]
+    idx = idxs[0]
     n = len(_path)
-    # body occupies cells idx..idx+BODY-1 as head passes; in loop time:
     t_head = (idx / n - PHASE) % 1
-    t_tail = ((idx + BODY) / n - PHASE) % 1
     w = TW * 0.92
     th = w / 2
     ch = th
@@ -110,15 +135,19 @@ def snake_overlay(row, col, x, y):
     top = f"{x},{cy-ch} {x+w/2},{cy-ch+th/2} {x},{cy-ch+th} {x-w/2},{cy-ch+th/2}"
     left = f"{x-w/2},{cy-ch+th/2} {x},{cy-ch+th} {x},{cy+th} {x-w/2},{cy+th/2}"
     right = f"{x+w/2},{cy-ch+th/2} {x},{cy-ch+th} {x},{cy+th} {x+w/2},{cy+th/2}"
-    # opacity window [t_head, t_tail], handling wrap
-    if t_head < t_tail:
-        kt = f"0;{t_head:.4f};{min(t_head+0.002,1):.4f};{t_tail:.4f};{min(t_tail+0.002,1):.4f};1"
-        vals = "0;0;1;1;0;0"
-    else:
-        kt = f"0;{t_tail:.4f};{min(t_tail+0.002,1):.4f};{t_head:.4f};{min(t_head+0.002,1):.4f};1"
-        vals = "1;1;0;0;1;1"
+    events = []
+    for i in idxs:
+        events.append(((i / n - PHASE) % 1, 1))
+        events.append((((i + BODY) / n - PHASE) % 1, 0))
+    events.sort()
+    init = events[-1][1]
+    kt, vals = [0.0], [str(init)]
+    for when, state in events:
+        kt += [when, min(when + 0.001, 1)]
+        vals += [str(1 - state), str(state)]
+    kt.append(1.0); vals.append(str(init))
     anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-            f'keyTimes="{kt}" values="{vals}"/>')
+            f'keyTimes="{";".join(f"{k:.4f}" for k in kt)}" values="{";".join(vals)}"/>')
     # shade cycles head->tail while visible
     faces = ""
     for face_i, points in enumerate([left, right, top]):
@@ -128,23 +157,23 @@ def snake_overlay(row, col, x, y):
                   f'<animate attributeName="fill" dur="{DUR}s" repeatCount="indefinite" '
                   f'begin="{-t_head * DUR:.2f}s" keyTimes="0;0.2;0.4;0.6;0.8;1" '
                   f'values="{colors};{SNAKE_SHADES[-1][order]}"/></polygon>')
-    # eyes on the front side face, oriented by movement direction;
-    # visible only while this cell is the head (one cell-time)
-    nxt = _path[(idx + 1) % n]
-    dc, dr = nxt[1] - col, nxt[0] - row
-    if dc > 0:      # moving southeast: right face is front
-        cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
-    elif dr > 0:    # moving southwest: left face is front
-        cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
-    else:           # moving away (northwest/northeast): face hidden, no eyes
-        cx = None
-    t_eye_start = min(t_head + 0.45 / n, 1)
-    t_eye_end = min(t_head + 1.45 / n, 1)
-    eyes = "" if cx is None else (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-            f'keyTimes="0;{t_eye_start:.4f};{min(t_eye_start+0.001,1):.4f};{t_eye_end:.4f};{min(t_eye_end+0.001,1):.4f};1" '
-            f'values="0;0;1;1;0;0"/>'
-            f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="1.4" fill="#241b2e"/>'
-            f'<circle cx="{cx+px:.1f}" cy="{cyy+py:.1f}" r="1.4" fill="#241b2e"/></g>')
+    eyes = ""
+    for i in idxs:
+        nxt = _path[(i + 1) % n]
+        dc, dr = nxt[1] - col, nxt[0] - row
+        if dc > 0:
+            cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
+        elif dr > 0:
+            cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
+        else:
+            continue
+        th_ = (i / n - PHASE) % 1
+        t0, t1 = min(th_ + 0.45 / n, 1), min(th_ + 1.45 / n, 1)
+        eyes += (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+                 f'keyTimes="0;{t0:.4f};{min(t0+0.001,1):.4f};{t1:.4f};{min(t1+0.001,1):.4f};1" '
+                 f'values="0;0;1;1;0;0"/>'
+                 f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="1.4" fill="#241b2e"/>'
+                 f'<circle cx="{cx+px:.1f}" cy="{cyy+py:.1f}" r="1.4" fill="#241b2e"/></g>')
     return f'<g opacity="0">{anim}{faces}</g>' + eyes
 
 
@@ -167,16 +196,18 @@ def cube(row, col, level, count):
     snake_cube = snake_overlay(row, col, x, y)
     if level == 0:
         return base + snake_cube
-    t = _index[(row, col)] / len(_path)
-    # eaten when head passes; regrows RESTORE_FRAC of a loop later, one by one
-    RESTORE_FRAC = 0.35
-    eat = (t - PHASE) % 1
-    restore = (eat + RESTORE_FRAC) % 1
-    init = 0 if (PHASE - t) % 1 < RESTORE_FRAC else 1
-    events = sorted([(eat, 0), (restore, 1)])
+    RESTORE_FRAC = 0.16
+    events, restores = [], []
+    for i in _indices[(row, col)]:
+        eat = (i / len(_path) - PHASE) % 1
+        restore = (eat + RESTORE_FRAC) % 1
+        events += [(eat, 0), (restore, 1)]
+        restores.append(restore)
+    events.sort()
+    init = events[-1][1]
     kt, vals = [0.0], [str(init)]
     for when, state in events:
-        kt += [when, min(when + 0.002, 1)]
+        kt += [when, min(when + 0.001, 1)]
         vals += [str(1 - state), str(state)]
     kt.append(1.0); vals.append(str(init))
     anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
@@ -195,10 +226,14 @@ def cube(row, col, level, count):
             "right": f"{x+TW/2},{y-hh+TH/2:.1f} {x},{y-hh+TH:.1f} {x},{y+TH} {x+TW/2},{y+TH/2}",
         }
     steps = [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0]
-    r0 = restore
     def rise(face):
-        kts = [0.0] + [min(r0 + RISE * t, 1) for t in steps] + [1.0]
-        vals = [points_at(1)[face]] + [points_at(ease(t))[face] for t in steps] + [points_at(1)[face]]
+        pairs = [(0.0, points_at(1)[face])]
+        for r0 in sorted(restores):
+            pairs += [(min(r0 + RISE * t, 1), points_at(ease(t))[face]) for t in steps]
+        pairs.append((1.0, points_at(1)[face]))
+        pairs.sort(key=lambda kv: kv[0])
+        kts = [k for k, _ in pairs]
+        vals = [v for _, v in pairs]
         return (f'<animate attributeName="points" dur="{DUR}s" repeatCount="indefinite" '
                 f'keyTimes="{";".join(f"{k:.4f}" for k in kts)}" values="{";".join(vals)}"/>')
     return (base + f'<g>{anim}'
