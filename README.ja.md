@@ -34,6 +34,6 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 
 <div align="center">
 
-![GitHub stats](https://github-readme-stats.vercel.app/api?username=XVSVTsama&show_icons=true&hide_border=true&bg_color=00000000&title_color=8b5cf6&icon_color=8b5cf6&text_color=9a8fb5)
+![GitHub stats](assets/stats.svg)
 
 </div>
