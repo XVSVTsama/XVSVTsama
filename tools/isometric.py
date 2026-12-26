@@ -145,32 +145,7 @@ def snake_overlay(row, col, x, y):
             f'values="0;0;1;1;0;0"/>'
             f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="1.4" fill="#241b2e"/>'
             f'<circle cx="{cx+px:.1f}" cy="{cyy+py:.1f}" r="1.4" fill="#241b2e"/></g>')
-    # motion function: position offset follows easeInOutCubic between cells
-    def cell_xy(cell):
-        return (origin_x + (cell[1] - cell[0]) * TW / 2,
-                base_y + (cell[1] + cell[0]) * TH / 2)
-    prev = _path[(idx - 1) % n]
-    nxt2 = _path[(idx + 1) % n]
-    px0, py0 = cell_xy(prev); px1, py1 = cell_xy(nxt2)
-    off_in = (x - px0, y - py0)
-    off_out = (px1 - x, py1 - y)
-    def ease_io(t):
-        return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
-    samples = [0, 0.25, 0.5, 0.75, 1.0]
-    # segment life: enters during first cell-time, leaves during last
-    t0 = (idx / n - PHASE) % 1
-    span = BODY / n
-    kts, vals = [0.0], ["0 0"]
-    for st in samples:
-        e = ease_io(st)
-        kts.append(min(t0 + span * st, 1))
-        vals.append(f"{-off_in[0] * (1 - e) + off_out[0] * e * 0:.1f} {-off_in[1] * (1 - e):.1f}")
-    kts.append(1.0); vals.append("0 0")
-    pairs = sorted(zip(kts, vals))
-    motion = (f'<animateTransform attributeName="transform" type="translate" dur="{DUR}s" '
-              f'repeatCount="indefinite" keyTimes="{";".join(f"{k:.4f}" for k, _ in pairs)}" '
-              f'values="{";".join(v for _, v in pairs)}"/>')
-    return f'<g opacity="0">{anim}{motion}{faces}</g>' + eyes
+    return f'<g opacity="0">{anim}{faces}</g>' + eyes
 
 
 def cube(row, col, level, count):
