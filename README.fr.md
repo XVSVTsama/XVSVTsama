@@ -36,4 +36,10 @@ Maintenance de configurations et de jeux de règles mihomo, rédaction de la doc
 
 ![Snake eating contributions](assets/snake.svg)
 
+![Typing](assets/typing.svg)
+
+![Language towers](assets/lang-towers.svg)
+
+![Star history](assets/star-history.svg)
+
 </div>

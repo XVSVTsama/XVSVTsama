@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Generate assets/star-history.svg: cumulative stars for XVSVT-Clash-Config."""
+import json, os, pathlib, urllib.request
+from datetime import datetime, timezone
+
+REPO = "XVSVTsama/XVSVT-Clash-Config"; ACCENT = "#8b5cf6"; MUTED = "#9a8fb5"
+def graphql(query):
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-stats-card",
+               "Content-Type": "application/json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    if not os.environ.get("GITHUB_TOKEN"):
+        helper = pathlib.Path.home() / "workspace/custom-connectors/custom.legacy-github/bin/gh-api"
+        if helper.exists():
+            import subprocess
+            out = subprocess.run([str(helper), "POST", "/graphql", "--data",
+                                  json.dumps({"query": query})],
+                                 capture_output=True, text=True, check=True)
+            return json.loads(out.stdout)
+    req = urllib.request.Request("https://api.github.com/graphql",
+        data=json.dumps({"query": query}).encode(), headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+times, cursor = [], None
+while True:
+    after = f', after: "{cursor}"' if cursor else ""
+    data = graphql('{ repository(owner: "XVSVTsama", name: "XVSVT-Clash-Config") '
+                   f'{{ stargazers(first: 100{after}) {{ pageInfo {{ hasNextPage endCursor }} '
+                   'edges { starredAt } } } }')
+    page = data["data"]["repository"]["stargazers"]
+    times += [datetime.fromisoformat(e["starredAt"].replace("Z", "+00:00")) for e in page["edges"]]
+    if not page["pageInfo"]["hasNextPage"]:
+        break
+    cursor = page["pageInfo"]["endCursor"]
+times.sort()
+assert times
+t0, t1 = times[0], max(times[-1], datetime.now(timezone.utc))
+W, H, L, R, T, B = 640, 240, 44, 20, 52, 34
+def X(t): return L + (t - t0) / (t1 - t0) * (W - L - R)
+def Y(n): return H - B - n / len(times) * (H - T - B)
+pts = [(X(t0), Y(0))]
+for i, t in enumerate(times, 1):
+    pts.append((X(t), Y(i - 1))); pts.append((X(t), Y(i)))
+pts.append((X(t1), Y(len(times))))
+line = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+area = line + f" L{W-R},{H-B} L{L},{H-B} Z"
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="'Segoe UI', Ubuntu, sans-serif">
+<text x="28" y="34" fill="{ACCENT}" font-size="17" font-weight="700">XVSVT-Clash-Config Star History</text>
+<path d="{area}" fill="{ACCENT}" opacity="0.18"/>
+<path d="{line}" fill="none" stroke="{ACCENT}" stroke-width="2.5"/>
+<circle cx="{X(times[-1]):.1f}" cy="{Y(len(times)):.1f}" r="4" fill="{ACCENT}"/>
+<text x="{X(times[-1])-8:.1f}" y="{Y(len(times))-12:.1f}" text-anchor="end" fill="{ACCENT}" font-size="14" font-weight="700">{len(times)} ★</text>
+<text x="{L}" y="{H-10}" fill="{MUTED}" font-size="11">{t0:%Y-%m-%d}</text>
+<text x="{W-R}" y="{H-10}" text-anchor="end" fill="{MUTED}" font-size="11">{t1:%Y-%m-%d}</text>
+</svg>
+'''
+path = pathlib.Path(__file__).resolve().parent.parent / "assets" / "star-history.svg"
+path.write_text(svg, encoding="utf-8")
+print(f"wrote {path}: {len(times)} stars since {t0:%Y-%m-%d}")

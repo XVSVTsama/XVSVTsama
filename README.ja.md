@@ -36,4 +36,10 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 
 ![Snake eating contributions](assets/snake.svg)
 
+![Typing](assets/typing.svg)
+
+![Language towers](assets/lang-towers.svg)
+
+![Star history](assets/star-history.svg)
+
 </div>

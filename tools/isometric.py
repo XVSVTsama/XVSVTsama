@@ -3,6 +3,7 @@
 Data: github.com/users/<user>/contributions (public) + GitHub API for totals.
 """
 import json, math, os, pathlib, re, urllib.request
+from datetime import date
 
 USER = "XVSVTsama"
 ACCENT = "#8b5cf6"
@@ -15,6 +16,21 @@ SHADES = {
     3: ("#a78bfa", "#8b5cf6", "#7148d6"),
     4: ("#c4b5fd", "#a78bfa", "#8b5cf6"),
 }
+
+# seasonal themes: (month, day) ranges -> shade override + greeting
+_today = date.today()
+SEASON = None
+if (_today.month, _today.day) in [(12, 24), (12, 25), (12, 26)]:
+    SEASON = ("Merry Christmas", {1: ("#2f9e44", "#237032", "#1b5727"), 2: ("#40c057", "#2f9e44", "#237032"),
+              3: ("#e03131", "#c92a2a", "#a61e1e"), 4: ("#ffd43b", "#fab005", "#e67700")})
+elif (_today.month, _today.day) in [(10, 31), (11, 1)]:
+    SEASON = ("Happy Halloween", {1: ("#e8590c", "#d9480f", "#a61e1e"), 2: ("#f76707", "#e8590c", "#d9480f"),
+              3: ("#fd7e14", "#f76707", "#e8590c"), 4: ("#ffa94d", "#fd7e14", "#f76707")})
+elif (_today.month, _today.day) in [(1, 1), (12, 31)]:
+    SEASON = ("Happy New Year", {1: ("#fab005", "#f08c00", "#e67700"), 2: ("#ffd43b", "#fab005", "#f08c00"),
+              3: ("#ffe066", "#ffd43b", "#fab005"), 4: ("#fff3bf", "#ffe066", "#ffd43b")})
+if SEASON:
+    SHADES.update(SEASON[1])
 
 def fetch(url, headers=None):
     req = urllib.request.Request(url, headers=headers or {"User-Agent": "Mozilla/5.0"})
@@ -76,7 +92,7 @@ for i, level in enumerate(range(5)):
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="'Segoe UI', Ubuntu, sans-serif">
 <text x="28" y="36" fill="{ACCENT}" font-size="19" font-weight="700">{USER} Contributions</text>
-<text x="28" y="60" fill="{MUTED}" font-size="13">{total} contributions in the last year · {user["public_repos"]} public repos · {user["followers"]} followers · {stars} stars</text>
+<text x="28" y="60" fill="{MUTED}" font-size="13">{(SEASON[0] + " · ") if SEASON else ""}{total} contributions in the last year · {user["public_repos"]} public repos · {user["followers"]} followers · {stars} stars</text>
 {polys}
 <text x="{W-178}" y="{H-16}" fill="{MUTED}" font-size="11">Less</text>
 {legend}
