@@ -69,13 +69,13 @@ H = int(base_y + (max_col + 7) * TH / 2 + 56)
 origin_x = 30 + 6 * TW / 2
 
 DUR = 75  # snake loop seconds
-PHASE = 0.45  # start mid-graph, in the dense cube area
-# true in-grid cycle: serpentine over columns 1..max, return up column 0
-_path = []
-for _row in range(7):
-    _cols = range(1, max_col + 1) if _row % 2 == 0 else range(max_col, 0, -1)
-    _path += [(_row, c) for c in _cols if (_row, c) in cells]
-_path += [(r, 0) for r in range(6, -1, -1) if (r, 0) in cells]
+PHASE = 0.35  # start on the front stretch
+# perimeter loop: four sides, 90-degree corners only, never reverses, never vanishes
+_path = ([(0, c) for c in range(max_col + 1)]
+         + [(r, max_col) for r in range(1, 7)]
+         + [(6, c) for c in range(max_col - 1, -1, -1)]
+         + [(r, 0) for r in range(5, 0, -1)])
+_path = [p for p in _path if p in cells]
 _index = {p: i for i, p in enumerate(_path)}
 
 def top_center(row, col):
@@ -158,6 +158,12 @@ def cube(row, col, level, count):
     right = f"{x+TW/2},{y-h+TH/2} {x},{y-h+TH} {x},{y+TH} {x+TW/2},{y+TH/2}"
     base = (f'<polygon points="{x},{y} {x+TW/2},{y+TH/2} {x},{y+TH} {x-TW/2},{y+TH/2}" '
             f'fill="{SHADES[0][0]}"/>')
+    if (row, col) not in _index:
+        if level == 0:
+            return base
+        return (base + f'<polygon points="{left}" fill="{left_c}"/>'
+                f'<polygon points="{right}" fill="{right_c}"/>'
+                f'<polygon points="{top}" fill="{top_c}"/>')
     snake_cube = snake_overlay(row, col, x, y)
     if level == 0:
         return base + snake_cube
