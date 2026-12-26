@@ -226,7 +226,7 @@ def snake_overlay(row, col, x, y):
     idx = idxs[0]
     n = _total_steps
     t_head = (idx / n - PHASE) % 1
-    w = TW * 1.15
+    w = TW * 1.0
     th = w / 2
     ch = th
     cy = y
