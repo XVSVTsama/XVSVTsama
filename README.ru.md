@@ -38,7 +38,8 @@
 
 ![Language towers](assets/lang-towers-08214540.svg)
 
+![Star history](assets/star-history-b1fbd078.svg)
+
 
 </div>
 
-![Star history](assets/star-history-b1fbd078.svg)
