@@ -31,7 +31,7 @@ slot = W / len(top)
 parts = [f'<text x="28" y="36" fill="{ACCENT}" font-size="18" font-weight="700">Language Towers</text>']
 for i, (name, size) in enumerate(top):
     cx = slot * i + slot / 2
-    h = 26 + 150 * math.sqrt(size / max_v)
+    h = 176 * size / max_v
     tw, th = 46, 23
     y = base_y
     color = COLORS.get(name, ACCENT)
@@ -40,7 +40,7 @@ for i, (name, size) in enumerate(top):
         f'<polygon points="{cx+tw/2},{y-h+th/2} {cx},{y-h+th} {cx},{y+th} {cx+tw/2},{y+th/2}" fill="{color}" opacity="0.8"/>'
         f'<polygon points="{cx},{y-h} {cx+tw/2},{y-h+th/2} {cx},{y-h+th} {cx-tw/2},{y-h+th/2}" fill="{color}"/>'
         f'<text x="{cx}" y="{y+th+22}" text-anchor="middle" fill="{MUTED}" font-size="12">{escape(name)}</text>'
-        f'<text x="{cx}" y="{y-h-10}" text-anchor="middle" fill="{ACCENT}" font-size="12" font-weight="700">{size/total*100:.0f}%</text>')
+        f'<text x="{cx}" y="{y-h-10}" text-anchor="middle" fill="{ACCENT}" font-size="12" font-weight="700">{size/total*100:.2f}%</text>')
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
        f'font-family="\'Segoe UI\', Ubuntu, sans-serif">' + "".join(parts) + "</svg>\n")
 root = pathlib.Path(__file__).resolve().parent.parent

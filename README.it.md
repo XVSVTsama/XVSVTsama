@@ -35,7 +35,7 @@ Manutenzione di configurazioni e set di regole mihomo, documentazione trilingue 
 ![Isometric contributions](https://xvsvt-contributions.shjjkkmju.workers.dev/?v=fd09be2b)
 
 
-![Language towers](assets/lang-towers-08214540.svg)
+![Language towers](assets/lang-towers-3b42d1e0.svg)
 
 [![Star History Chart](https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=fd09be2b)](https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date)
 
