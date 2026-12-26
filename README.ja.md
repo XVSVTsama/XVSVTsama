@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-mihomo の設定とルールセットを保守し、Concord の三言語ドキュメントを書き、Telegram プラグインを作っています。
+Hi, I'm XVSVT. I tinker with proxy configs on my phone, write documentation in three languages, and build little Telegram plugins for myself. Most of what's here started as something I needed and couldn't find done the way I wanted.
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
 [![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)
@@ -15,11 +15,11 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 
 |  |  |
 | --- | --- |
-| [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) | mihomo 用 YAML 設定と JS 上書きスクリプト。コアやクライアント別に複数ブランチ |
-| [XVSVT-Clash-Rules](https://github.com/XVSVTsama/XVSVT-Clash-Rules) | mihomo ルールセット：上流と同期し、カスタム追加・削除、mrs を自動ビルド |
-| [Concord-Wiki](https://github.com/XVSVTsama/Concord-Wiki) | Concord 非公式三言語ドキュメント（zh/en/ru）。自作 north ビルダーと NORTH デザインシステム |
-| [XVSVT-Telegram-Plugins](https://github.com/XVSVTsama/XVSVT-Telegram-Plugins) | Telegram プラグイン集 |
-| [XVSVT-Telegram-Private-Relay](https://github.com/XVSVTsama/XVSVT-Telegram-Private-Relay) | セルフホスト型 Telegram プライベートメッセージ中継ボット |
+| [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) | Mihomo (Clash Meta) 自用 YAML 配置与 JS 脚本 |
+| [XVSVT-Clash-Rules](https://github.com/XVSVTsama/XVSVT-Clash-Rules) | 个人维护的 mihomo 规则集：同步上游并自定义增删，自动构建 mrs |
+| [Concord-Wiki](https://github.com/XVSVTsama/Concord-Wiki) | Unofficial documentation for the Concord core (zh/en/ru): configuration reference for inbound, outbound, proxy groups, DNS, rules, MITM, Mesh and API |
+| [XVSVT-Telegram-Plugins](https://github.com/XVSVTsama/XVSVT-Telegram-Plugins) | 自用 · Telegram 客户端插件 · 可复现构建 · 签名发行 |
+| [XVSVT-Telegram-Private-Relay](https://github.com/XVSVTsama/XVSVT-Telegram-Private-Relay) | Lightweight self-hosted Telegram private-message relay with Reply Keyboard contact switching, SQLite routing, offline tests, and source auditing |
 
 ## 技術スタック
 
