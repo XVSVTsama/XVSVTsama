@@ -37,11 +37,11 @@ export default {
         right:`${x+TW/2},${(y-hh+TH/2).toFixed(1)} ${x},${(y-hh+TH).toFixed(1)} ${x},${y+TH} ${x+TW/2},${y+TH/2}`};};
       const begin=(c.col*0.03+c.row*0.01).toFixed(2);
       const rise=face=>`<animate attributeName="points" dur="1.2s" begin="${begin}s" fill="freeze" keyTimes="0;0.35;0.7;1" values="${[0,0.35,0.7,1].map(t=>pts(Math.max(ease(t),0.01))[face]).join(";")}"/>`;
-      polys+=`<polygon points="${pts(0.01).left}" fill="${lc}" stroke="#3d2878" stroke-width="0.7" stroke-linejoin="round">${rise("left")}</polygon>`
-            +`<polygon points="${pts(0.01).right}" fill="${rc}" stroke="#3d2878" stroke-width="0.7" stroke-linejoin="round">${rise("right")}</polygon>`
+      polys+=`<polygon points="${pts(0.01).left}" fill="${lc}" stroke="#3d2878" stroke-width="0.001" stroke-linejoin="round">${rise("left")}</polygon>`
+            +`<polygon points="${pts(0.01).right}" fill="${rc}" stroke="#3d2878" stroke-width="0.001" stroke-linejoin="round">${rise("right")}</polygon>`
             +`<polygon points="${pts(0.01).left}" fill="url(#gl)">${rise("left")}</polygon>`
             +`<polygon points="${pts(0.01).right}" fill="url(#gl)">${rise("right")}</polygon>`
-            +`<polygon points="${pts(0.01).top}" fill="${tc}" stroke="#3d2878" stroke-width="0.7" stroke-linejoin="round">${rise("top")}</polygon>`
+            +`<polygon points="${pts(0.01).top}" fill="${tc}" stroke="#3d2878" stroke-width="0.001" stroke-linejoin="round">${rise("top")}</polygon>`
             +`<polygon points="${pts(0.01).top}" fill="url(#gl)" opacity="0.35">${rise("top")}</polygon>`;
     }
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/></linearGradient></defs><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">XVSVTsama Contributions</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} contributions in the last year</text>${polys}</svg>`;
