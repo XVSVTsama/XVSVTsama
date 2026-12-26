@@ -134,10 +134,10 @@ def snake_overlay(row, col, x, y):
         cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
     elif dr > 0:    # moving southwest: left face is front
         cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
-    elif dc < 0:    # moving northwest: back face hidden, eyes on top rear edge
-        cx, cyy, px, py = x - w / 8, cy - ch + th / 2, w / 10, th / 10
-    else:           # moving northeast
-        cx, cyy, px, py = x + w / 8, cy - ch + th / 2, w / 10, -th / 10
+    elif dc < 0:    # moving northwest: eyes on visible left face
+        cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
+    else:           # moving northeast: eyes on visible right face
+        cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
     t_eye_start = min(t_head + 0.45 / n, 1)
     t_eye_end = min(t_head + 1.45 / n, 1)
     eyes = (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '

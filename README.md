@@ -32,7 +32,7 @@ Maintaining mihomo configs and rule sets, writing trilingual Concord documentati
 
 <div align="center">
 
-![Isometric contributions](assets/contributions-fbb7f12d.svg)
+![Isometric contributions](assets/contributions-45f42975.svg)
 
 ![Typing](assets/typing.svg)
 
