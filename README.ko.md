@@ -40,3 +40,5 @@ mihomo 설정과 규칙 세트를 유지하고, Concord 3개 언어 문서를 �
 
 
 </div>
+
+![Star history](assets/star-history-b1fbd078.svg)

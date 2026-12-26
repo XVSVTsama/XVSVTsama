@@ -40,3 +40,5 @@
 
 
 </div>
+
+![Star history](assets/star-history-b1fbd078.svg)

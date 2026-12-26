@@ -40,3 +40,5 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 
 
 </div>
+
+![Star history](assets/star-history-b1fbd078.svg)

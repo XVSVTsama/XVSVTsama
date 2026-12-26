@@ -40,3 +40,5 @@ Maintaining mihomo configs and rule sets, writing trilingual Concord documentati
 
 
 </div>
+
+![Star history](assets/star-history-b1fbd078.svg)

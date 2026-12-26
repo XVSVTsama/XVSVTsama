@@ -40,3 +40,5 @@ Manutenzione di configurazioni e set di regole mihomo, documentazione trilingue 
 
 
 </div>
+
+![Star history](assets/star-history-b1fbd078.svg)

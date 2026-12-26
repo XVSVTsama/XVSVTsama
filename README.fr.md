@@ -40,3 +40,5 @@ Maintenance de configurations et de jeux de règles mihomo, rédaction de la doc
 
 
 </div>
+
+![Star history](assets/star-history-b1fbd078.svg)
