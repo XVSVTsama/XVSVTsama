@@ -386,7 +386,6 @@ endgame_template = """
 <ellipse cx="{W72p40}" cy="{H66p30}" rx="54" ry="16" fill="#ffedd5"/>
 </g>
 </g>
-</g>
 """
 
 legend = ""
