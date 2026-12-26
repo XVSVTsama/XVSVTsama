@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-你好，我是 XVSVT，軟體工程大二。事情要麼做對，要麼自己動手做，不將就差不多。《進擊的巨人》和《Clannad》常駐腦海，最近晚上都在戰地 6。耳機基本不摘，什麼都聽，喜歡的專輯單曲在下面。
+你好，我是 XVSVT，軟體工程大二。喜歡把事情做對，寧願自己動手，也不將就差不多。《進擊的巨人》和《Clannad》（糰子大家族）常駐腦海，最近晚上都在戰地 6。是個音樂迷，什麼都聽——喜歡的專輯和單曲都在下面的唱片牆裡。
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
@@ -12,7 +12,10 @@
 
 <div align="center">
 
-<img src="assets/music-collage-bbfcc9a0.webp" width="60%" alt="Music">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="斜向唱片牆：喜歡的專輯與單曲">
+
+<p><sub><b>單曲</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
+<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
 
 </div>
 

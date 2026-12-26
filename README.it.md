@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Sono XVSVT, secondo anno di ingegneria del software. O fatto bene o lo costruisco io, niente quasi giusto. L'attacco dei giganti e Clannad in testa, Battlefield 6 la sera, musica sempre nelle orecchie — preferiti sotto.
+Sono XVSVT, secondo anno di ingegneria del software. Le cose o si fanno bene o me le costruisco da solo, niente quasi giusto. L'Attacco dei Giganti e Clannad non mi escono dalla testa, la sera è di Battlefield 6, e la musica è sempre accesa — ascolto di tutto. I miei album e singoli preferiti sono sul muro qui sotto.
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
@@ -12,7 +12,10 @@ Sono XVSVT, secondo anno di ingegneria del software. O fatto bene o lo costruisc
 
 <div align="center">
 
-<img src="assets/music-collage-bbfcc9a0.webp" width="60%" alt="Music">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="Album e singoli preferiti su un muro di copertine inclinato">
+
+<p><sub><b>Singoli</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
+<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
 
 </div>
 

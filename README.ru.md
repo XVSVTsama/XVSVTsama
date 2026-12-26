@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Я XVSVT, второкурсник программной инженерии. Делать — так правильно, а «почти готово» не для меня, соберу сам. «Атака титанов» и «Clannad» не выходят из головы, вечера сейчас в Battlefield 6. Наушники почти не снимаю, слушаю всё — любимое ниже.
+Я XVSVT, второкурсник программной инженерии. Люблю, когда всё сделано как следует, и предпочту собрать сам, чем согласиться на «почти готово». «Атака титанов» и «Clannad» не выходят из головы, вечера сейчас в Battlefield 6. Я меломан и слушаю всё подряд — любимые альбомы и синглы на стене обложек ниже.
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
@@ -12,7 +12,10 @@
 
 <div align="center">
 
-<img src="assets/music-collage-bbfcc9a0.webp" width="60%" alt="Music">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="Любимые альбомы и синглы на наклонной стене обложек">
+
+<p><sub><b>Синглы</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
+<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
 
 </div>
 

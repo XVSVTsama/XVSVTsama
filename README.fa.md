@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-من XVSVT هستم، دانشجوی سال دوم مهندسی نرم‌افزار. کار یا درست انجام می‌شود یا خودم می‌سازمش؛ به «تقریباً درست» رضایت نمی‌دهم. حمله به تایتان و Clannad از ذهنم نمی‌روند، شب‌ها هم Battlefield 6. هدفون تقریباً همیشه روی گوشم است و همه‌چیز گوش می‌دهم — مورد علاقه‌ها در ادامه.
+من XVSVT هستم، دانشجوی سال دوم مهندسی نرم‌افزار. دوست دارم کارها درست انجام شوند؛ ترجیح می‌دهم خودم بسازم تا اینکه به «تقریباً درست» راضی شوم. حمله به تایتان و Clannad از ذهنم بیرون نمی‌روند و شب‌ها درگیر Battlefield 6 هستم. عاشق موسیقی‌ام و همه‌چیز گوش می‌دهم — آلبوم‌ها و تک‌آهنگ‌های محبوبم روی دیوار زیر است.
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
@@ -12,7 +12,10 @@
 
 <div align="center">
 
-<img src="assets/music-collage-bbfcc9a0.webp" width="60%" alt="Music">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="آلبوم‌ها و تک‌آهنگ‌های محبوب روی دیوار کج">
+
+<p><sub><b>تک‌آهنگ‌ها</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
+<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
 
 </div>
 

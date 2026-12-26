@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-XVSVT です。ソフトウェア工学2年。やるならきちんと、妥協するくらいなら自分で作る。『進撃の巨人』と『CLANNAD』が頭から離れず、夜は Battlefield 6。イヤホンはほぼ付けっぱなし、何でも聴きます。お気に入りは下に。
+XVSVT です。ソフトウェア工学の2年生。やるならきちんと、妥協するくらいなら自分で作る。『進撃の巨人』と『CLANNAD』が頭から離れず、夜は Battlefield 6。音楽好きで、何でも聴きます。お気に入りのアルバムとシングルは下のレコードウォールに。
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
@@ -12,7 +12,10 @@ XVSVT です。ソフトウェア工学2年。やるならきちんと、妥協�
 
 <div align="center">
 
-<img src="assets/music-collage-bbfcc9a0.webp" width="60%" alt="Music">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="傾いたレコードウォールに並ぶ、お気に入りのアルバムとシングル">
+
+<p><sub><b>シングル</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
+<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
 
 </div>
 

@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Hey, I'm XVSVT — a software engineering sophomore who'd rather build it myself than settle for almost right. Attack on Titan and Clannad live rent-free in my head, Battlefield 6 owns my evenings lately, and music is always on: shoegaze, ambient, whatever hits. Favorites below.
+Hi, I'm XVSVT — a software engineering sophomore. I like things done properly and would rather build it myself than settle for almost right. Attack on Titan and Clannad (团子大家族) live rent-free in my head, Battlefield 6 owns my evenings, and music is always on — I listen to all kinds of it. Favorite albums and singles are on the wall below.
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
@@ -12,7 +12,10 @@ Hey, I'm XVSVT — a software engineering sophomore who'd rather build it myself
 
 <div align="center">
 
-<img src="assets/music-collage-bbfcc9a0.webp" width="60%" alt="Music">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="Favorite albums and singles on a tilted record wall">
+
+<p><sub><b>Singles</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
+<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
 
 </div>
 

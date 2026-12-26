@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-XVSVT입니다. 소프트웨어공학 2학년. 할 거면 제대로, 대충 맞추느니 직접 만듭니다. 진격의 거인과 클라나드가 머릿속에 상주하고, 요즘 밤은 배틀필드 6. 이어폰은 거의 안 빼고 뭐든 듣습니다. 좋아하는 곡은 아래에.
+XVSVT입니다. 소프트웨어공학 2학년. 할 거면 제대로, 대충 맞추느니 직접 만듭니다. 진격의 거인과 클라나드(CLANNAD)가 머릿속에 상주하고, 요즘 밤은 배틀필드 6. 음악을 좋아해서 가리지 않고 다 듣습니다. 좋아하는 앨범과 싱글은 아래 레코드 월에.
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
@@ -12,7 +12,10 @@ XVSVT입니다. 소프트웨어공학 2학년. 할 거면 제대로, 대충 맞�
 
 <div align="center">
 
-<img src="assets/music-collage-bbfcc9a0.webp" width="60%" alt="Music">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="기울어진 레코드 월 위의 좋아하는 앨범과 싱글">
+
+<p><sub><b>싱글</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
+<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
 
 </div>
 
