@@ -34,7 +34,6 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 
 ![Isometric contributions](https://xvsvt-contributions.shjjkkmju.workers.dev/?v=2e6786ad)
 
-![Typing](assets/typing.svg)
 
 ![Language towers](assets/lang-towers-08214540.svg)
 
