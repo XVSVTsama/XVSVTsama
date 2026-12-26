@@ -32,14 +32,14 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=37881722&amp;lang=zh-CN" width="100%" alt="等距贡献图">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=a9286584&amp;lang=zh-CN" width="100%" alt="等距贡献图">
 
 
 
 
 
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=37881722&amp;lang=zh-CN" width="100%" alt="星星历史图"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=a9286584&amp;lang=zh-CN" width="100%" alt="星星历史图"></a>
 
 
 </div>
