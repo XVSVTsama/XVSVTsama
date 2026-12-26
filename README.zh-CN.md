@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Hi, I'm XVSVT. I tinker with proxy configs on my phone, write documentation in three languages, and build little Telegram plugins for myself. Most of what's here started as something I needed and couldn't find done the way I wanted.
+你好，我是 XVSVT。平时在手机上折腾代理配置，用三种语言写文档，也给自己做些 Telegram 小插件。这里的大多数东西，都是我自己需要、又找不到合心意现成的，才动手做的。
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
 [![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)
