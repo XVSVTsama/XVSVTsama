@@ -275,7 +275,7 @@ def cube(row, col, level, count):
     events, restores = [], []
     for i in _indices[(row, col)][:25]:  # cuboid recovery at most 25 times
         eat = (i / len(_path) - PHASE) % 1 * 0.72
-        restore = min(eat + RESTORE_FRAC * 0.72, 0.72)
+        restore = min(eat + 12 / len(_path) * 0.72, 0.72)  # matches simulation restore delay
         events += [(eat, 0), (restore, 1)]
         restores.append(restore)
     events.sort()
