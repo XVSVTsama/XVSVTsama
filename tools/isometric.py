@@ -187,8 +187,8 @@ def snake_overlay(row, col, x, y):
     right = f"{x+w/2},{cy-ch+th/2} {x},{cy-ch+th} {x},{cy+th} {x+w/2},{cy+th/2}"
     events = []
     for i in idxs:
-        events.append(((i / n - PHASE) % 1, 1))
-        events.append((((i + BODY) / n - PHASE) % 1, 0))
+        events.append(((i / n - PHASE) % 1 * 0.72, 1))
+        events.append((((i + BODY) / n - PHASE) % 1 * 0.72, 0))
     events.sort()
     init = events[-1][1]
     kt, vals = [0.0], [str(init)]
@@ -217,7 +217,7 @@ def snake_overlay(row, col, x, y):
             cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
         else:
             continue
-        th_ = (i / n - PHASE) % 1
+        th_ = (i / n - PHASE) % 1 * 0.72
         t0, t1 = min(th_ + 0.45 / n, 1), min(th_ + 1.45 / n, 1)
         eyes += (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
                  f'keyTimes="0;{t0:.4f};{min(t0+0.001,1):.4f};{t1:.4f};{min(t1+0.001,1):.4f};1" '
@@ -249,8 +249,8 @@ def cube(row, col, level, count):
     RESTORE_FRAC = 0.16
     events, restores = [], []
     for i in _indices[(row, col)][:25]:  # cuboid recovery at most 25 times
-        eat = (i / len(_path) - PHASE) % 1
-        restore = (eat + RESTORE_FRAC) % 1
+        eat = (i / len(_path) - PHASE) % 1 * 0.72
+        restore = min(eat + RESTORE_FRAC * 0.72, 0.72)
         events += [(eat, 0), (restore, 1)]
         restores.append(restore)
     events.sort()
@@ -314,11 +314,15 @@ for _birth in (140, 280):
                  f'<circle cx="{_ex}" cy="{_ey-_ch+_th/2}" r="1.6" fill="#a21caf"/></g>')
 # baby snakes: same species, same trajectory function P(s-kd), purple cubes
 babies = ""
+_occupied = {}
+for _i in range(len(_path)):
+    _occupied.setdefault(_i, set()).update(_path[max(_i - BODY, 0):_i + 1])
 for _birth, _lag in ((166, 70), (306, 140)):
     for _i in range(_birth, min(len(_path), 420)):
         _cell = _path[max(_i - _lag, 0)]
-        if _cell in _path[max(_i - BODY, 0):_i + 1]:
-            continue  # snakes must never overlap
+        if _cell in _occupied.get(_i, set()):
+            continue  # no snake overlaps any other snake
+        _occupied.setdefault(_i, set()).add(_cell)
         _x, _y = _cell_xy(_cell)
         _w, _th, _ch = TW * 0.92, TW * 0.46, TW * 0.46
         _t0 = _i / len(_path) * 0.72
@@ -349,16 +353,38 @@ endgame_template = """
 <text x="{W62}" y="{H58}" font-size="22">❗</text>
 <text x="{W70}" y="{H64}" font-size="22">❗</text>
 <text x="{W55}" y="{H66}" font-size="22">❗</text>
+<defs>
+<linearGradient id="meteorTrail" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f97316" stop-opacity="0"/>
+<stop offset="0.7" stop-color="#fb923c" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#fef3c7" stop-opacity="0.95"/>
+</linearGradient>
+<radialGradient id="meteorHead">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.35" stop-color="#fde68a"/>
+<stop offset="0.75" stop-color="#f97316"/>
+<stop offset="1" stop-color="#991b1b" stop-opacity="0"/>
+</radialGradient>
+</defs>
 <g opacity="0">
 <animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
  keyTimes="0;0.86;0.875;0.92;0.94;1" values="0;0;1;1;0;0"/>
 <animateTransform attributeName="transform" type="translate" dur="{DUR}s" repeatCount="indefinite"
- keyTimes="0;0.86;0.92;1" values="-160 -120;-160 -120;60 40;60 40"/>
-<circle cx="{W62}" cy="{H60}" r="10" fill="#f97316"/>
-<circle cx="{W72}" cy="{H66}" r="8" fill="#ef4444"/>
-<circle cx="{W54}" cy="{H68}" r="7" fill="#facc15"/>
-<text x="{W62}" y="{H60}" text-anchor="middle" font-size="26">💥</text>
-<text x="{W72}" y="{H66}" text-anchor="middle" font-size="22">💥</text>
+ keyTimes="0;0.86;0.92;1" values="-220 -160;-220 -160;40 30;40 30"/>
+<polygon points="{W62},{H60} {W62m90},{H60m70} {W62m18},{H60p4}" fill="url(#meteorTrail)"/>
+<polygon points="{W72},{H66} {W72m80},{H66m62} {W72m14},{H66p4}" fill="url(#meteorTrail)"/>
+<circle cx="{W62}" cy="{H60}" r="17" fill="url(#meteorHead)"/>
+<circle cx="{W72}" cy="{H66}" r="14" fill="url(#meteorHead)"/>
+<circle cx="{W62m24}" cy="{H60m18}" r="2.2" fill="#fdba74"/>
+<circle cx="{W62m44}" cy="{H60m34}" r="1.6" fill="#fed7aa"/>
+<circle cx="{W72m20}" cy="{H66m15}" r="1.8" fill="#fdba74"/>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
+ keyTimes="0;0.915;0.925;0.95;1" values="0;0;0.9;0;0"/>
+<ellipse cx="{W62p40}" cy="{H60p30}" rx="70" ry="20" fill="#fef3c7"/>
+<ellipse cx="{W72p40}" cy="{H66p30}" rx="54" ry="16" fill="#ffedd5"/>
+</g>
 </g>
 </g>
 """
@@ -386,7 +412,12 @@ for _readme, angel_text in ANGEL.items():
         W_=W, H_=H, W2=W/2, W62=W*0.62, W70=W*0.70, W55=W*0.55, W72=W*0.72, W54=W*0.54,
         H58=H*0.58, H64=H*0.64, H66=H*0.66, H60=H*0.60, H68=H*0.68,
         W2m52=W/2-52, W2m8=W/2-8, W2m2=W/2-2, W2p52=W/2+52, W2p8=W/2+8, W2p2=W/2+2,
-        W2p20=W/2+20, W2m20=W/2-20, DUR=DUR, angel_text=angel_text)
+        W2p20=W/2+20, W2m20=W/2-20, DUR=DUR, angel_text=angel_text,
+        W62m90=W*0.62-90, H60m70=H*0.60-70, W62m18=W*0.62-18, H60p4=H*0.60+4,
+        W72m80=W*0.72-80, H66m62=H*0.66-62, W72m14=W*0.72-14, H66p4=H*0.66+4,
+        W62m24=W*0.62-24, H60m18=H*0.60-18, W62m44=W*0.62-44, H60m34=H*0.60-34,
+        W72m20=W*0.72-20, H66m15=H*0.66-15, W62p40=W*0.62+40, H60p30=H*0.60+30,
+        W72p40=W*0.72+40, H66p30=H*0.66+30)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="'Segoe UI', Ubuntu, sans-serif">
 <text x="28" y="36" fill="{ACCENT}" font-size="19" font-weight="700">{USER} Contributions</text>
 <text x="28" y="60" fill="{MUTED}" font-size="13">{(SEASON[0] + " · ") if SEASON else ""}{total} contributions in the last year · {user["public_repos"]} public repos · {user["followers"]} followers · {stars} stars</text>
