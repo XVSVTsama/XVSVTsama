@@ -1,0 +1,41 @@
+const SHADES = {0:["#3a3348","#2c2638","#241e30"],1:["#7c3aed","#6d28d9","#5b21b6"],
+2:["#8b5cf6","#7c3aed","#6d28d9"],3:["#a78bfa","#8b5cf6","#7c3aed"],4:["#c4b5fd","#a78bfa","#8b5cf6"]};
+export default {
+  async fetch() {
+    const html = await (await fetch("https://github.com/users/XVSVTsama/contributions",
+      {headers: {"User-Agent": "Mozilla/5.0"}})).text();
+    const cells = new Map();
+    for (const m of html.matchAll(/data-date="[\d-]+" id="contribution-day-component-(\d+)-(\d+)" data-level="(\d)"/g))
+      cells.set(`${m[1]},${m[2]}`, {row:+m[1], col:+m[2], level:+m[3], count:0});
+    for (const m of html.matchAll(/for="contribution-day-component-(\d+)-(\d+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
+      const c = cells.get(`${m[1]},${m[2]}`), cm = m[3].match(/(\d+) contribution/);
+      if (c && cm) c.count = +cm[1];
+    }
+    const list = [...cells.values()];
+    const total = list.reduce((a,c)=>a+c.count,0);
+    const maxCount = Math.max(...list.map(c=>c.count),1);
+    const maxCol = Math.max(...list.map(c=>c.col));
+    const TW=15, TH=7.5, W=Math.floor((maxCol+7)*TW/2+60), baseY=92;
+    const H=Math.floor(baseY+(maxCol+7)*TH/2+56), ox=30+6*TW/2;
+    const ease=t=>{const u=t-1;return 1+2.2*u**3+1.2*u**2;};
+    let polys="";
+    for (const c of list.sort((a,b)=>(a.row+a.col)-(b.row+b.col)||a.col-b.col)) {
+      const x=ox+(c.col-c.row)*TW/2, y=baseY+(c.col+c.row)*TH/2;
+      polys+=`<polygon points="${x},${y} ${x+TW/2},${y+TH/2} ${x},${y+TH} ${x-TW/2},${y+TH/2}" fill="${SHADES[0][0]}"/>`;
+      if (!c.level) continue;
+      const h=6+54*Math.sqrt(c.count/maxCount), [tc,lc,rc]=SHADES[c.level];
+      const pts=f=>{const hh=2+(h-2)*f;return {
+        top:`${x},${(y-hh).toFixed(1)} ${x+TW/2},${(y-hh+TH/2).toFixed(1)} ${x},${(y-hh+TH).toFixed(1)} ${x-TW/2},${(y-hh+TH/2).toFixed(1)}`,
+        left:`${x-TW/2},${(y-hh+TH/2).toFixed(1)} ${x},${(y-hh+TH).toFixed(1)} ${x},${y+TH} ${x-TW/2},${y+TH/2}`,
+        right:`${x+TW/2},${(y-hh+TH/2).toFixed(1)} ${x},${(y-hh+TH).toFixed(1)} ${x},${y+TH} ${x+TW/2},${y+TH/2}`};};
+      const begin=(c.col*0.03+c.row*0.01).toFixed(2);
+      const rise=face=>`<animate attributeName="points" dur="1.2s" begin="${begin}s" fill="freeze" keyTimes="0;0.35;0.7;1" values="${[0,0.35,0.7,1].map(t=>pts(Math.max(ease(t),0.01))[face]).join(";")}"/>`;
+      polys+=`<polygon points="${pts(0.01).left}" fill="${lc}">${rise("left")}</polygon>`
+            +`<polygon points="${pts(0.01).right}" fill="${rc}">${rise("right")}</polygon>`
+            +`<polygon points="${pts(0.01).top}" fill="${tc}">${rise("top")}</polygon>`;
+    }
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><rect width="${W}" height="${H}" fill="#171221"/><text x="28" y="36" fill="#8b5cf6" font-size="19" font-weight="700">XVSVTsama Contributions</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} contributions in the last year</text>${polys}</svg>`;
+    return new Response(svg, {headers: {"Content-Type":"image/svg+xml",
+      "Cache-Control":"no-cache, no-store, must-revalidate"}});
+  }
+};
