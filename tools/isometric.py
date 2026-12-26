@@ -68,7 +68,7 @@ base_y = 92
 H = int(base_y + (max_col + 7) * TH / 2 + 56)
 origin_x = 30 + 6 * TW / 2
 
-DUR = 110  # greedy run seconds
+DUR = 180  # snakes + angel endgame loop seconds
 PHASE = 0.0
 # real-time greedy decision: each step scores the 3 non-reversing directions
 # by target height + surrounding density, chooses the best; no fixed route
@@ -248,7 +248,7 @@ def cube(row, col, level, count):
         return base + snake_cube
     RESTORE_FRAC = 0.16
     events, restores = [], []
-    for i in _indices[(row, col)]:
+    for i in _indices[(row, col)][:25]:  # cuboid recovery at most 25 times
         eat = (i / len(_path) - PHASE) % 1
         restore = (eat + RESTORE_FRAC) % 1
         events += [(eat, 0), (restore, 1)]
@@ -295,31 +295,114 @@ def cube(row, col, level, count):
 polys = "".join(cube(r, c, cells[(r, c)]["level"], cells[(r, c)]["count"])
                 for r, c in sorted(cells, key=lambda k: (k[0] + k[1], k[1])))
 
+# --- reproduction: eggs at eaten-length thresholds, hatch into baby snakes (max 3) ---
+def _cell_xy(cell):
+    return (origin_x + (cell[1] - cell[0]) * TW / 2,
+            base_y + (cell[1] + cell[0]) * TH / 2)
+eggs = ""
+for _birth in (140, 280):
+    if _birth < len(_path):
+        _ex, _ey = _cell_xy(_path[_birth])
+        _t0, _t1 = _birth / len(_path) * 0.72, (_birth + 26) / len(_path) * 0.72
+        eggs += (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+                 f'keyTimes="0;{_t0:.4f};{min(_t0+0.002,1):.4f};{_t1:.4f};{min(_t1+0.002,1):.4f};1" values="0;0;1;1;0;0"/>'
+                 f'<ellipse cx="{_ex}" cy="{_ey}" rx="5" ry="7" fill="#fff7ed" stroke="#c4b5fd" stroke-width="1.5"/>'
+                 f'<circle cx="{_ex-1.5}" cy="{_ey-2}" r="1.2" fill="#c4b5fd"/>'
+                 f'<circle cx="{_ex+2}" cy="{_ey+2}" r="1" fill="#c4b5fd"/></g>')
+# baby snakes: follow the same decision path delayed, smaller, born from eggs
+babies = ""
+for _birth, _shade in ((166, "#f0abfc"), (306, "#67e8f9")):
+    for _k in range(4):
+        _pts = []
+        for _i in range(_birth, min(len(_path), 420)):
+            _x, _y = _cell_xy(_path[max(_i - _k, 0)])
+            _pts.append(f"{_x:.0f},{_y:.0f}")
+        if _pts:
+            babies += (f'<polyline points="{" ".join(_pts)}" fill="none" stroke="{_shade}" '
+                       f'stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 9999" opacity="0">'
+                       f'<animate attributeName="stroke-dashoffset" dur="{DUR}s" repeatCount="indefinite" '
+                       f'keyTimes="0;{_birth/len(_path)*0.72:.4f};0.72;1" values="0;0;-4200;-4200"/>'
+                       f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+                       f'keyTimes="0;{_birth/len(_path)*0.72:.4f};{min(_birth/len(_path)*0.72+0.01,1):.4f};0.80;0.82;1" '
+                       f'values="0;0;0.9;0.9;0;0"/></polyline>')
+# --- endgame: freeze, fade, angel XVSVT descends, meteors, restore, angel leaves ---
+endgame_template = """
+<g opacity="0">
+<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
+ keyTimes="0;0.72;0.74;0.97;0.99;1" values="0;0;1;1;0;0"/>
+<rect x="0" y="0" width="{W_}" height="{H_}" fill="#ffffff" opacity="0.55"/>
+<g>
+<animateTransform attributeName="transform" type="translate" dur="{DUR}s" repeatCount="indefinite"
+ keyTimes="0;0.74;0.80;0.93;0.97;1" values="0 -90;0 -90;0 0;0 0;0 -90;0 -90"/>
+<ellipse cx="{W2}" cy="86" rx="34" ry="8" fill="none" stroke="#facc15" stroke-width="3"/>
+<polygon points="{W2m52},150 {W2m8},112 {W2m2},150" fill="#e0e7ff"/>
+<polygon points="{W2p52},150 {W2p8},112 {W2p2},150" fill="#e0e7ff"/>
+<polygon points="{W2},104 {W2p20},168 {W2m20},168" fill="#f8fafc"/>
+<circle cx="{W2}" cy="98" r="13" fill="#fde68a"/>
+<text x="{W2}" y="80" text-anchor="middle" fill="#8b5cf6" font-size="15" font-weight="700">xvsvt</text>
+</g>
+<text x="{W2}" y="196" text-anchor="middle" fill="#241b2e" font-size="12.5">{angel_text}</text>
+<text x="{W62}" y="{H58}" font-size="22">❗</text>
+<text x="{W70}" y="{H64}" font-size="22">❗</text>
+<text x="{W55}" y="{H66}" font-size="22">❗</text>
+<g opacity="0">
+<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
+ keyTimes="0;0.86;0.875;0.92;0.94;1" values="0;0;1;1;0;0"/>
+<animateTransform attributeName="transform" type="translate" dur="{DUR}s" repeatCount="indefinite"
+ keyTimes="0;0.86;0.92;1" values="-160 -120;-160 -120;60 40;60 40"/>
+<circle cx="{W62}" cy="{H60}" r="10" fill="#f97316"/>
+<circle cx="{W72}" cy="{H66}" r="8" fill="#ef4444"/>
+<circle cx="{W54}" cy="{H68}" r="7" fill="#facc15"/>
+<text x="{W62}" y="{H60}" text-anchor="middle" font-size="26">💥</text>
+<text x="{W72}" y="{H66}" text-anchor="middle" font-size="22">💥</text>
+</g>
+</g>
+"""
+
 legend = ""
 for i, level in enumerate(range(5)):
     x = W - 150 + i * 24
     top_c, _, _ = SHADES[level]
     legend += f'<polygon points="{x},{H-24} {x+8},{H-20} {x},{H-16} {x-8},{H-20}" fill="{top_c}"/>'
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="'Segoe UI', Ubuntu, sans-serif">
+ANGEL = {
+    "README.md": "You ate all my contributions, so I will 'eat' you, then create cuboids",
+    "README.zh-CN.md": "你们吃掉了我所有的贡献，那么我会‘吃掉’你们，然后创建长方体",
+    "README.zh-TW.md": "你們吃掉了我所有的貢獻，那麼我會「吃掉」你們，然後創建長方體",
+    "README.ja.md": "私の貢献を全部食べたね。なら私が君たちを「食べて」、直方体を作ろう",
+    "README.ru.md": "Вы съели все мои вклады, так что я «съем» вас, а затем создам кубоиды",
+    "README.fa.md": "همهٔ مشارکت‌هایم را خوردید، پس من شما را «می‌خورم» و بعد مکعب‌مستطیل می‌سازم",
+    "README.ko.md": "내 기여를 전부 먹었으니, 내가 너희를 '먹고' 직육면체를 만들겠다",
+    "README.fr.md": "Vous avez mangé toutes mes contributions, alors je vais vous « manger », puis créer des cuboïdes",
+    "README.it.md": "Avete mangiato tutti i miei contributi, quindi vi «mangerò» e poi creerò cuboidi",
+}
+root = pathlib.Path(__file__).resolve().parent.parent
+for _readme, angel_text in ANGEL.items():
+    endgame = endgame_template.format(
+        W_=W, H_=H, W2=W/2, W62=W*0.62, W70=W*0.70, W55=W*0.55, W72=W*0.72, W54=W*0.54,
+        H58=H*0.58, H64=H*0.64, H66=H*0.66, H60=H*0.60, H68=H*0.68,
+        W2m52=W/2-52, W2m8=W/2-8, W2m2=W/2-2, W2p52=W/2+52, W2p8=W/2+8, W2p2=W/2+2,
+        W2p20=W/2+20, W2m20=W/2-20, DUR=DUR, angel_text=angel_text)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="'Segoe UI', Ubuntu, sans-serif">
 <text x="28" y="36" fill="{ACCENT}" font-size="19" font-weight="700">{USER} Contributions</text>
 <text x="28" y="60" fill="{MUTED}" font-size="13">{(SEASON[0] + " · ") if SEASON else ""}{total} contributions in the last year · {user["public_repos"]} public repos · {user["followers"]} followers · {stars} stars</text>
 {polys}
+{eggs}{babies}{endgame}
 <text x="{W-178}" y="{H-16}" fill="{MUTED}" font-size="11">Less</text>
 {legend}
 <text x="{W-24}" y="{H-16}" fill="{MUTED}" font-size="11">More</text>
 </svg>
 '''
-root = pathlib.Path(__file__).resolve().parent.parent
-digest = hashlib.sha256(svg.encode()).hexdigest()[:8]
-name = f"contributions-{digest}.svg"
-for old_file in (root / "assets").glob("contributions-*.svg"):
-    if old_file.name != name:
-        old_file.unlink()
-path = root / "assets" / name
-path.write_text(svg, encoding="utf-8")
-for readme in root.glob("README*.md"):
-    text = readme.read_text(encoding="utf-8")
+    digest = hashlib.sha256(svg.encode()).hexdigest()[:8]
+    lang = _readme.replace("README", "").replace(".md", "").strip(".") or "en"
+    name = f"contributions-{lang}-{digest}.svg"
+    path = root / "assets" / name
+    path.write_text(svg, encoding="utf-8")
+    text = (root / _readme).read_text(encoding="utf-8")
     text = re.sub(r"assets/contributions-[A-Za-z0-9-]+\.svg", f"assets/{name}", text)
-    readme.write_text(text, encoding="utf-8")
+    (root / _readme).write_text(text, encoding="utf-8")
+    print(f"wrote {path}")
+for old_file in (root / "assets").glob("contributions-*.svg"):
+    if not re.search(r"contributions-(en|zh-CN|zh-TW|ja|ru|fa|ko|fr|it)-[0-9a-f]{8}\.svg", old_file.name):
+        old_file.unlink()
 print(f"wrote {path}: {W}x{H}, cells={len(cells)}, total={total}, max_day={max_count}")
