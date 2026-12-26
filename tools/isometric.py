@@ -176,19 +176,30 @@ def cube(row, col, level, count):
     kt.append(1.0); vals.append(str(init))
     anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
             f'keyTimes="{";".join(f"{k:.4f}" for k in kt)}" values="{";".join(vals)}"/>')
-    # regrow: rise from the ground over RISE seconds starting at restore time
-    RISE = 1.6 / DUR
-    flat_top = f"{x},{y-2} {x+TW/2},{y-2+TH/2} {x},{y-2+TH} {x-TW/2},{y-2+TH/2}"
-    flat_left = f"{x-TW/2},{y-2+TH/2} {x},{y-2+TH} {x},{y+TH} {x-TW/2},{y+TH/2}"
-    flat_right = f"{x+TW/2},{y-2+TH/2} {x},{y-2+TH} {x},{y+TH} {x+TW/2},{y+TH/2}"
-    r0, r1 = restore, min(restore + RISE, 1)
-    def rise(flat, full):
+    # regrow: rise from ground following easeOutBack curve
+    # f(t) = 1 + (s+1)(t-1)^3 + s(t-1)^2, s=1.2: fast start, slight overshoot, settle
+    RISE = 1.8 / DUR
+    def ease(t):
+        u = t - 1
+        return 1 + 2.2 * u ** 3 + 1.2 * u ** 2
+    def points_at(frac):
+        hh = 2 + (h - 2) * frac
+        return {
+            "top": f"{x},{y-hh:.1f} {x+TW/2},{y-hh+TH/2:.1f} {x},{y-hh+TH:.1f} {x-TW/2},{y-hh+TH/2:.1f}",
+            "left": f"{x-TW/2},{y-hh+TH/2:.1f} {x},{y-hh+TH:.1f} {x},{y+TH} {x-TW/2},{y+TH/2}",
+            "right": f"{x+TW/2},{y-hh+TH/2:.1f} {x},{y-hh+TH:.1f} {x},{y+TH} {x+TW/2},{y+TH/2}",
+        }
+    steps = [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0]
+    r0 = restore
+    def rise(face):
+        kts = [0.0] + [min(r0 + RISE * t, 1) for t in steps] + [1.0]
+        vals = [points_at(1)[face]] + [points_at(ease(t))[face] for t in steps] + [points_at(1)[face]]
         return (f'<animate attributeName="points" dur="{DUR}s" repeatCount="indefinite" '
-                f'keyTimes="0;{r0:.4f};{r1:.4f};1" values="{full};{flat};{full};{full}"/>')
+                f'keyTimes="{";".join(f"{k:.4f}" for k in kts)}" values="{";".join(vals)}"/>')
     return (base + f'<g>{anim}'
-            f'<polygon points="{left}" fill="{left_c}">{rise(flat_left, left)}</polygon>'
-            f'<polygon points="{right}" fill="{right_c}">{rise(flat_right, right)}</polygon>'
-            f'<polygon points="{top}" fill="{top_c}">{rise(flat_top, top)}</polygon>'
+            f'<polygon points="{left}" fill="{left_c}">{rise("left")}</polygon>'
+            f'<polygon points="{right}" fill="{right_c}">{rise("right")}</polygon>'
+            f'<polygon points="{top}" fill="{top_c}">{rise("top")}</polygon>'
             f'</g>' + snake_cube)
 
 def virtual_overlay(row, col):

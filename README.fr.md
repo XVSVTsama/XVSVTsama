@@ -32,7 +32,7 @@ Maintenance de configurations et de jeux de règles mihomo, rédaction de la doc
 
 <div align="center">
 
-![Isometric contributions](assets/contributions-498f85f5.svg)
+![Isometric contributions](assets/contributions-9975193b.svg)
 
 ![Typing](assets/typing.svg)
 
