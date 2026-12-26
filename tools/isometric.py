@@ -435,6 +435,15 @@ for i, level in enumerate(range(5)):
     top_c, _, _ = SHADES[level]
     legend += f'<polygon points="{x},{H-24} {x+8},{H-20} {x},{H-16} {x-8},{H-20}" fill="{top_c}"/>'
 
+# export simulation for WebP recording (simulation itself uncompressed)
+pathlib.Path(__file__).with_name("sim.json").write_text(json.dumps({
+    "cells": [[r, c, v["level"], v["count"]] for (r, c), v in cells.items()],
+    "max_count": max_count, "total_steps": _total_steps,
+    "snakes": [{"birth": sn["birth"], "path": sn["path"]} for sn in _snakes],
+    "eggs": _eggs,
+    "cube_events": {f"{r},{c}": v for (r, c), v in _cube_events.items()},
+    "shades": SHADES, "total": total,
+}), encoding="utf-8")
 ANGEL = {
     "README.md": "You ate all my contributions, so I will 'eat' you, then create cuboids",
     "README.zh-CN.md": "你们吃掉了我所有的贡献，那么我会‘吃掉’你们，然后创建长方体",
