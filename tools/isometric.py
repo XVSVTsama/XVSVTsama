@@ -101,10 +101,10 @@ def snake_overlay(row, col, x, y):
     # body occupies cells idx..idx+BODY-1 as head passes; in loop time:
     t_head = (idx / n - PHASE) % 1
     t_tail = ((idx + BODY) / n - PHASE) % 1
-    w = TW * 0.9
+    w = TW * 0.92
     th = w / 2
-    ch = th + 5
-    cy = y - 6
+    ch = th
+    cy = y
     top = f"{x},{cy-ch} {x+w/2},{cy-ch+th/2} {x},{cy-ch+th} {x-w/2},{cy-ch+th/2}"
     left = f"{x-w/2},{cy-ch+th/2} {x},{cy-ch+th} {x},{cy+th} {x-w/2},{cy+th/2}"
     right = f"{x+w/2},{cy-ch+th/2} {x},{cy-ch+th} {x},{cy+th} {x+w/2},{cy+th/2}"
