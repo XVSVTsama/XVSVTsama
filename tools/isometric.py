@@ -68,7 +68,7 @@ base_y = 92
 H = int(base_y + (max_col + 7) * TH / 2 + 56)
 origin_x = 30 + 6 * TW / 2
 
-DUR = 420  # snakes + angel endgame loop seconds
+DUR = 180  # snakes + angel endgame loop seconds
 PHASE = 0.0
 # real-time greedy decision: each step scores the 3 non-reversing directions
 # by target height + surrounding density, chooses the best; no fixed route
@@ -214,7 +214,7 @@ def top_center(row, col):
     return (origin_x + (col - row) * TW / 2,
             base_y + (col + row) * TH / 2 - h + TH / 2)
 
-SNAKE_SHADES = [("#f5f0ff", "#a78bfa", "#6d28d9"), ("#e9d5ff", "#957ff2", "#5b21b6"),
+SNAKE_SHADES = [("#c4b5fd", "#7c3aed", "#4c1d95"), ("#e9d5ff", "#957ff2", "#5b21b6"),
                 ("#ddd6fe", "#8b5cf6", "#4c1d95"), ("#c4b5fd", "#7c4dff", "#3b1478"),
                 ("#b7a6fb", "#7148d6", "#2e1065")]
 BODY = len(SNAKE_SHADES)
@@ -226,7 +226,7 @@ def snake_overlay(row, col, x, y):
     idx = idxs[0]
     n = _total_steps
     t_head = (idx / n - PHASE) % 1
-    w = TW * 0.92
+    w = TW * 1.15
     th = w / 2
     ch = th
     cy = y
