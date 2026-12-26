@@ -32,14 +32,14 @@ Hi, I'm XVSVT. I like things done properly and would rather build it myself than
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=a9286584&amp;lang=en" width="100%" alt="Isometric contributions">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=47e4bd8e&amp;lang=en" width="100%" alt="Isometric contributions">
 
 
 
 
 
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=a9286584&amp;lang=en" width="100%" alt="Star History Chart"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=47e4bd8e&amp;lang=en" width="100%" alt="Star History Chart"></a>
 
 
 </div>
