@@ -88,6 +88,52 @@ def top_center(row, col):
     return (origin_x + (col - row) * TW / 2,
             base_y + (col + row) * TH / 2 - h + TH / 2)
 
+SNAKE_SHADES = [("#f5f0ff", "#a78bfa", "#6d28d9"), ("#e9d5ff", "#957ff2", "#5b21b6"),
+                ("#ddd6fe", "#8b5cf6", "#4c1d95"), ("#c4b5fd", "#7c4dff", "#3b1478"),
+                ("#b7a6fb", "#7148d6", "#2e1065")]
+BODY = len(SNAKE_SHADES)
+
+def snake_overlay(row, col, x, y):
+    """Snake segment cube for this cell, visible while the body passes.
+    Drawn in painter order with the contribution cubes, so occlusion is real."""
+    idx = _index[(row, col)]
+    n = len(_path)
+    # body occupies cells idx..idx+BODY-1 as head passes; in loop time:
+    t_head = (idx / n - PHASE) % 1
+    t_tail = ((idx + BODY) / n - PHASE) % 1
+    w = TW * 0.9
+    th = w / 2
+    ch = th + 5
+    cy = y - 6
+    top = f"{x},{cy-ch} {x+w/2},{cy-ch+th/2} {x},{cy-ch+th} {x-w/2},{cy-ch+th/2}"
+    left = f"{x-w/2},{cy-ch+th/2} {x},{cy-ch+th} {x},{cy+th} {x-w/2},{cy+th/2}"
+    right = f"{x+w/2},{cy-ch+th/2} {x},{cy-ch+th} {x},{cy+th} {x+w/2},{cy+th/2}"
+    # opacity window [t_head, t_tail], handling wrap
+    if t_head < t_tail:
+        kt = f"0;{t_head:.4f};{min(t_head+0.002,1):.4f};{t_tail:.4f};{min(t_tail+0.002,1):.4f};1"
+        vals = "0;0;1;1;0;0"
+    else:
+        kt = f"0;{t_tail:.4f};{min(t_tail+0.002,1):.4f};{t_head:.4f};{min(t_head+0.002,1):.4f};1"
+        vals = "1;1;0;0;1;1"
+    anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+            f'keyTimes="{kt}" values="{vals}"/>')
+    # shade cycles head->tail while visible
+    faces = ""
+    for face_i, points in enumerate([left, right, top]):
+        order = [1, 2, 0][face_i]
+        colors = ";".join(sh[order] for sh in SNAKE_SHADES)
+        faces += (f'<polygon points="{points}" fill="{SNAKE_SHADES[0][order]}">'
+                  f'<animate attributeName="fill" dur="{DUR}s" repeatCount="indefinite" '
+                  f'begin="{-t_head * DUR:.2f}s" keyTimes="0;0.2;0.4;0.6;0.8;1" '
+                  f'values="{colors};{SNAKE_SHADES[-1][order]}"/></polygon>')
+    eyes = (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+            f'keyTimes="0;{t_head:.4f};{min(t_head+0.002,1):.4f};{min(t_head+BODY/n,1):.4f};1" '
+            f'values="0;0;1;0;0"/>'
+            f'<circle cx="{x-2.4}" cy="{cy-ch+th/2-1}" r="1.2" fill="#241b2e"/>'
+            f'<circle cx="{x+2.4}" cy="{cy-ch+th/2-1}" r="1.2" fill="#241b2e"/></g>')
+    return f'<g opacity="0">{anim}{faces}</g>' + eyes
+
+
 def cube(row, col, level, count):
     x = origin_x + (col - row) * TW / 2
     y = base_y + (col + row) * TH / 2
@@ -98,8 +144,9 @@ def cube(row, col, level, count):
     right = f"{x+TW/2},{y-h+TH/2} {x},{y-h+TH} {x},{y+TH} {x+TW/2},{y+TH/2}"
     base = (f'<polygon points="{x},{y} {x+TW/2},{y+TH/2} {x},{y+TH} {x-TW/2},{y+TH/2}" '
             f'fill="{SHADES[0][0]}"/>')
+    snake_cube = snake_overlay(row, col, x, y)
     if level == 0:
-        return base
+        return base + snake_cube
     t = _index[(row, col)] / len(_path)
     eat = (t - PHASE) % 1
     start = "0" if t < PHASE else "1"
@@ -108,35 +155,8 @@ def cube(row, col, level, count):
             f'values="{start};{start};0;0;{start}"/>')
     return (base + f'<g>{anim}<polygon points="{left}" fill="{left_c}"/>'
             f'<polygon points="{right}" fill="{right_c}"/>'
-            f'<polygon points="{top}" fill="{top_c}"/></g>')
+            f'<polygon points="{top}" fill="{top_c}"/></g>' + snake_cube)
 
-def snake():
-    motion = "M" + " L".join(f"{top_center(r, c)[0]:.1f},{top_center(r, c)[1] - 4:.1f}"
-                              for r, c in _path)
-    segs = ""
-    # isometric cube segments: (top, left, right) purple shades, head lightest
-    shades = [("#f5f0ff", "#a78bfa", "#6d28d9"), ("#e9d5ff", "#957ff2", "#5b21b6"),
-              ("#ddd6fe", "#8b5cf6", "#4c1d95"), ("#c4b5fd", "#7c4dff", "#3b1478"),
-              ("#b7a6fb", "#7148d6", "#2e1065")]
-    for i, (top_c, left_c, right_c) in reversed(list(enumerate(shades))):
-        w = TW * 0.82
-        th = w / 2
-        ch = th  # true cube: vertical edge equals projected top edge
-        begin = -PHASE * DUR - i * DUR / len(_path) * 2.6
-        segs += (
-            f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" begin="{begin:.2f}s" path="{motion}"/>'
-            f'<polygon points="{-w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} 0,{th:.1f} {-w/2:.1f},{th/2:.1f}" fill="{left_c}"/>'
-            f'<polygon points="{w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} 0,{th:.1f} {w/2:.1f},{th/2:.1f}" fill="{right_c}"/>'
-            f'<polygon points="0,{-ch:.1f} {w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} {-w/2:.1f},{-ch+th/2:.1f}" fill="{top_c}"/>'
-            f'</g>')
-    # eyes on the head cube top face + tongue
-    segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" begin="{-PHASE * DUR:.2f}s" path="{motion}"/>'
-             f'<circle cx="-2.6" cy="-4.6" r="1.2" fill="#241b2e"/>'
-             f'<circle cx="2.6" cy="-4.6" r="1.2" fill="#241b2e"/>'
-             f'</g>')
-    return segs
-
-# painter's order: back (small col+row) first
 polys = "".join(cube(r, c, cells[(r, c)]["level"], cells[(r, c)]["count"])
                 for r, c in sorted(cells, key=lambda k: (k[0] + k[1], k[1])))
 
@@ -150,7 +170,6 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <text x="28" y="36" fill="{ACCENT}" font-size="19" font-weight="700">{USER} Contributions</text>
 <text x="28" y="60" fill="{MUTED}" font-size="13">{(SEASON[0] + " · ") if SEASON else ""}{total} contributions in the last year · {user["public_repos"]} public repos · {user["followers"]} followers · {stars} stars</text>
 {polys}
-{snake()}
 <text x="{W-178}" y="{H-16}" fill="{MUTED}" font-size="11">Less</text>
 {legend}
 <text x="{W-24}" y="{H-16}" fill="{MUTED}" font-size="11">More</text>
