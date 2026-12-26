@@ -83,95 +83,119 @@ def _score(cell, heading, eaten_at, step):
     fresh = 0 if step - eaten_at.get(cell, -999) > 90 else -400
     return _height(cell) ** 2 / 4 + _height(cell) * 8 + density * 0.4 + fresh
 _start_cell = (0, max_col)  # first snake: top-right corner, deterministic fate
-_path = [_start_cell]
-_heading = (1, 0)
-_eaten = {_start_cell: 0}
-_states = {(_start_cell, _heading)}
-_breaks = 0
 _cuboids = {c for c in cells if cells[c]["level"] > 0}
 _present = set(_cuboids)
 _restores_left = {c: 25 for c in _cuboids}
 _restore_at = {}
 _permanent = set()
 _recent = []
-_last_eat = 0
+_eggs = []  # (cell, laid_step, hatch_step)
+_snakes = [{"path": [_start_cell], "heading": (1, 0), "states": {(_start_cell, (1, 0))},
+            "eaten_len": 0, "birth": 0, "last_eat": 0}]
+from collections import deque
+_total_steps = 0
 for _step in range(1, 18000):
+    _total_steps = _step
     for _c, _when in list(_restore_at.items()):
-        if _when <= _step:
+        if _when <= _step and _c not in [e[0] for e in _eggs if e[1] <= _step < e[2]]:
             _present.add(_c); del _restore_at[_c]
     if len(_permanent) >= len(_cuboids):
-        break  # all cuboids gone, all recoveries exhausted -> endgame
-    # full-graph analysis: score every cell, pick the best target
-    _target, _best = None, -1e18
-    for _cell in _present:
-        _penalty = 0.0
-        for _past, _when in _recent[-160:]:
-            _age = _step - _when
-            if _age > 220:
-                continue
-            _dist2 = (_cell[0] - _past[0]) ** 2 + (_cell[1] - _past[1]) ** 2
-            if _dist2 <= 36:
-                _penalty += 120 * math.exp(-_age / 45) / (1 + _dist2)
-        _density = sum(_height((_cell[0] + dr, _cell[1] + dc))
-                       for dr in (-1, 0, 1) for dc in (-2, -1, 0, 1, 2))
-        _value = _height(_cell) ** 2 / 4 + _height(_cell) * 8 + _density * 0.4
-        _dist = abs(_cell[0] - _path[-1][0]) + abs(_cell[1] - _path[-1][1])
-        _value -= _dist * (30 if _step - _last_eat > 200 else 2) + _penalty
-        if _value > _best:
-            _best, _target = _value, _cell
-    # BFS to target, first step cannot reverse heading or hit body
-    from collections import deque
-    _start = _path[-1]
-    _queue = deque([(_start, _heading, None)])
-    _seen = {(_start, _heading)}
-    _first = None
-    while _queue:
-        _cell, _head, _fst = _queue.popleft()
-        if _cell == _target and _fst is not None:
-            _first = _fst
-            break
-        for _d in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
-            if _d == (-_head[0], -_head[1]):
-                continue
-            _nxt = (_cell[0] + _d[0], _cell[1] + _d[1])
-            if _nxt not in cells or (_nxt, _d) in _seen:
-                continue
-            if _fst is None and _nxt in _path[-5:]:
-                continue
-            _seen.add((_nxt, _d))
-            _queue.append((_nxt, _d, _fst or _d))
-    if _first is None:  # fallback: any non-reversing step
-        for _d in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
-            if _d != (-_heading[0], -_heading[1]) and (_path[-1][0] + _d[0], _path[-1][1] + _d[1]) in cells:
-                _first = _d
-                break
-    # self-break loops: if next state repeats history, take another direction
-    _next = (_path[-1][0] + _first[0], _path[-1][1] + _first[1])
-    if (_next, _first) in _states and _next not in _present:
-        for _d in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
-            if _d == (-_heading[0], -_heading[1]) or _d == _first:
-                continue
-            _alt = (_path[-1][0] + _d[0], _path[-1][1] + _d[1])
-            if _alt in cells and (_alt, _d) not in _states and _alt not in _path[-5:]:
-                _first, _next = _d, _alt
-                _breaks += 1
-                break
-    _heading = _first
-    _states.add((_next, _heading))
-    _path.append(_next)
-    _eaten[_next] = _step
-    _recent.append((_next, _step))
-    if _next in _present:
-        _last_eat = _step
-        _present.discard(_next)
-        if _restores_left[_next] > 0:
-            _restores_left[_next] -= 1
-            _restore_at[_next] = _step + 12
-        else:
-            _permanent.add(_next)
+        break
+    # hatch eggs (max 3 snakes)
+    for _cell, _laid, _hatch in list(_eggs):
+        if _hatch == _step and len(_snakes) < 3:
+            _snakes.append({"path": [_cell], "heading": (1, 0),
+                            "states": {(_cell, (1, 0))}, "eaten_len": 0,
+                            "birth": _step, "last_eat": _step})
+    _occupied = set()
+    for _sn in _snakes:
+        _occupied.update(_sn["path"][-5:])
+    _occupied.update(e[0] for e in _eggs if e[1] <= _step < e[2])
+    for _sn in _snakes:
+        _path, _heading = _sn["path"], _sn["heading"]
+        _target, _best = None, -1e18
+        for _cell in _present:
+            _penalty = 0.0
+            for _past, _when in _recent[-160:]:
+                _age = _step - _when
+                if _age > 220:
+                    continue
+                _dist2 = (_cell[0] - _past[0]) ** 2 + (_cell[1] - _past[1]) ** 2
+                if _dist2 <= 36:
+                    _penalty += 120 * math.exp(-_age / 45) / (1 + _dist2)
+            _density = sum(_height((_cell[0] + dr, _cell[1] + dc))
+                           for dr in (-1, 0, 1) for dc in (-2, -1, 0, 1, 2))
+            _value = _height(_cell) ** 2 / 4 + _height(_cell) * 8 + _density * 0.4
+            _dist = abs(_cell[0] - _path[-1][0]) + abs(_cell[1] - _path[-1][1])
+            _value -= _dist * (30 if _step - _sn["last_eat"] > 200 else 2) + _penalty
+            if _value > _best:
+                _best, _target = _value, _cell
+        _queue = deque([(_path[-1], _heading, None)])
+        _seen = {(_path[-1], _heading)}
+        _first = None
+        while _queue:
+            _cell, _head, _fst = _queue.popleft()
+            if _cell == _target and _fst is not None:
+                _first = _fst; break
+            for _d in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+                if _d == (-_head[0], -_head[1]):
+                    continue
+                _nxt = (_cell[0] + _d[0], _cell[1] + _d[1])
+                if _nxt not in cells or (_nxt, _d) in _seen:
+                    continue
+                if _fst is None and _nxt in _occupied:
+                    continue
+                _seen.add((_nxt, _d))
+                _queue.append((_nxt, _d, _fst or _d))
+        if _first is None:
+            for _d in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+                _nxt = (_path[-1][0] + _d[0], _path[-1][1] + _d[1])
+                if _d != (-_heading[0], -_heading[1]) and _nxt in cells and _nxt not in _occupied:
+                    _first = _d; break
+        if _first is None:
+            for _d in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+                _nxt = (_path[-1][0] + _d[0], _path[-1][1] + _d[1])
+                if _d != (-_heading[0], -_heading[1]) and _nxt in cells:
+                    _first = _d; break
+        if _first is None:
+            continue
+        _next = (_path[-1][0] + _first[0], _path[-1][1] + _first[1])
+        if (_next, _first) in _sn["states"] and _next not in _present:
+            for _d in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
+                if _d == (-_heading[0], -_heading[1]) or _d == _first:
+                    continue
+                _alt = (_path[-1][0] + _d[0], _path[-1][1] + _d[1])
+                if _alt in cells and (_alt, _d) not in _sn["states"] and _alt not in _occupied:
+                    _first, _next = _d, _alt; break
+        _sn["heading"] = _first
+        _sn["states"].add((_next, _first))
+        _path.append(_next)
+        _occupied.add(_next)
+        _recent.append((_next, _step))
+        if _next in _present:
+            _sn["last_eat"] = _step
+            _sn["eaten_len"] += 1
+            _present.discard(_next)
+            if _restores_left[_next] > 0:
+                _restores_left[_next] -= 1
+                _restore_at[_next] = _step + 12
+            else:
+                _permanent.add(_next)
+            # reproduction: eaten length threshold -> egg from tail
+            if _sn["eaten_len"] in (450, 900) and len(_snakes) + sum(1 for e in _eggs if e[2] > _step) < 3:
+                _tail = _path[max(len(_path) - 6, 0)]
+                if _tail not in [e[0] for e in _eggs]:
+                    _eggs.append((_tail, _step, _step + 26))
+_path = _snakes[0]["path"]
 _indices = {}
-for _i, _p in enumerate(_path):
-    _indices.setdefault(_p, []).append(_i)
+_next_dir = {}
+for _sn in _snakes:
+    for _i in range(len(_sn["path"]) - 1):
+        _next_dir[(_sn["birth"] + _i, _sn["path"][_i])] = _sn["path"][_i + 1]
+    for _i, _p in enumerate(_sn["path"]):
+        _indices.setdefault(_p, []).append(_sn["birth"] + _i)
+for _v in _indices.values():
+    _v.sort()
 _index = {p: v[0] for p, v in _indices.items()}
 _layer = {}
 
@@ -197,7 +221,7 @@ def snake_overlay(row, col, x, y):
     Drawn in painter order with the contribution cubes, so occlusion is real."""
     idxs = _indices[(row, col)]
     idx = idxs[0]
-    n = len(_path)
+    n = _total_steps
     t_head = (idx / n - PHASE) % 1
     w = TW * 0.92
     th = w / 2
@@ -214,8 +238,7 @@ def snake_overlay(row, col, x, y):
     init = events[-1][1]
     kt, vals = [0.0], [str(init)]
     for when, state in events:
-        kt += [when, min(when + 0.001, 1)]
-        vals += [str(1 - state), str(state)]
+        kt.append(when); vals.append(str(state))
     kt.append(1.0); vals.append(str(init))
     anim = (f'<animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
             f'keyTimes="{";".join(f"{k:.6f}" for k in kt)}" values="{";".join(vals)}"/>')
@@ -226,20 +249,27 @@ def snake_overlay(row, col, x, y):
         colors = ";".join(sh[order] for sh in SNAKE_SHADES)
         faces += f'<polygon points="{points}" fill="{SNAKE_SHADES[0][order]}"/>' 
     eyes = ""
-    for i in idxs:
-        nxt = _path[(i + 1) % n]
-        dc, dr = nxt[1] - col, nxt[0] - row
-        if dc > 0:
-            cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
-        elif dr > 0:
-            cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
-        else:
+    for _dir in ("se", "sw"):
+        _times = []
+        for i in idxs:
+            nxt = _next_dir.get((i, (row, col)), (row, col))
+            dc, dr = nxt[1] - col, nxt[0] - row
+            if (_dir == "se") != (dc > 0) or (dc <= 0 and dr <= 0):
+                continue
+            _times.append((i / n - PHASE) % 1 * 0.72)
+        if not _times:
             continue
-        th_ = (i / n - PHASE) % 1 * 0.72
-        t0, t1 = min(th_ + 0.45 / n, 1), min(th_ + 1.45 / n, 1)
+        if _dir == "se":
+            cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
+        else:
+            cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
+        _kt, _vals = [0.0], ["0"]
+        for _t in sorted(_times):
+            _kt += [_t, min(_t + 1.2 / n, 1)]
+            _vals += ["1", "0"]
+        _kt.append(1.0); _vals.append("0")
         eyes += (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-                 f'keyTimes="0;{t0:.4f};{min(t0+0.001,1):.4f};{t1:.4f};{min(t1+0.001,1):.4f};1" '
-                 f'values="0;0;1;1;0;0"/>'
+                 f'keyTimes="{";".join(f"{k:.6f}" for k in _kt)}" values="{";".join(_vals)}"/>'
                  f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="2.1" fill="#ffffff"/>'
                  f'<circle cx="{cx+px:.1f}" cy="{cyy+py:.1f}" r="2.1" fill="#ffffff"/>'
                  f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="1.1" fill="#241b2e"/>'
@@ -274,16 +304,15 @@ def cube(row, col, level, count):
     RESTORE_FRAC = 0.16
     events, restores = [], []
     for i in _indices[(row, col)][:25]:  # cuboid recovery at most 25 times
-        eat = (i / len(_path) - PHASE) % 1 * 0.72
-        restore = min(eat + 12 / len(_path) * 0.72, 0.72)  # matches simulation restore delay
+        eat = (i / _total_steps - PHASE) % 1 * 0.72
+        restore = min(eat + 12 / _total_steps * 0.72, 0.72)  # matches simulation restore delay
         events += [(eat, 0), (restore, 1)]
         restores.append(restore)
     events.sort()
     init = events[-1][1]
     kt, vals = [0.0], [str(init)]
     for when, state in events:
-        kt += [when, min(when + 0.001, 1)]
-        vals += [str(1 - state), str(state)]
+        kt.append(when); vals.append(str(state))
     kt.append(1.0); vals.append(str(init))
     anim = (f'<animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
             f'keyTimes="{";".join(f"{k:.6f}" for k in kt)}" values="{";".join(vals)}"/>')
@@ -325,15 +354,12 @@ def _cell_xy(cell):
 eggs = ""
 _egg_cells = set()
 _layer = {}  # cell -> svg, same 3D layer as cuboids
-for _birth in (140, 280):
-    if _birth < len(_path):
-        _tail = _path[max(_birth - 5, 0)]  # egg drops from the tail
-        while _tail in _egg_cells:  # eggs never overlap eggs
-            _birth += 7
-            _tail = _path[max(_birth - 5, 0)]
+for _tail, _laid, _hatch in _eggs:
+    if True:
+        _birth = _laid
         _egg_cells.add(_tail)
         _ex, _ey = _cell_xy(_tail)
-        _t0, _t1 = _birth / len(_path) * 0.72, (_birth + 26) / len(_path) * 0.72
+        _t0, _t1 = _laid / _total_steps * 0.72, _hatch / _total_steps * 0.72
         _tiny = f'<ellipse cx="{_ex}" cy="{_ey+4}" rx="7" ry="3" fill="#000000" opacity="0.22"/>'
         for _lvl, (_cnt, _sz, _col) in enumerate([(3, 3.2, "#f5d0fe"), (2, 2.8, "#f0abfc"), (1, 2.4, "#e879f9")]):
             for _j in range(_cnt):
@@ -344,27 +370,6 @@ for _birth in (140, 280):
                           f'<polygon points="{_ox+_sz},{_oy-_sz/2} {_ox},{_oy} {_ox},{_oy+_sz} {_ox+_sz},{_oy+_sz/2}" fill="#a21caf"/>')
         _layer[_tail] = _layer.get(_tail, '') + (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
                  f'keyTimes="0;{_t0:.4f};{min(_t0+0.002,1):.4f};{_t1:.4f};{min(_t1+0.002,1):.4f};1" values="0;0;1;1;0;0"/>' + _tiny + '</g>')
-# baby snakes: same species, same trajectory function P(s-kd), purple cubes
-babies = ""
-_occupied = {}
-for _i in range(len(_path)):
-    _occupied.setdefault(_i, set()).update(_path[max(_i - BODY, 0):_i + 1])
-for _birth, _lag in ((166, 70), (306, 140)):
-    for _i in range(_birth, min(len(_path), 420)):
-        _cell = _path[max(_i - _lag, 0)]
-        if _cell in _occupied.get(_i, set()) or _cell in _egg_cells:
-            continue  # no snake overlaps any snake or egg
-        _occupied.setdefault(_i, set()).add(_cell)
-        _x, _y = _cell_xy(_cell)
-        _w, _th, _ch = TW * 0.92, TW * 0.46, TW * 0.46
-        _t0 = _i / len(_path) * 0.72
-        _t1 = min((_i + BODY) / len(_path) * 0.72, 0.80)
-        _top_c, _left_c, _right_c = SNAKE_SHADES[1]
-        _layer[_cell] = _layer.get(_cell, '') + (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-                   f'keyTimes="0;{_t0:.4f};{min(_t0+0.001,1):.4f};{_t1:.4f};{min(_t1+0.001,1):.4f};1" values="0;0;1;1;0;0"/>'
-                   f'<polygon points="{_x-_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x},{_y+_th} {_x-_w/2},{_y+_th/2}" fill="{_left_c}"/>'
-                   f'<polygon points="{_x+_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x},{_y+_th} {_x+_w/2},{_y+_th/2}" fill="{_right_c}"/>'
-                   f'<polygon points="{_x},{_y-_ch} {_x+_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x-_w/2},{_y-_ch+_th/2}" fill="{_top_c}"/></g>')
 polys = "".join(cube(r, c, cells[(r, c)]["level"], cells[(r, c)]["count"])
                 for r, c in sorted(cells, key=lambda k: (k[0] + k[1], k[1])))
 # --- endgame: freeze, fade, angel XVSVT descends, meteors, restore, angel leaves ---
@@ -461,6 +466,8 @@ for _readme, angel_text in ANGEL.items():
 <text x="{W-24}" y="{H-16}" fill="{MUTED}" font-size="11">More</text>
 </svg>
 '''
+    svg = re.sub(r">\s+<", "><", svg)
+    svg = re.sub(r"(\d+\.\d{3,})", lambda m: f"{float(m.group(1)):.2f}", svg)
     digest = hashlib.sha256(svg.encode()).hexdigest()[:8]
     lang = _readme.replace("README", "").replace(".md", "").strip(".") or "en"
     name = f"contributions-{lang}-{digest}.svg"
@@ -477,5 +484,5 @@ for _readme in ANGEL:
 for old_file in (root / "assets").glob("contributions-*.svg"):
     if old_file.name not in _keep:
         old_file.unlink()
-print(f"path={len(_path)} permanent={len(_permanent)}/{len(_cuboids)} left={sorted(_cuboids-_permanent)} present={sorted(_present)}")
+print(f"steps={_total_steps} snakes={[len(s[chr(39)+chr(39)] ) if False else len(s["path"]) for s in _snakes]} eggs={_eggs} path={len(_path)} permanent={len(_permanent)}/{len(_cuboids)} left={sorted(_cuboids-_permanent)} present={sorted(_present)}")
 print(f"wrote {path}: {W}x{H}, cells={len(cells)}, total={total}, max_day={max_count}")
