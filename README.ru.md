@@ -32,7 +32,7 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ru" width="100%" alt="Изометрический вклад"><div align="left"><img src="assets/lang-towers-8d1fdfab.svg" width="70%" alt="Языковые башни"></div>
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ru" width="54%" alt="Изометрический вклад"><img src="assets/lang-towers-8d1fdfab.svg" width="44%" alt="Языковые башни">
 
 
 
