@@ -152,6 +152,6 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <text x="{W-24}" y="{H-16}" fill="{MUTED}" font-size="11">More</text>
 </svg>
 '''
-path = pathlib.Path(__file__).resolve().parent.parent / "assets" / "contributions-3d.svg"
+path = pathlib.Path(__file__).resolve().parent.parent / "assets" / "contributions-cube.svg"
 path.write_text(svg, encoding="utf-8")
 print(f"wrote {path}: {W}x{H}, cells={len(cells)}, total={total}, max_day={max_count}")
