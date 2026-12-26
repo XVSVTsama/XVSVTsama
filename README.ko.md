@@ -32,9 +32,9 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ko" width="100%" alt="등각 기여도">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ko" width="62%" alt="등각 기여도"><img src="assets/lang-towers-be981974.svg" width="36%" alt="언어 타워">
 
-<img src="assets/lang-towers-be981974.svg" width="100%" alt="언어 타워">
+
 
 
 

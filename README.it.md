@@ -32,9 +32,9 @@ Ciao, sono XVSVT. Mi piace che le cose siano fatte bene e preferisco costruirle 
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=it" width="100%" alt="Contributi isometrici">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=it" width="62%" alt="Contributi isometrici"><img src="assets/lang-towers-fc63e66a.svg" width="36%" alt="Torri dei linguaggi">
 
-<img src="assets/lang-towers-fc63e66a.svg" width="100%" alt="Torri dei linguaggi">
+
 
 
 

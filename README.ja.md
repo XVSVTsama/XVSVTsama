@@ -32,9 +32,9 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ja" width="100%" alt="等角投影コントリビューション">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ja" width="62%" alt="等角投影コントリビューション"><img src="assets/lang-towers-3a7456e5.svg" width="36%" alt="言語タワー">
 
-<img src="assets/lang-towers-3a7456e5.svg" width="100%" alt="言語タワー">
+
 
 
 

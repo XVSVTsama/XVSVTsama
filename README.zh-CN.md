@@ -32,9 +32,9 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=zh-CN" width="100%" alt="等距贡献图">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=zh-CN" width="62%" alt="等距贡献图"><img src="assets/lang-towers-e60561ce.svg" width="36%" alt="语言塔">
 
-<img src="assets/lang-towers-e60561ce.svg" width="100%" alt="语言塔">
+
 
 
 
