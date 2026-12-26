@@ -12,7 +12,7 @@ Moi c'est XVSVT, deuxième année de génie logiciel. Bien fait ou je le constru
 
 <div align="center">
 
-<img src="assets/music-collage-3252004f.png" width="70%" alt="Music">
+<img src="assets/music-collage-65a8b310.png" width="100%" alt="Music">
 
 </div>
 
