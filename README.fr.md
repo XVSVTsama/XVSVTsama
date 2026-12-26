@@ -32,13 +32,13 @@ Maintenance de configurations et de jeux de règles mihomo, rédaction de la doc
 
 <div align="center">
 
-![Isometric contributions](https://xvsvt-contributions.shjjkkmju.workers.dev/?v=b8e5b631)
+![Isometric contributions](https://xvsvt-contributions.shjjkkmju.workers.dev/?v=43906e2a)
 
 ![Typing](assets/typing.svg)
 
 ![Language towers](assets/lang-towers-08214540.svg)
 
-[![Star History Chart](https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=b8e5b631)](https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date)
+[![Star History Chart](https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=43906e2a)](https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date)
 
 
 </div>
