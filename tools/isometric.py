@@ -134,13 +134,11 @@ def snake_overlay(row, col, x, y):
         cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
     elif dr > 0:    # moving southwest: left face is front
         cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
-    elif dc < 0:    # moving northwest: eyes on visible left face
-        cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
-    else:           # moving northeast: eyes on visible right face
-        cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
+    else:           # moving away (northwest/northeast): face hidden, no eyes
+        cx = None
     t_eye_start = min(t_head + 0.45 / n, 1)
     t_eye_end = min(t_head + 1.45 / n, 1)
-    eyes = (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+    eyes = "" if cx is None else (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
             f'keyTimes="0;{t_eye_start:.4f};{min(t_eye_start+0.001,1):.4f};{t_eye_end:.4f};{min(t_eye_end+0.001,1):.4f};1" '
             f'values="0;0;1;1;0;0"/>'
             f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="1.4" fill="#241b2e"/>'
