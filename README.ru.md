@@ -32,14 +32,14 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=4836e0c4&amp;lang=ru" width="100%" alt="Изометрический вклад">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=bf53cfd3&amp;lang=ru" width="100%" alt="Изометрический вклад">
 
 
 
 
 
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=4836e0c4&amp;lang=ru" width="100%" alt="График истории звёзд"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=bf53cfd3&amp;lang=ru" width="100%" alt="График истории звёзд"></a>
 
 
 </div>
