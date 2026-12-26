@@ -6,6 +6,7 @@ export default {
       const repos = "XVSVTsama/XVSVT-Clash-Config,XVSVTsama/Concord-Wiki,XVSVTsama/Concord-Wiki-Demo,XVSVTsama/XVSVT-Clash-Rules,XVSVTsama/XVSVT-Telegram-Plugins,XVSVTsama/XVSVT-Telegram-Private-Relay,XVSVTsama/XVSVTsama";
       let svg = await (await fetch(`https://api.star-history.com/svg?repos=${repos}&type=Date&theme=dark`)).text();
       svg = svg.replace("background:#0d1117","background:transparent;color:#fff");
+      svg = svg.replaceAll("fill:#0d1117","fill:transparent");
       svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{color:#111}text{fill:#111 !important}}</style></defs>`);
       return new Response(svg, {headers: {"Content-Type":"image/svg+xml","Cache-Control":"no-cache, no-store, must-revalidate"}});
     }
