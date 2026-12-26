@@ -59,7 +59,18 @@ export default {
             +`<polygon points="${pts(0.01).top}" fill="${tc}" stroke="#3d2878" stroke-width="0.005" stroke-linejoin="round">${rise("top")}</polygon>`
 ;
     }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/></linearGradient></defs><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">${titleText}</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} ${subText}</text>${polys}</svg>`;
+    const LANGS=[["Python",47.16,"#ffd343"],["JavaScript",36.08,"#f7df1e"],["HTML",7.65,"#e34c26"],["CSS",5.91,"#8b5cf6"],["Rust",2.86,"#dea584"],["Shell",0.34,"#89e051"]];
+    const LT={en:"Language Towers","zh-CN":"语言塔","zh-TW":"語言塔",ja:"言語タワー",ru:"Языковые башни",fa:"برج‌های زبان",ko:"언어 타워",fr:"Tours de langages",it:"Torri dei linguaggi"};
+    let towers=`<text x="28" y="${H-150}" fill="#8b5cf6" font-size="15" font-weight="700">${LT[lang]||LT.en}</text>`;
+    LANGS.forEach(([name,pct,color],i)=>{
+      const cx=58+i*62, h=110*pct/47.16, tw=34, th=17, y=H-42;
+      towers+=`<polygon points="${cx-tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx},${y+th} ${cx-tw/2},${y+th/2}" fill="${color}" opacity="0.55"/>`
+        +`<polygon points="${cx+tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx},${y+th} ${cx+tw/2},${y+th/2}" fill="${color}" opacity="0.8"/>`
+        +`<polygon points="${cx},${y-h} ${cx+tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx-tw/2},${y-h+th/2}" fill="${color}"/>`
+        +`<text x="${cx}" y="${y+th+16}" text-anchor="middle" fill="#9a8fb5" font-size="10">${name}</text>`
+        +`<text x="${cx}" y="${y-h-6}" text-anchor="middle" fill="#8b5cf6" font-size="10" font-weight="700">${pct.toFixed(2)}%</text>`;
+    });
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/></linearGradient></defs><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">${titleText}</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} ${subText}</text>${polys}${towers}</svg>`;
     return new Response(svg, {headers: {"Content-Type":"image/svg+xml",
       "Cache-Control":"no-cache, no-store, must-revalidate"}});
   }

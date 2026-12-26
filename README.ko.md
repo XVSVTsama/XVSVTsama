@@ -32,14 +32,14 @@
 
 <div align="center">
 
-<img src="assets/lang-towers-be981974.svg" width="40%" alt="언어 타워"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ko" width="58%" alt="등각 기여도">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=109e67ac&amp;lang=ko" width="100%" alt="등각 기여도">
 
 
 
 
 
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&amp;lang=ko" width="100%" alt="스타 히스토리 차트"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=109e67ac&amp;lang=ko" width="100%" alt="스타 히스토리 차트"></a>
 
 
 </div>

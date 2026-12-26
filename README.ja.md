@@ -32,14 +32,14 @@
 
 <div align="center">
 
-<img src="assets/lang-towers-3a7456e5.svg" width="40%" alt="言語タワー"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ja" width="58%" alt="等角投影コントリビューション">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=109e67ac&amp;lang=ja" width="100%" alt="等角投影コントリビューション">
 
 
 
 
 
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&amp;lang=ja" width="100%" alt="スター履歴チャート"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=109e67ac&amp;lang=ja" width="100%" alt="スター履歴チャート"></a>
 
 
 </div>
