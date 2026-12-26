@@ -32,7 +32,7 @@
 
 <div align="center">
 
-![Isometric contributions](assets/contributions-cube.svg)
+![Isometric contributions](assets/contributions-81f9d014.svg)
 
 ![Typing](assets/typing.svg)
 

@@ -2,7 +2,7 @@
 """Generate assets/contributions.svg: isometric 3D contribution graph, purple.
 Data: github.com/users/<user>/contributions (public) + GitHub API for totals.
 """
-import json, math, os, pathlib, re, urllib.request
+import hashlib, json, math, os, pathlib, re, urllib.request
 from datetime import date
 
 USER = "XVSVTsama"
@@ -158,6 +158,16 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <text x="{W-24}" y="{H-16}" fill="{MUTED}" font-size="11">More</text>
 </svg>
 '''
-path = pathlib.Path(__file__).resolve().parent.parent / "assets" / "contributions-cube.svg"
+root = pathlib.Path(__file__).resolve().parent.parent
+digest = hashlib.sha256(svg.encode()).hexdigest()[:8]
+name = f"contributions-{digest}.svg"
+for old_file in (root / "assets").glob("contributions-*.svg"):
+    if old_file.name != name:
+        old_file.unlink()
+path = root / "assets" / name
 path.write_text(svg, encoding="utf-8")
+for readme in root.glob("README*.md"):
+    text = readme.read_text(encoding="utf-8")
+    text = re.sub(r"assets/contributions-[A-Za-z0-9-]+\.svg", f"assets/{name}", text)
+    readme.write_text(text, encoding="utf-8")
 print(f"wrote {path}: {W}x{H}, cells={len(cells)}, total={total}, max_day={max_count}")

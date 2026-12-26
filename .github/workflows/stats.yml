@@ -24,6 +24,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contributions-cube.svg assets/lang-towers.svg assets/star-history.svg
+          git add -A assets README.md README.zh-CN.md README.zh-TW.md README.ja.md README.ru.md README.fa.md README.ko.md README.fr.md README.it.md
           git diff --cached --quiet || git commit -m "chore(profile): update isometric contributions"
           git push
