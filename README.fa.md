@@ -32,7 +32,7 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=fa" width="54%" alt="مشارکت‌های ایزومتریک"><img src="assets/lang-towers-c16ed06f.svg" width="44%" alt="برج‌های زبان">
+<img src="assets/lang-towers-c16ed06f.svg" width="40%" alt="برج‌های زبان"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=fa" width="58%" alt="مشارکت‌های ایزومتریک">
 
 
 

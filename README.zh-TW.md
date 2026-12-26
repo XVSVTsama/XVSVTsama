@@ -32,7 +32,7 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=zh-TW" width="54%" alt="等距貢獻圖"><img src="assets/lang-towers-34980dff.svg" width="44%" alt="語言塔">
+<img src="assets/lang-towers-34980dff.svg" width="40%" alt="語言塔"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=zh-TW" width="58%" alt="等距貢獻圖">
 
 
 
