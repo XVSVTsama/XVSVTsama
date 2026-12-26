@@ -302,29 +302,33 @@ def _cell_xy(cell):
 eggs = ""
 for _birth in (140, 280):
     if _birth < len(_path):
-        _ex, _ey = _cell_xy(_path[_birth])
+        _tail = _path[max(_birth - 5, 0)]  # egg drops from the tail
+        _ex, _ey = _cell_xy(_tail)
         _t0, _t1 = _birth / len(_path) * 0.72, (_birth + 26) / len(_path) * 0.72
+        _w, _th, _ch = TW * 0.92, TW * 0.46, TW * 0.46
         eggs += (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
                  f'keyTimes="0;{_t0:.4f};{min(_t0+0.002,1):.4f};{_t1:.4f};{min(_t1+0.002,1):.4f};1" values="0;0;1;1;0;0"/>'
-                 f'<ellipse cx="{_ex}" cy="{_ey}" rx="5" ry="7" fill="#fff7ed" stroke="#c4b5fd" stroke-width="1.5"/>'
-                 f'<circle cx="{_ex-1.5}" cy="{_ey-2}" r="1.2" fill="#c4b5fd"/>'
-                 f'<circle cx="{_ex+2}" cy="{_ey+2}" r="1" fill="#c4b5fd"/></g>')
-# baby snakes: follow the same decision path delayed, smaller, born from eggs
+                 f'<polygon points="{_ex-_w/2},{_ey-_ch+_th/2} {_ex},{_ey-_ch+_th} {_ex},{_ey+_th} {_ex-_w/2},{_ey+_th/2}" fill="#f5d0fe"/>'
+                 f'<polygon points="{_ex+_w/2},{_ey-_ch+_th/2} {_ex},{_ey-_ch+_th} {_ex},{_ey+_th} {_ex+_w/2},{_ey+_th/2}" fill="#e879f9"/>'
+                 f'<polygon points="{_ex},{_ey-_ch} {_ex+_w/2},{_ey-_ch+_th/2} {_ex},{_ey-_ch+_th} {_ex-_w/2},{_ey-_ch+_th/2}" fill="#fdf4ff"/>'
+                 f'<circle cx="{_ex}" cy="{_ey-_ch+_th/2}" r="1.6" fill="#a21caf"/></g>')
+# baby snakes: same species, same trajectory function P(s-kd), purple cubes
 babies = ""
-for _birth, _shade in ((166, "#f0abfc"), (306, "#67e8f9")):
-    for _k in range(4):
-        _pts = []
-        for _i in range(_birth, min(len(_path), 420)):
-            _x, _y = _cell_xy(_path[max(_i - _k, 0)])
-            _pts.append(f"{_x:.0f},{_y:.0f}")
-        if _pts:
-            babies += (f'<polyline points="{" ".join(_pts)}" fill="none" stroke="{_shade}" '
-                       f'stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 9999" opacity="0">'
-                       f'<animate attributeName="stroke-dashoffset" dur="{DUR}s" repeatCount="indefinite" '
-                       f'keyTimes="0;{_birth/len(_path)*0.72:.4f};0.72;1" values="0;0;-4200;-4200"/>'
-                       f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-                       f'keyTimes="0;{_birth/len(_path)*0.72:.4f};{min(_birth/len(_path)*0.72+0.01,1):.4f};0.80;0.82;1" '
-                       f'values="0;0;0.9;0.9;0;0"/></polyline>')
+for _birth, _lag in ((166, 70), (306, 140)):
+    for _i in range(_birth, min(len(_path), 420)):
+        _cell = _path[max(_i - _lag, 0)]
+        if _cell in _path[max(_i - BODY, 0):_i + 1]:
+            continue  # snakes must never overlap
+        _x, _y = _cell_xy(_cell)
+        _w, _th, _ch = TW * 0.92, TW * 0.46, TW * 0.46
+        _t0 = _i / len(_path) * 0.72
+        _t1 = min((_i + BODY) / len(_path) * 0.72, 0.80)
+        _top_c, _left_c, _right_c = SNAKE_SHADES[1]
+        babies += (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+                   f'keyTimes="0;{_t0:.4f};{min(_t0+0.001,1):.4f};{_t1:.4f};{min(_t1+0.001,1):.4f};1" values="0;0;1;1;0;0"/>'
+                   f'<polygon points="{_x-_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x},{_y+_th} {_x-_w/2},{_y+_th/2}" fill="{_left_c}"/>'
+                   f'<polygon points="{_x+_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x},{_y+_th} {_x+_w/2},{_y+_th/2}" fill="{_right_c}"/>'
+                   f'<polygon points="{_x},{_y-_ch} {_x+_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x-_w/2},{_y-_ch+_th/2}" fill="{_top_c}"/></g>')
 # --- endgame: freeze, fade, angel XVSVT descends, meteors, restore, angel leaves ---
 endgame_template = """
 <g opacity="0">
@@ -402,7 +406,11 @@ for _readme, angel_text in ANGEL.items():
     text = re.sub(r"assets/contributions-[A-Za-z0-9-]+\.svg", f"assets/{name}", text)
     (root / _readme).write_text(text, encoding="utf-8")
     print(f"wrote {path}")
+_keep = set()
+for _readme in ANGEL:
+    _keep.update(re.findall(r"assets/(contributions-[A-Za-z0-9-]+\.svg)",
+                            (root / _readme).read_text(encoding="utf-8")))
 for old_file in (root / "assets").glob("contributions-*.svg"):
-    if not re.search(r"contributions-(en|zh-CN|zh-TW|ja|ru|fa|ko|fr|it)-[0-9a-f]{8}\.svg", old_file.name):
+    if old_file.name not in _keep:
         old_file.unlink()
 print(f"wrote {path}: {W}x{H}, cells={len(cells)}, total={total}, max_day={max_count}")
