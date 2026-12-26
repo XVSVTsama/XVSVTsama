@@ -117,13 +117,12 @@ def snake():
     # isometric cube segments: (top, left, right) purple shades, head lightest
     shades = [("#f5f0ff", "#a78bfa", "#6d28d9"), ("#e9d5ff", "#957ff2", "#5b21b6"),
               ("#ddd6fe", "#8b5cf6", "#4c1d95"), ("#c4b5fd", "#7c4dff", "#3b1478"),
-              ("#b7a6fb", "#7148d6", "#2e1065"), ("#a78bfa", "#6538c4", "#240d52"),
-              ("#957ff2", "#5b3ab0", "#1c0a40")]
+              ("#b7a6fb", "#7148d6", "#2e1065")]
     for i, (top_c, left_c, right_c) in reversed(list(enumerate(shades))):
-        w = TW * 1.18
+        w = TW * 0.82
         th = w / 2
         ch = th  # true cube: vertical edge equals projected top edge
-        begin = -PHASE * DUR - i * DUR / len(_path) * 1.7
+        begin = -PHASE * DUR - i * DUR / len(_path) * 2.6
         segs += (
             f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" begin="{begin:.2f}s" path="{motion}"/>'
             f'<polygon points="{-w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} 0,{th:.1f} {-w/2:.1f},{th/2:.1f}" fill="{left_c}"/>'
@@ -132,9 +131,8 @@ def snake():
             f'</g>')
     # eyes on the head cube top face + tongue
     segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" begin="{-PHASE * DUR:.2f}s" path="{motion}"/>'
-             f'<circle cx="-2.6" cy="-4.6" r="1.5" fill="#241b2e"/>'
-             f'<circle cx="2.6" cy="-4.6" r="1.5" fill="#241b2e"/>'
-             f'<path d="M0,-1 L0,3 M0,3 L-2,6 M0,3 L2,6" stroke="#e03131" stroke-width="1.3" fill="none"/>'
+             f'<circle cx="-2.6" cy="-4.6" r="1.2" fill="#241b2e"/>'
+             f'<circle cx="2.6" cy="-4.6" r="1.2" fill="#241b2e"/>'
              f'</g>')
     return segs
 
