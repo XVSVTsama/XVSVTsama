@@ -196,7 +196,7 @@ def snake_overlay(row, col, x, y):
         kt += [when, min(when + 0.001, 1)]
         vals += [str(1 - state), str(state)]
     kt.append(1.0); vals.append(str(init))
-    anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+    anim = (f'<animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
             f'keyTimes="{";".join(f"{k:.4f}" for k in kt)}" values="{";".join(vals)}"/>')
     # shade cycles head->tail while visible
     faces = ""
@@ -219,7 +219,7 @@ def snake_overlay(row, col, x, y):
             continue
         th_ = (i / n - PHASE) % 1 * 0.72
         t0, t1 = min(th_ + 0.45 / n, 1), min(th_ + 1.45 / n, 1)
-        eyes += (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+        eyes += (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
                  f'keyTimes="0;{t0:.4f};{min(t0+0.001,1):.4f};{t1:.4f};{min(t1+0.001,1):.4f};1" '
                  f'values="0;0;1;1;0;0"/>'
                  f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="1.4" fill="#241b2e"/>'
@@ -260,7 +260,7 @@ def cube(row, col, level, count):
         kt += [when, min(when + 0.001, 1)]
         vals += [str(1 - state), str(state)]
     kt.append(1.0); vals.append(str(init))
-    anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+    anim = (f'<animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
             f'keyTimes="{";".join(f"{k:.4f}" for k in kt)}" values="{";".join(vals)}"/>')
     # regrow: rise from ground following easeOutBack curve
     # f(t) = 1 + (s+1)(t-1)^3 + s(t-1)^2, s=1.2: fast start, slight overshoot, settle
@@ -311,7 +311,7 @@ for _birth in (140, 280):
         _ex, _ey = _cell_xy(_tail)
         _t0, _t1 = _birth / len(_path) * 0.72, (_birth + 26) / len(_path) * 0.72
         _w, _th, _ch = TW * 0.92, TW * 0.46, TW * 0.46
-        eggs += (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+        eggs += (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
                  f'keyTimes="0;{_t0:.4f};{min(_t0+0.002,1):.4f};{_t1:.4f};{min(_t1+0.002,1):.4f};1" values="0;0;1;1;0;0"/>'
                  f'<polygon points="{_ex-_w/2},{_ey-_ch+_th/2} {_ex},{_ey-_ch+_th} {_ex},{_ey+_th} {_ex-_w/2},{_ey+_th/2}" fill="#f5d0fe"/>'
                  f'<polygon points="{_ex+_w/2},{_ey-_ch+_th/2} {_ex},{_ey-_ch+_th} {_ex},{_ey+_th} {_ex+_w/2},{_ey+_th/2}" fill="#e879f9"/>'
@@ -333,7 +333,7 @@ for _birth, _lag in ((166, 70), (306, 140)):
         _t0 = _i / len(_path) * 0.72
         _t1 = min((_i + BODY) / len(_path) * 0.72, 0.80)
         _top_c, _left_c, _right_c = SNAKE_SHADES[1]
-        babies += (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+        babies += (f'<g opacity="0"><animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
                    f'keyTimes="0;{_t0:.4f};{min(_t0+0.001,1):.4f};{_t1:.4f};{min(_t1+0.001,1):.4f};1" values="0;0;1;1;0;0"/>'
                    f'<polygon points="{_x-_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x},{_y+_th} {_x-_w/2},{_y+_th/2}" fill="{_left_c}"/>'
                    f'<polygon points="{_x+_w/2},{_y-_ch+_th/2} {_x},{_y-_ch+_th} {_x},{_y+_th} {_x+_w/2},{_y+_th/2}" fill="{_right_c}"/>'
@@ -341,7 +341,7 @@ for _birth, _lag in ((166, 70), (306, 140)):
 # --- endgame: freeze, fade, angel XVSVT descends, meteors, restore, angel leaves ---
 endgame_template = """
 <g opacity="0">
-<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
+<animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
  keyTimes="0;0.72;0.74;0.97;0.99;1" values="0;0;1;1;0;0"/>
 <rect x="0" y="0" width="{W_}" height="{H_}" fill="#ffffff" opacity="0.55"/>
 <g>
@@ -372,7 +372,7 @@ endgame_template = """
 </radialGradient>
 </defs>
 <g opacity="0">
-<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
+<animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
  keyTimes="0;0.86;0.875;0.92;0.94;1" values="0;0;1;1;0;0"/>
 <animateTransform attributeName="transform" type="translate" dur="{DUR}s" repeatCount="indefinite"
  keyTimes="0;0.86;0.92;1" values="-220 -160;-220 -160;40 30;40 30"/>
@@ -385,7 +385,7 @@ endgame_template = """
 <circle cx="{W72m20}" cy="{H66m15}" r="1.8" fill="#fdba74"/>
 </g>
 <g opacity="0">
-<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
+<animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite"
  keyTimes="0;0.915;0.925;0.95;1" values="0;0;0.9;0;0"/>
 <ellipse cx="{W62p40}" cy="{H60p30}" rx="70" ry="20" fill="#fef3c7"/>
 <ellipse cx="{W72p40}" cy="{H66p30}" rx="54" ry="16" fill="#ffedd5"/>
