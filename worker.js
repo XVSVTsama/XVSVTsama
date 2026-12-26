@@ -11,7 +11,7 @@ export default {
       const STAR={en:["Star History","GitHub Stars","Date"],"zh-CN":["星星历史","GitHub 星标","日期"],"zh-TW":["星星歷史","GitHub 星標","日期"],ja:["スター履歴","GitHub スター","日付"],ru:["История звёзд","Звёзды GitHub","Дата"],fa:["تاریخچهٔ ستاره‌ها","ستاره‌های GitHub","تاریخ"],ko:["스타 히스토리","GitHub 스타","날짜"],fr:["Historique des étoiles","Étoiles GitHub","Date"],it:["Storia stelle","Stelle GitHub","Data"]};
       const [st,sa,sd]=STAR[slang]||STAR.en;
       svg = svg.replaceAll("Star History",st).replaceAll("GitHub Stars",sa).replaceAll(">Date<",`>${sd}<`);
-      svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{color:#111}text{fill:#111 !important}}svg{animation:fadein 1.2s ease both}@keyframes fadein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}</style></defs>`);
+      svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{color:#111}text{fill:#111 !important}}svg{animation:fadein 1.2s ease both}@keyframes fadein{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}</style></defs>`);
       return new Response(svg, {headers: {"Content-Type":"image/svg+xml","Cache-Control":"no-cache, no-store, must-revalidate"}});
     }
     const lang = new URL(request.url).searchParams.get("lang") || "en";
@@ -64,7 +64,7 @@ export default {
     let towers=`<text x="28" y="${H-190}" fill="#8b5cf6" font-size="15" font-weight="700">${LT[lang]||LT.en}</text>`;
     LANGS.forEach(([name,pct,color],i)=>{
       const cx=58+i*52, h=86*pct/47.16, tw=28, th=14, y=H-58;
-      towers+=`<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.8s" begin="${(0.2+i*0.12).toFixed(2)}s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 24;0 0" dur="0.8s" begin="${(0.2+i*0.12).toFixed(2)}s" fill="freeze"/><polygon points="${cx-tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx},${y+th} ${cx-tw/2},${y+th/2}" fill="${color}" opacity="0.55"/>`
+      towers+=`<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.8s" begin="${(0.2+i*0.12).toFixed(2)}s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 60;0 -6;0 0" dur="0.8s" begin="${(0.2+i*0.12).toFixed(2)}s" fill="freeze"/><polygon points="${cx-tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx},${y+th} ${cx-tw/2},${y+th/2}" fill="${color}" opacity="0.55"/>`
         +`<polygon points="${cx+tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx},${y+th} ${cx+tw/2},${y+th/2}" fill="${color}" opacity="0.8"/>`
         +`<polygon points="${cx},${y-h} ${cx+tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx-tw/2},${y-h+th/2}" fill="${color}"/>`
         +`<text x="${cx}" y="${y+th+16}" text-anchor="middle" fill="#9a8fb5" font-size="10">${name}</text>`
