@@ -61,7 +61,7 @@ export default {
     }
     const LANGS=[["Python",47.16,"#ffd343"],["JavaScript",36.08,"#f7df1e"],["HTML",7.65,"#e34c26"],["CSS",5.91,"#8b5cf6"],["Rust",2.86,"#dea584"],["Shell",0.34,"#89e051"]];
     const LT={en:"Language Towers","zh-CN":"语言塔","zh-TW":"語言塔",ja:"言語タワー",ru:"Языковые башни",fa:"برج‌های زبان",ko:"언어 타워",fr:"Tours de langages",it:"Torri dei linguaggi"};
-    let towers=`<text x="28" y="${H-150}" fill="#8b5cf6" font-size="15" font-weight="700">${LT[lang]||LT.en}</text>`;
+    let towers=`<text x="28" y="${H-172}" fill="#8b5cf6" font-size="15" font-weight="700">${LT[lang]||LT.en}</text>`;
     LANGS.forEach(([name,pct,color],i)=>{
       const cx=58+i*62, h=110*pct/47.16, tw=34, th=17, y=H-42;
       towers+=`<polygon points="${cx-tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx},${y+th} ${cx-tw/2},${y+th/2}" fill="${color}" opacity="0.55"/>`
