@@ -12,7 +12,7 @@
 
 <div align="center">
 
-<img src="assets/music-collage-3c262899.webp" width="100%" alt="Music">
+<img src="assets/music-collage-fe350c6a.webp" width="60%" alt="Music">
 
 </div>
 
