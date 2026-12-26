@@ -12,7 +12,7 @@ Sono XVSVT, secondo anno di ingegneria del software. O fatto bene o lo costruisc
 
 <div align="center">
 
-<img src="assets/music-collage-d6cb69da.webp" width="60%" alt="Music">
+<img src="assets/music-collage-bbfcc9a0.webp" width="60%" alt="Music">
 
 </div>
 
