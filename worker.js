@@ -64,11 +64,17 @@ export default {
     let towers=`<text x="28" y="${H-190}" fill="#8b5cf6" font-size="15" font-weight="700">${LT[lang]||LT.en}</text>`;
     LANGS.forEach(([name,pct,color],i)=>{
       const cx=58+i*52, h=86*pct/47.16, tw=28, th=14, y=H-58;
-      towers+=`<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.8s" begin="${(0.2+i*0.12).toFixed(2)}s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 60;0 -6;0 0" dur="0.8s" begin="${(0.2+i*0.12).toFixed(2)}s" fill="freeze"/><polygon points="${cx-tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx},${y+th} ${cx-tw/2},${y+th/2}" fill="${color}" opacity="0.55"/>`
-        +`<polygon points="${cx+tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx},${y+th} ${cx+tw/2},${y+th/2}" fill="${color}" opacity="0.8"/>`
-        +`<polygon points="${cx},${y-h} ${cx+tw/2},${y-h+th/2} ${cx},${y-h+th} ${cx-tw/2},${y-h+th/2}" fill="${color}"/>`
+      const pts=f=>{const hh=Math.max(h*f,0.01);return {
+        left:`${cx-tw/2},${y-hh+th/2} ${cx},${y-hh+th} ${cx},${y+th} ${cx-tw/2},${y+th/2}`,
+        right:`${cx+tw/2},${y-hh+th/2} ${cx},${y-hh+th} ${cx},${y+th} ${cx+tw/2},${y+th/2}`,
+        top:`${cx},${y-hh} ${cx+tw/2},${y-hh+th/2} ${cx},${y-hh+th} ${cx-tw/2},${y-hh+th/2}`};};
+      const begin=(0.2+i*0.12).toFixed(2);
+      const rise=face=>`<animate attributeName="points" dur="1s" begin="${begin}s" fill="freeze" keyTimes="0;0.6;0.85;1" values="${[0.01,1.08,0.97,1].map(f=>pts(f)[face]).join(";")}"/>`;
+      towers+=`<polygon points="${pts(0.01).left}" fill="${color}" opacity="0.55">${rise("left")}</polygon>`
+        +`<polygon points="${pts(0.01).right}" fill="${color}" opacity="0.8">${rise("right")}</polygon>`
+        +`<polygon points="${pts(0.01).top}" fill="${color}">${rise("top")}</polygon>`
         +`<text x="${cx}" y="${y+th+16}" text-anchor="middle" fill="#9a8fb5" font-size="10">${name}</text>`
-        +`<text x="${cx}" y="${y-h-6}" text-anchor="middle" fill="#8b5cf6" font-size="10" font-weight="700">${pct.toFixed(2)}%</text></g>`;
+        +`<text x="${cx}" y="${y-h-6}" text-anchor="middle" fill="#8b5cf6" font-size="10" font-weight="700">${pct.toFixed(2)}%</text>`;
     });
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/></linearGradient></defs><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">${titleText}</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} ${subText}</text>${polys}${towers}</svg>`;
     return new Response(svg, {headers: {"Content-Type":"image/svg+xml",
