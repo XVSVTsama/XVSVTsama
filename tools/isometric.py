@@ -300,9 +300,14 @@ def _cell_xy(cell):
     return (origin_x + (cell[1] - cell[0]) * TW / 2,
             base_y + (cell[1] + cell[0]) * TH / 2)
 eggs = ""
+_egg_cells = set()
 for _birth in (140, 280):
     if _birth < len(_path):
         _tail = _path[max(_birth - 5, 0)]  # egg drops from the tail
+        while _tail in _egg_cells:  # eggs never overlap eggs
+            _birth += 7
+            _tail = _path[max(_birth - 5, 0)]
+        _egg_cells.add(_tail)
         _ex, _ey = _cell_xy(_tail)
         _t0, _t1 = _birth / len(_path) * 0.72, (_birth + 26) / len(_path) * 0.72
         _w, _th, _ch = TW * 0.92, TW * 0.46, TW * 0.46
@@ -320,8 +325,8 @@ for _i in range(len(_path)):
 for _birth, _lag in ((166, 70), (306, 140)):
     for _i in range(_birth, min(len(_path), 420)):
         _cell = _path[max(_i - _lag, 0)]
-        if _cell in _occupied.get(_i, set()):
-            continue  # no snake overlaps any other snake
+        if _cell in _occupied.get(_i, set()) or _cell in _egg_cells:
+            continue  # no snake overlaps any snake or egg
         _occupied.setdefault(_i, set()).add(_cell)
         _x, _y = _cell_xy(_cell)
         _w, _th, _ch = TW * 0.92, TW * 0.46, TW * 0.46

@@ -32,7 +32,7 @@ mihomo 설정과 규칙 세트를 유지하고, Concord 3개 언어 문서를 �
 
 <div align="center">
 
-![Isometric contributions](assets/contributions-ko-3db2c2f5.svg)
+![Isometric contributions](assets/contributions-ko-5528beb9.svg)
 
 ![Typing](assets/typing.svg)
 
