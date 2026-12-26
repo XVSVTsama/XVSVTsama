@@ -108,16 +108,28 @@ def snake():
     motion = "M" + " L".join(f"{top_center(r, c)[0]:.1f},{top_center(r, c)[1] - 4:.1f}"
                               for r, c in _path)
     segs = ""
-    colors = ["#f5f0ff", "#e9d5ff", "#c4b5fd", "#a78bfa", "#8b5cf6", "#7148d6", "#573da3"]
-    for i, color in enumerate(colors):
-        w = 17 - i * 1.4
-        segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" '
-                 f'begin="{-PHASE * DUR - i * DUR / len(_path) * 1.7:.2f}s" path="{motion}"/>'
-                 f'<polygon points="0,{-w/2:.1f} {w:.1f},0 0,{w/2:.1f} {-w:.1f},0" fill="{color}" '
-                 f'stroke="#241b2e" stroke-width="0.7"/></g>')
+    # isometric cube segments: (top, left, right) purple shades, head lightest
+    shades = [("#e9d5ff", "#c4b5fd", "#a78bfa"), ("#ddd6fe", "#b7a6fb", "#957ff2"),
+              ("#c4b5fd", "#a78bfa", "#8b5cf6"), ("#b7a6fb", "#957ff2", "#7c4dff"),
+              ("#a78bfa", "#8b5cf6", "#7148d6"), ("#957ff2", "#7c4dff", "#6538c4"),
+              ("#8b5cf6", "#7148d6", "#5b3ab0")]
+    for i, (top_c, left_c, right_c) in reversed(list(enumerate(shades))):
+        w = TW - i * 0.55
+        th = w / 2
+        ch = 13 - i * 1.15
+        begin = -PHASE * DUR - i * DUR / len(_path) * 1.7
+        segs += (
+            f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" begin="{begin:.2f}s" path="{motion}"/>'
+            f'<polygon points="{-w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} 0,{th:.1f} {-w/2:.1f},{th/2:.1f}" fill="{left_c}"/>'
+            f'<polygon points="{w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} 0,{th:.1f} {w/2:.1f},{th/2:.1f}" fill="{right_c}"/>'
+            f'<polygon points="0,{-ch:.1f} {w/2:.1f},{-ch+th/2:.1f} 0,{-ch+th:.1f} {-w/2:.1f},{-ch+th/2:.1f}" fill="{top_c}"/>'
+            f'</g>')
+    # eyes on the head cube top face + tongue
     segs += (f'<g><animateMotion dur="{DUR}s" repeatCount="indefinite" begin="{-PHASE * DUR:.2f}s" path="{motion}"/>'
-             f'<circle cx="-2.5" cy="-2" r="1.5" fill="#241b2e"/>'
-             f'<circle cx="2.5" cy="-2" r="1.5" fill="#241b2e"/></g>')
+             f'<circle cx="-2.6" cy="-9.5" r="1.5" fill="#241b2e"/>'
+             f'<circle cx="2.6" cy="-9.5" r="1.5" fill="#241b2e"/>'
+             f'<path d="M0,-4 L0,1 M0,1 L-2,4 M0,1 L2,4" stroke="#e03131" stroke-width="1.3" fill="none"/>'
+             f'</g>')
     return segs
 
 # painter's order: back (small col+row) first
