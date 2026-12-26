@@ -68,17 +68,15 @@ base_y = 92
 H = int(base_y + (max_col + 7) * TH / 2 + 56)
 origin_x = 30 + 6 * TW / 2
 
-DUR = 150  # full ping-pong loop seconds (75 each way)
-PHASE = 0.225  # start mid-graph on the outward leg
-# ping-pong: eat head-to-tail along serpentine rows, then tail-to-head back
-_forward = []
+DUR = 75  # snake loop seconds
+PHASE = 0.45  # start mid-graph, in the dense cube area
+# true in-grid cycle: serpentine over columns 1..max, return up column 0
+_path = []
 for _row in range(7):
-    _cols = range(max_col + 1) if _row % 2 == 0 else range(max_col, -1, -1)
-    _forward += [(_row, c) for c in _cols if (_row, c) in cells]
-_path = _forward + _forward[-2:0:-1]
-_indices = {}
-for _i, _p in enumerate(_path):
-    _indices.setdefault(_p, []).append(_i)
+    _cols = range(1, max_col + 1) if _row % 2 == 0 else range(max_col, 0, -1)
+    _path += [(_row, c) for c in _cols if (_row, c) in cells]
+_path += [(r, 0) for r in range(6, -1, -1) if (r, 0) in cells]
+_index = {p: i for i, p in enumerate(_path)}
 
 def top_center(row, col):
     # smoothed hover height: average cube height of neighbours, halved
@@ -100,8 +98,11 @@ BODY = len(SNAKE_SHADES)
 def snake_overlay(row, col, x, y):
     """Snake segment cube for this cell, visible while the body passes.
     Drawn in painter order with the contribution cubes, so occlusion is real."""
-    idxs = _indices[(row, col)]
+    idx = _index[(row, col)]
     n = len(_path)
+    # body occupies cells idx..idx+BODY-1 as head passes; in loop time:
+    t_head = (idx / n - PHASE) % 1
+    t_tail = ((idx + BODY) / n - PHASE) % 1
     w = TW * 0.92
     th = w / 2
     ch = th
@@ -109,20 +110,15 @@ def snake_overlay(row, col, x, y):
     top = f"{x},{cy-ch} {x+w/2},{cy-ch+th/2} {x},{cy-ch+th} {x-w/2},{cy-ch+th/2}"
     left = f"{x-w/2},{cy-ch+th/2} {x},{cy-ch+th} {x},{cy+th} {x-w/2},{cy+th/2}"
     right = f"{x+w/2},{cy-ch+th/2} {x},{cy-ch+th} {x},{cy+th} {x+w/2},{cy+th/2}"
-    # opacity windows: one per pass (outward + return)
-    events = []
-    for idx in idxs:
-        events.append(((idx / n - PHASE) % 1, 1))
-        events.append((((idx + BODY) / n - PHASE) % 1, 0))
-    events.sort()
-    init = events[-1][1]
-    kt, vals = [0.0], [str(init)]
-    for when, state in events:
-        kt += [when, min(when + 0.001, 1)]
-        vals += [str(1 - state), str(state)]
-    kt.append(1.0); vals.append(str(init))
+    # opacity window [t_head, t_tail], handling wrap
+    if t_head < t_tail:
+        kt = f"0;{t_head:.4f};{min(t_head+0.002,1):.4f};{t_tail:.4f};{min(t_tail+0.002,1):.4f};1"
+        vals = "0;0;1;1;0;0"
+    else:
+        kt = f"0;{t_tail:.4f};{min(t_tail+0.002,1):.4f};{t_head:.4f};{min(t_head+0.002,1):.4f};1"
+        vals = "1;1;0;0;1;1"
     anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-            f'keyTimes="{";".join(f"{k:.4f}" for k in kt)}" values="{";".join(vals)}"/>')
+            f'keyTimes="{kt}" values="{vals}"/>')
     # shade cycles head->tail while visible
     faces = ""
     for face_i, points in enumerate([left, right, top]):
@@ -130,26 +126,25 @@ def snake_overlay(row, col, x, y):
         colors = ";".join(sh[order] for sh in SNAKE_SHADES)
         faces += (f'<polygon points="{points}" fill="{SNAKE_SHADES[0][order]}">'
                   f'<animate attributeName="fill" dur="{DUR}s" repeatCount="indefinite" '
-                  f'begin="{-((idxs[0] / n - PHASE) % 1) * DUR:.2f}s" keyTimes="0;0.2;0.4;0.6;0.8;1" '
+                  f'begin="{-t_head * DUR:.2f}s" keyTimes="0;0.2;0.4;0.6;0.8;1" '
                   f'values="{colors};{SNAKE_SHADES[-1][order]}"/></polygon>')
-    eyes = ""
-    for idx in idxs:
-        nxt = _path[(idx + 1) % n]
-        dc, dr = nxt[1] - col, nxt[0] - row
-        if dc > 0:
-            cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
-        elif dr > 0:
-            cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
-        else:
-            continue  # facing away: eyes hidden
-        t_head = (idx / n - PHASE) % 1
-        t0 = min(t_head + 0.45 / n, 1)
-        t1 = min(t_head + 1.45 / n, 1)
-        eyes += (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-                 f'keyTimes="0;{t0:.4f};{min(t0+0.001,1):.4f};{t1:.4f};{min(t1+0.001,1):.4f};1" '
-                 f'values="0;0;1;1;0;0"/>'
-                 f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="1.4" fill="#241b2e"/>'
-                 f'<circle cx="{cx+px:.1f}" cy="{cyy+py:.1f}" r="1.4" fill="#241b2e"/></g>')
+    # eyes on the front side face, oriented by movement direction;
+    # visible only while this cell is the head (one cell-time)
+    nxt = _path[(idx + 1) % n]
+    dc, dr = nxt[1] - col, nxt[0] - row
+    if dc > 0:      # moving southeast: right face is front
+        cx, cyy, px, py = x + w / 4, cy + th / 4, w / 8, th / 8
+    elif dr > 0:    # moving southwest: left face is front
+        cx, cyy, px, py = x - w / 4, cy + th / 4, w / 8, -th / 8
+    else:           # moving away (northwest/northeast): face hidden, no eyes
+        cx = None
+    t_eye_start = min(t_head + 0.45 / n, 1)
+    t_eye_end = min(t_head + 1.45 / n, 1)
+    eyes = "" if cx is None else (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
+            f'keyTimes="0;{t_eye_start:.4f};{min(t_eye_start+0.001,1):.4f};{t_eye_end:.4f};{min(t_eye_end+0.001,1):.4f};1" '
+            f'values="0;0;1;1;0;0"/>'
+            f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="1.4" fill="#241b2e"/>'
+            f'<circle cx="{cx+px:.1f}" cy="{cyy+py:.1f}" r="1.4" fill="#241b2e"/></g>')
     return f'<g opacity="0">{anim}{faces}</g>' + eyes
 
 
@@ -166,19 +161,16 @@ def cube(row, col, level, count):
     snake_cube = snake_overlay(row, col, x, y)
     if level == 0:
         return base + snake_cube
-    # eaten on each pass; regrows RESTORE_FRAC of the loop later
-    RESTORE_FRAC = 0.16
-    events, restores = [], []
-    for idx in _indices[(row, col)]:
-        eat = (idx / len(_path) - PHASE) % 1
-        restore = (eat + RESTORE_FRAC) % 1
-        events += [(eat, 0), (restore, 1)]
-        restores.append(restore)
-    events.sort()
-    init = events[-1][1]
+    t = _index[(row, col)] / len(_path)
+    # eaten when head passes; regrows RESTORE_FRAC of a loop later, one by one
+    RESTORE_FRAC = 0.35
+    eat = (t - PHASE) % 1
+    restore = (eat + RESTORE_FRAC) % 1
+    init = 0 if (PHASE - t) % 1 < RESTORE_FRAC else 1
+    events = sorted([(eat, 0), (restore, 1)])
     kt, vals = [0.0], [str(init)]
     for when, state in events:
-        kt += [when, min(when + 0.001, 1)]
+        kt += [when, min(when + 0.002, 1)]
         vals += [str(1 - state), str(state)]
     kt.append(1.0); vals.append(str(init))
     anim = (f'<animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
@@ -197,14 +189,10 @@ def cube(row, col, level, count):
             "right": f"{x+TW/2},{y-hh+TH/2:.1f} {x},{y-hh+TH:.1f} {x},{y+TH} {x+TW/2},{y+TH/2}",
         }
     steps = [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0]
+    r0 = restore
     def rise(face):
-        pairs = [(0.0, points_at(1)[face])]
-        for r0 in sorted(restores):
-            pairs += [(min(r0 + RISE * t, 1), points_at(ease(t))[face]) for t in steps]
-        pairs.append((1.0, points_at(1)[face]))
-        pairs.sort(key=lambda kv: kv[0])
-        kts = [k for k, _ in pairs]
-        vals = [v for _, v in pairs]
+        kts = [0.0] + [min(r0 + RISE * t, 1) for t in steps] + [1.0]
+        vals = [points_at(1)[face]] + [points_at(ease(t))[face] for t in steps] + [points_at(1)[face]]
         return (f'<animate attributeName="points" dur="{DUR}s" repeatCount="indefinite" '
                 f'keyTimes="{";".join(f"{k:.4f}" for k in kts)}" values="{";".join(vals)}"/>')
     return (base + f'<g>{anim}'
