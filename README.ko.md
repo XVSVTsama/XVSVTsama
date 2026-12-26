@@ -1,8 +1,6 @@
 <div align="center">
 
-# XVSVT
-
-*melancholy 🔹 violin 🔹 solo 💎 vol.Ø*
+![XVSVT](assets/aurora.svg)
 
 mihomo 설정과 규칙 세트를 유지하고, Concord 3개 언어 문서를 작성하며, Telegram 플러그인을 만듭니다.
 
@@ -35,5 +33,7 @@ mihomo 설정과 규칙 세트를 유지하고, Concord 3개 언어 문서를 �
 <div align="center">
 
 ![Isometric contributions](assets/contributions.svg)
+
+![Snake eating contributions](assets/snake.svg)
 
 </div>

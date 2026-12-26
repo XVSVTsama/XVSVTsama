@@ -1,8 +1,6 @@
 <div align="center">
 
-# XVSVT
-
-*melancholy 🔹 violin 🔹 solo 💎 vol.Ø*
+![XVSVT](assets/aurora.svg)
 
 mihomo の設定とルールセットを保守し、Concord の三言語ドキュメントを書き、Telegram プラグインを作っています。
 
@@ -35,5 +33,7 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 <div align="center">
 
 ![Isometric contributions](assets/contributions.svg)
+
+![Snake eating contributions](assets/snake.svg)
 
 </div>

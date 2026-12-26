@@ -1,8 +1,6 @@
 <div align="center">
 
-# XVSVT
-
-*melancholy 🔹 violin 🔹 solo 💎 vol.Ø*
+![XVSVT](assets/aurora.svg)
 
 Manutenzione di configurazioni e set di regole mihomo, documentazione trilingue di Concord, plugin per Telegram.
 
@@ -35,5 +33,7 @@ Manutenzione di configurazioni e set di regole mihomo, documentazione trilingue 
 <div align="center">
 
 ![Isometric contributions](assets/contributions.svg)
+
+![Snake eating contributions](assets/snake.svg)
 
 </div>

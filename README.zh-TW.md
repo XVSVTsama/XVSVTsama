@@ -1,8 +1,6 @@
 <div align="center">
 
-# XVSVT
-
-*melancholy 🔹 violin 🔹 solo 💎 vol.Ø*
+![XVSVT](assets/aurora.svg)
 
 維護 mihomo 設定與規則集，撰寫 Concord 三語文件，做 Telegram 外掛。
 
@@ -35,5 +33,7 @@
 <div align="center">
 
 ![Isometric contributions](assets/contributions.svg)
+
+![Snake eating contributions](assets/snake.svg)
 
 </div>

@@ -1,8 +1,6 @@
 <div align="center">
 
-# XVSVT
-
-*melancholy 🔹 violin 🔹 solo 💎 vol.Ø*
+![XVSVT](assets/aurora.svg)
 
 Сопровождаю конфиги и наборы правил mihomo, пишу трёхъязычную документацию Concord, делаю плагины для Telegram.
 
@@ -35,5 +33,7 @@
 <div align="center">
 
 ![Isometric contributions](assets/contributions.svg)
+
+![Snake eating contributions](assets/snake.svg)
 
 </div>

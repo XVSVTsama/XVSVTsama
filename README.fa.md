@@ -1,8 +1,6 @@
 <div align="center">
 
-# XVSVT
-
-*melancholy 🔹 violin 🔹 solo 💎 vol.Ø*
+![XVSVT](assets/aurora.svg)
 
 نگهداری پیکربندی‌ها و مجموعه‌قوانین mihomo، نوشتن مستندات سه‌زبانه Concord و ساخت افزونه‌های تلگرام.
 
@@ -35,5 +33,7 @@
 <div align="center">
 
 ![Isometric contributions](assets/contributions.svg)
+
+![Snake eating contributions](assets/snake.svg)
 
 </div>

@@ -1,8 +1,6 @@
 <div align="center">
 
-# XVSVT
-
-*melancholy 🔹 violin 🔹 solo 💎 vol.Ø*
+![XVSVT](assets/aurora.svg)
 
 Maintenance de configurations et de jeux de règles mihomo, rédaction de la documentation trilingue de Concord, développement de plugins Telegram.
 
@@ -35,5 +33,7 @@ Maintenance de configurations et de jeux de règles mihomo, rédaction de la doc
 <div align="center">
 
 ![Isometric contributions](assets/contributions.svg)
+
+![Snake eating contributions](assets/snake.svg)
 
 </div>
