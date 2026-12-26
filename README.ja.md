@@ -12,7 +12,7 @@ XVSVT です。ソフトウェア工学2年。やるならきちんと、妥協�
 
 <div align="center">
 
-<img src="assets/music-collage-17fc105f.webp" width="100%" alt="Music">
+<img src="assets/music-collage-850ac11d.webp" width="100%" alt="Music">
 
 </div>
 
