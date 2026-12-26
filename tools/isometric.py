@@ -89,6 +89,7 @@ _restores_left = {c: 25 for c in _cuboids}
 _restore_at = {}
 _permanent = set()
 _recent = []
+_cube_events = {}
 _eggs = []  # (cell, laid_step, hatch_step)
 _snakes = [{"path": [_start_cell], "heading": (1, 0), "states": {(_start_cell, (1, 0))},
             "eaten_len": 0, "birth": 0, "last_eat": 0}]
@@ -99,6 +100,7 @@ for _step in range(1, 18000):
     for _c, _when in list(_restore_at.items()):
         if _when <= _step and _c not in [e[0] for e in _eggs if e[1] <= _step < e[2]]:
             _present.add(_c); del _restore_at[_c]
+            _cube_events.setdefault(_c, []).append((_step, 1))
     if len(_permanent) >= len(_cuboids):
         break
     # hatch eggs (max 3 snakes)
@@ -176,6 +178,7 @@ for _step in range(1, 18000):
             _sn["last_eat"] = _step
             _sn["eaten_len"] += 1
             _present.discard(_next)
+            _cube_events.setdefault(_next, []).append((_step, 0))
             if _restores_left[_next] > 0:
                 _restores_left[_next] -= 1
                 _restore_at[_next] = _step + 12
@@ -235,7 +238,7 @@ def snake_overlay(row, col, x, y):
         events.append(((i / n - PHASE) % 1 * 0.72, 1))
         events.append((((i + BODY) / n - PHASE) % 1 * 0.72, 0))
     events.sort()
-    init = events[-1][1]
+    init = 0
     kt, vals = [0.0], [str(init)]
     for when, state in events:
         kt.append(when); vals.append(str(state))
@@ -301,15 +304,14 @@ def cube(row, col, level, count):
     snake_cube = snake_overlay(row, col, x, y) + _layer.get((row, col), "")
     if level == 0:
         return base + snake_cube
-    RESTORE_FRAC = 0.16
     events, restores = [], []
-    for i in _indices[(row, col)][:25]:  # cuboid recovery at most 25 times
-        eat = (i / _total_steps - PHASE) % 1 * 0.72
-        restore = min(eat + 12 / _total_steps * 0.72, 0.72)  # matches simulation restore delay
-        events += [(eat, 0), (restore, 1)]
-        restores.append(restore)
+    for _step_ev, _state in _cube_events.get((row, col), []):
+        _t = _step_ev / _total_steps * 0.72
+        events.append((_t, _state))
+        if _state == 1:
+            restores.append(_t)
     events.sort()
-    init = events[-1][1]
+    init = 1
     kt, vals = [0.0], [str(init)]
     for when, state in events:
         kt.append(when); vals.append(str(state))
