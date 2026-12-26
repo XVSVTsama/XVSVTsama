@@ -12,7 +12,7 @@ Hey, I'm XVSVT — a software engineering sophomore who'd rather build it myself
 
 <div align="center">
 
-<img src="assets/music-collage-c6721a21.png" width="70%" alt="Music">
+<img src="assets/music-collage-3252004f.png" width="70%" alt="Music">
 
 </div>
 
