@@ -32,12 +32,12 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&lang=zh-TW" width="100%" alt="等距貢獻圖">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=zh-TW" width="100%" alt="等距貢獻圖">
 
 
 <img src="assets/lang-towers-7dc833c6.svg" width="100%" alt="語言塔">
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&lang=zh-TW" width="100%" alt="星星歷史圖"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&amp;lang=zh-TW" width="100%" alt="星星歷史圖"></a>
 
 
 </div>

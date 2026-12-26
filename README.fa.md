@@ -32,12 +32,12 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&lang=fa" width="100%" alt="مشارکت‌های ایزومتریک">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=fa" width="100%" alt="مشارکت‌های ایزومتریک">
 
 
 <img src="assets/lang-towers-3d8bec75.svg" width="100%" alt="برج‌های زبان">
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&lang=fa" width="100%" alt="نمودار تاریخچهٔ ستاره‌ها"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&amp;lang=fa" width="100%" alt="نمودار تاریخچهٔ ستاره‌ها"></a>
 
 
 </div>

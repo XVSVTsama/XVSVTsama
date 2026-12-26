@@ -32,12 +32,12 @@ Salut, je suis XVSVT. J'aime que les choses soient bien faites et je préfère l
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&lang=fr" width="100%" alt="Contributions isométriques">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=fr" width="100%" alt="Contributions isométriques">
 
 
 <img src="assets/lang-towers-84709bdd.svg" width="100%" alt="Tours de langages">
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&lang=fr" width="100%" alt="Graphique d'historique des étoiles"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&amp;lang=fr" width="100%" alt="Graphique d'historique des étoiles"></a>
 
 
 </div>
