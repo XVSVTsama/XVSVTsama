@@ -70,13 +70,12 @@ origin_x = 30 + 6 * TW / 2
 
 DUR = 75  # snake loop seconds
 PHASE = 0.45  # start mid-graph, in the dense cube area
+# true in-grid cycle: serpentine over columns 1..max, return up column 0
 _path = []
 for _row in range(7):
-    _cols = range(max_col + 1) if _row % 2 == 0 else range(max_col, -1, -1)
+    _cols = range(1, max_col + 1) if _row % 2 == 0 else range(max_col, 0, -1)
     _path += [(_row, c) for c in _cols if (_row, c) in cells]
-# return lane outside the grid: bottom row back to the start, then up the left
-_path += [(7, c) for c in range(max_col, -2, -1)]
-_path += [(r, -1) for r in range(6, -1, -1)]
+_path += [(r, 0) for r in range(6, -1, -1) if (r, 0) in cells]
 _index = {p: i for i, p in enumerate(_path)}
 
 def top_center(row, col):
@@ -202,15 +201,8 @@ def cube(row, col, level, count):
             f'<polygon points="{top}" fill="{top_c}">{rise("top")}</polygon>'
             f'</g>' + snake_cube)
 
-def virtual_overlay(row, col):
-    x = origin_x + (col - row) * TW / 2
-    y = base_y + (col + row) * TH / 2
-    return snake_overlay(row, col, x, y)
-
-polys = ("".join(virtual_overlay(r, -1) for r in range(7))
-         + "".join(cube(r, c, cells[(r, c)]["level"], cells[(r, c)]["count"])
-                   for r, c in sorted(cells, key=lambda k: (k[0] + k[1], k[1])))
-         + "".join(virtual_overlay(7, c) for c in range(max_col + 1)))
+polys = "".join(cube(r, c, cells[(r, c)]["level"], cells[(r, c)]["count"])
+                for r, c in sorted(cells, key=lambda k: (k[0] + k[1], k[1])))
 
 legend = ""
 for i, level in enumerate(range(5)):
