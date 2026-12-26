@@ -68,7 +68,7 @@ base_y = 92
 H = int(base_y + (max_col + 7) * TH / 2 + 56)
 origin_x = 30 + 6 * TW / 2
 
-DUR = 900  # snakes + angel endgame loop seconds
+DUR = 420  # snakes + angel endgame loop seconds
 PHASE = 0.0
 # real-time greedy decision: each step scores the 3 non-reversing directions
 # by target height + surrounding density, chooses the best; no fixed route
@@ -218,7 +218,7 @@ def snake_overlay(row, col, x, y):
         vals += [str(1 - state), str(state)]
     kt.append(1.0); vals.append(str(init))
     anim = (f'<animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-            f'keyTimes="{";".join(f"{k:.4f}" for k in kt)}" values="{";".join(vals)}"/>')
+            f'keyTimes="{";".join(f"{k:.6f}" for k in kt)}" values="{";".join(vals)}"/>')
     # shade cycles head->tail while visible
     faces = ""
     for face_i, points in enumerate([left, right, top]):
@@ -286,7 +286,7 @@ def cube(row, col, level, count):
         vals += [str(1 - state), str(state)]
     kt.append(1.0); vals.append(str(init))
     anim = (f'<animate calcMode="discrete" attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
-            f'keyTimes="{";".join(f"{k:.4f}" for k in kt)}" values="{";".join(vals)}"/>')
+            f'keyTimes="{";".join(f"{k:.6f}" for k in kt)}" values="{";".join(vals)}"/>')
     # regrow: rise from ground following easeOutBack curve
     # f(t) = 1 + (s+1)(t-1)^3 + s(t-1)^2, s=1.2: fast start, slight overshoot, settle
     RISE = 1.8 / DUR
@@ -310,7 +310,7 @@ def cube(row, col, level, count):
         kts = [k for k, _ in pairs]
         vals = [v for _, v in pairs]
         return (f'<animate attributeName="points" dur="{DUR}s" repeatCount="indefinite" '
-                f'keyTimes="{";".join(f"{k:.4f}" for k in kts)}" values="{";".join(vals)}"/>')
+                f'keyTimes="{";".join(f"{k:.6f}" for k in kts)}" values="{";".join(vals)}"/>')
     return (base + f'<g>{anim}'
             f'<polygon points="{left}" fill="{left_c}">{rise("left")}</polygon>'
             f'<polygon points="{right}" fill="{right_c}">{rise("right")}</polygon>'
