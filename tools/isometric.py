@@ -68,7 +68,7 @@ base_y = 92
 H = int(base_y + (max_col + 7) * TH / 2 + 56)
 origin_x = 30 + 6 * TW / 2
 
-DUR = 28  # snake loop seconds
+DUR = 75  # snake loop seconds
 PHASE = 0.45  # start mid-graph, in the dense cube area
 _path = []
 for _row in range(7):
