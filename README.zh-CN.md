@@ -35,7 +35,7 @@
 <img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=zh-CN" width="100%" alt="等距贡献图">
 
 
-<img src="assets/lang-towers-d1807025.svg" width="100%" alt="语言塔">
+<img src="assets/lang-towers-e60561ce.svg" width="100%" alt="语言塔">
 
 <a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&amp;lang=zh-CN" width="100%" alt="星星历史图"></a>
 

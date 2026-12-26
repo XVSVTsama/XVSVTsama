@@ -35,7 +35,7 @@
 <img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ko" width="100%" alt="등각 기여도">
 
 
-<img src="assets/lang-towers-c79a7ce8.svg" width="100%" alt="언어 타워">
+<img src="assets/lang-towers-be981974.svg" width="100%" alt="언어 타워">
 
 <a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&amp;lang=ko" width="100%" alt="스타 히스토리 차트"></a>
 

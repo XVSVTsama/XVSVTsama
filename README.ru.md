@@ -35,7 +35,7 @@
 <img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&amp;lang=ru" width="100%" alt="Изометрический вклад">
 
 
-<img src="assets/lang-towers-be809fce.svg" width="100%" alt="Языковые башни">
+<img src="assets/lang-towers-8d1fdfab.svg" width="100%" alt="Языковые башни">
 
 <a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&amp;lang=ru" width="100%" alt="График истории звёзд"></a>
 
