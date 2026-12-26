@@ -41,9 +41,11 @@ export default {
       const rise=face=>`<animate attributeName="points" dur="1.2s" begin="${begin}s" fill="freeze" keyTimes="0;0.35;0.7;1" values="${[0,0.35,0.7,1].map(t=>pts(Math.max(ease(t),0.01))[face]).join(";")}"/>`;
       polys+=`<polygon points="${pts(0.01).left}" fill="${lc}">${rise("left")}</polygon>`
             +`<polygon points="${pts(0.01).right}" fill="${rc}">${rise("right")}</polygon>`
+            +`<polygon points="${pts(0.01).left}" fill="url(#gl)">${rise("left")}</polygon>`
+            +`<polygon points="${pts(0.01).right}" fill="url(#gl)">${rise("right")}</polygon>`
             +`<polygon points="${pts(0.01).top}" fill="${tc}">${rise("top")}</polygon>`;
     }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><defs><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">XVSVTsama Contributions</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} contributions in the last year</text>${polys}</svg>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="1" stop-color="#000000" stop-opacity="0.25"/></linearGradient><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">XVSVTsama Contributions</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} contributions in the last year</text>${polys}</svg>`;
     return new Response(svg, {headers: {"Content-Type":"image/svg+xml",
       "Cache-Control":"no-cache, no-store, must-revalidate"}});
   }
