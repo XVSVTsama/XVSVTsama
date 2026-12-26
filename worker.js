@@ -1,11 +1,11 @@
-const SHADES = {0:["#3a3348","#2c2638","#241e30"],1:["#7c3aed","#6d28d9","#5b21b6"],
-2:["#8b5cf6","#7c3aed","#6d28d9"],3:["#a78bfa","#8b5cf6","#7c3aed"],4:["#c4b5fd","#a78bfa","#8b5cf6"]};
+const SHADES = {0:["#4c4464","#3d3654","#322b47"],1:["#9d7bea","#8463d6","#6d4fc2"],
+2:["#b79ced","#9d7bea","#8463d6"],3:["#cdb4f6","#b79ced","#9d7bea"],4:["#e3d4fb","#cdb4f6","#b79ced"]};
 export default {
   async fetch(request) {
     if (new URL(request.url).pathname === "/stars") {
       const repos = "XVSVTsama/XVSVT-Clash-Config,XVSVTsama/Concord-Wiki,XVSVTsama/Concord-Wiki-Demo,XVSVTsama/XVSVT-Clash-Rules,XVSVTsama/XVSVT-Telegram-Plugins,XVSVTsama/XVSVT-Telegram-Private-Relay,XVSVTsama/XVSVTsama,XVSVTsama/-netease-export";
       let svg = await (await fetch(`https://api.star-history.com/svg?repos=${repos}&type=Date&theme=dark`)).text();
-      svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{background:#fff !important;filter:invert(1) hue-rotate(180deg)}}</style></defs>`);
+      svg = svg.replace("background:#0d1117","background:transparent");
       return new Response(svg, {headers: {"Content-Type":"image/svg+xml","Cache-Control":"no-cache, no-store, must-revalidate"}});
     }
     const html = await (await fetch("https://github.com/users/XVSVTsama/contributions",
@@ -40,7 +40,7 @@ export default {
             +`<polygon points="${pts(0.01).right}" fill="${rc}">${rise("right")}</polygon>`
             +`<polygon points="${pts(0.01).top}" fill="${tc}">${rise("top")}</polygon>`;
     }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><rect width="${W}" height="${H}" fill="#171221"/><text x="28" y="36" fill="#8b5cf6" font-size="19" font-weight="700">XVSVTsama Contributions</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} contributions in the last year</text>${polys}</svg>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">XVSVTsama Contributions</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} contributions in the last year</text>${polys}</svg>`;
     return new Response(svg, {headers: {"Content-Type":"image/svg+xml",
       "Cache-Control":"no-cache, no-store, must-revalidate"}});
   }
