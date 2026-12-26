@@ -1,5 +1,5 @@
-const SHADES = {0:["#4c4464","#3d3654","#322b47"],1:["#9d7bea","#8463d6","#6d4fc2"],
-2:["#b79ced","#9d7bea","#8463d6"],3:["#cdb4f6","#b79ced","#9d7bea"],4:["#e3d4fb","#cdb4f6","#b79ced"]};
+const SHADES = {0:["#4c4464","#3d3654","#322b47"],1:["#9d7bea","#6d4fc2","#5b3ea8"],
+2:["#b79ced","#8463d6","#6d4fc2"],3:["#cdb4f6","#9d7bea","#8463d6"],4:["#e3d4fb","#cdb4f6","#9d7bea"]};
 export default {
   async fetch(request) {
     if (new URL(request.url).pathname === "/stars") {
@@ -29,6 +29,7 @@ export default {
     for (const c of list.sort((a,b)=>(a.row+a.col)-(b.row+b.col)||a.col-b.col)) {
       const x=ox+(c.col-c.row)*TW/2, y=baseY+(c.col+c.row)*TH/2;
       polys+=`<polygon points="${x},${y} ${x+TW/2},${y+TH/2} ${x},${y+TH} ${x-TW/2},${y+TH/2}" fill="${SHADES[0][0]}"/>`;
+      if (c.level) polys+=`<ellipse cx="${x+3}" cy="${y+TH-1}" rx="${TW*0.62}" ry="${TH*0.62}" fill="#2a1a4a" opacity="0.28"/>`;
       if (!c.level) continue;
       const h=6+54*Math.sqrt(c.count/maxCount), [tc,lc,rc]=SHADES[c.level];
       const pts=f=>{const hh=2+(h-2)*f;return {
