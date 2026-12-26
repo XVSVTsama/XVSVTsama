@@ -38,7 +38,7 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 
 ![Language towers](assets/lang-towers-08214540.svg)
 
-![Star history](assets/star-history-b1fbd078.svg)
+![Star history](assets/star-history-b7ada3b3.svg)
 
 
 </div>

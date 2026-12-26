@@ -38,7 +38,7 @@ Maintenance de configurations et de jeux de règles mihomo, rédaction de la doc
 
 ![Language towers](assets/lang-towers-08214540.svg)
 
-![Star history](assets/star-history-b1fbd078.svg)
+![Star history](assets/star-history-b7ada3b3.svg)
 
 
 </div>
