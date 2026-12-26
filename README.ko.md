@@ -32,12 +32,12 @@ mihomo 설정과 규칙 세트를 유지하고, Concord 3개 언어 문서를 �
 
 <div align="center">
 
-![Isometric contributions](https://xvsvt-contributions.shjjkkmju.workers.dev/?v=fd09be2b)
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=fd09be2b" width="100%" alt="Isometric contributions">
 
 
-![Language towers](assets/lang-towers-3b42d1e0.svg)
+<img src="assets/lang-towers-3b42d1e0.svg" width="100%" alt="Language towers">
 
-[![Star History Chart](https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=fd09be2b)](https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date)
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=fd09be2b" width="100%" alt="Star History Chart"></a>
 
 
 </div>
