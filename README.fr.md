@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Salut, je suis XVSVT. J'aime que les choses soient bien faites et je préfère les construire moi-même plutôt que de me contenter d'à peu près.
+Salut, je suis XVSVT, en deuxième année de génie logiciel. J'aime que les choses soient bien faites et je préfère construire moi-même plutôt que me contenter d'à peu près. Animés préférés : L'Attaque des Titans et Clannad. En ce moment sur Battlefield 6. Mélomane, j'écoute de tout — albums et singles préférés ci-dessous.
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 

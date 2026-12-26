@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-こんにちは、XVSVT です。物事をきちんとやるのが好きで、「だいたい合っている」で妥協するくらいなら自分で作ります。
+こんにちは、XVSVT です。ソフトウェア工学の2年生。物事をきちんとやるのが好きで、「だいたい合っている」で妥協するくらいなら自分で作ります。好きなアニメは『進撃の巨人』と『CLANNAD』。最近は Battlefield 6 をプレイ中。音楽好きで何でも聴きます。好きなアルバムとシングルは下記。
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 

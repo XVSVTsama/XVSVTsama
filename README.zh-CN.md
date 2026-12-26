@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-你好，我是 XVSVT。喜欢把事情做对，宁愿自己动手，也不将就差不多。
+你好，我是 XVSVT，软件工程大二。喜欢把事情做对，宁愿自己动手，也不将就差不多。最喜欢的动漫是《进击的巨人》与《Clannad》（团子大家族）。最近在玩战地 6。是个音乐迷，喜欢听各种各样的音乐，喜欢的专辑与单曲如下。
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
