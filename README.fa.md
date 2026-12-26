@@ -32,14 +32,14 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=bf53cfd3&amp;lang=fa" width="100%" alt="مشارکت‌های ایزومتریک">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=76f3e1b9&amp;lang=fa" width="100%" alt="مشارکت‌های ایزومتریک">
 
 
 
 
 
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=bf53cfd3&amp;lang=fa" width="100%" alt="نمودار تاریخچهٔ ستاره‌ها"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=76f3e1b9&amp;lang=fa" width="100%" alt="نمودار تاریخچهٔ ستاره‌ها"></a>
 
 
 </div>

@@ -11,7 +11,7 @@ export default {
       const STAR={en:["Star History","GitHub Stars","Date"],"zh-CN":["星星历史","GitHub 星标","日期"],"zh-TW":["星星歷史","GitHub 星標","日期"],ja:["スター履歴","GitHub スター","日付"],ru:["История звёзд","Звёзды GitHub","Дата"],fa:["تاریخچهٔ ستاره‌ها","ستاره‌های GitHub","تاریخ"],ko:["스타 히스토리","GitHub 스타","날짜"],fr:["Historique des étoiles","Étoiles GitHub","Date"],it:["Storia stelle","Stelle GitHub","Data"]};
       const [st,sa,sd]=STAR[slang]||STAR.en;
       svg = svg.replaceAll("Star History",st).replaceAll("GitHub Stars",sa).replaceAll(">Date<",`>${sd}<`);
-      svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{color:#111}text{fill:#111 !important}}path[fill="none"]{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 6s 2s cubic-bezier(.65,0,.35,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}</style></defs>`);
+      svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{color:#111}text{fill:#111 !important}}path[fill="none"]{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 6s 1s cubic-bezier(.65,0,.35,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}</style></defs>`);
       return new Response(svg, {headers: {"Content-Type":"image/svg+xml","Cache-Control":"no-cache, no-store, must-revalidate"}});
     }
     const lang = new URL(request.url).searchParams.get("lang") || "en";
@@ -52,7 +52,7 @@ export default {
         right:`${x+TW/2},${(y-hh+TH/2).toFixed(1)} ${x},${(y-hh+TH).toFixed(1)} ${x},${y+TH} ${x+TW/2},${y+TH/2}`};};
       const sx=h*0.55, sy=h*0.28;
       polys+=`<polygon points="${x-TW/2+sx},${y+TH/2+sy} ${x+sx},${y+TH+sy} ${x+TW/2+sx},${y+TH/2+sy} ${x+TW/2},${y+TH/2} ${x},${y+TH} ${x-TW/2},${y+TH/2}" fill="#1e1038" opacity="0.30"/>`;
-      const begin=(2+c.col*0.03+c.row*0.01).toFixed(2);
+      const begin=(1+c.col*0.03+c.row*0.01).toFixed(2);
       const rise=face=>`<animate attributeName="points" dur="1.2s" begin="${begin}s" fill="freeze" keyTimes="0;0.35;0.7;1" values="${[0,0.35,0.7,1].map(t=>pts(Math.max(ease(t),0.01))[face]).join(";")}"/>`;
       polys+=`<polygon points="${pts(0.01).left}" fill="${lc}" stroke="#3d2878" stroke-width="0.005" stroke-linejoin="round">${rise("left")}</polygon>`
             +`<polygon points="${pts(0.01).right}" fill="${rc}" stroke="#3d2878" stroke-width="0.005" stroke-linejoin="round">${rise("right")}</polygon>`
@@ -81,7 +81,7 @@ export default {
         left:`${cx-tw/2},${y-hh+th/2} ${cx},${y-hh+th} ${cx},${y+th} ${cx-tw/2},${y+th/2}`,
         right:`${cx+tw/2},${y-hh+th/2} ${cx},${y-hh+th} ${cx},${y+th} ${cx+tw/2},${y+th/2}`,
         top:`${cx},${y-hh} ${cx+tw/2},${y-hh+th/2} ${cx},${y-hh+th} ${cx-tw/2},${y-hh+th/2}`};};
-      const begin=(2.2+i*0.12).toFixed(2);
+      const begin=(1.2+i*0.12).toFixed(2);
       const rise=face=>`<animate attributeName="points" dur="1s" begin="${begin}s" fill="freeze" keyTimes="0;0.6;0.85;1" values="${[0.01,1.08,0.97,1].map(f=>pts(f)[face]).join(";")}"/>`;
       towers+=`<polygon points="${pts(0.01).left}" fill="${color}" opacity="0.55">${rise("left")}</polygon>`
         +`<polygon points="${pts(0.01).right}" fill="${color}" opacity="0.8">${rise("right")}</polygon>`
