@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Привет, я XVSVT, второкурсник программной инженерии. Люблю делать всё правильно и предпочитаю собрать сам, чем мириться с «почти готово». Любимое аниме: «Атака титанов» и «Clannad». Сейчас играю в Battlefield 6. Меломан, слушаю всё — любимые альбомы и синглы ниже.
+Я XVSVT, второкурсник программной инженерии. Делать — так правильно, а «почти готово» не для меня, соберу сам. «Атака титанов» и «Clannad» не выходят из головы, вечера сейчас в Battlefield 6. Наушники почти не снимаю, слушаю всё — любимое ниже.
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 

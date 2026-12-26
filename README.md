@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Hi, I'm XVSVT, a sophomore in software engineering. I like things done properly and would rather build it myself than settle for almost right. Favorite anime: Attack on Titan and Clannad. Lately playing Battlefield 6. A music lover listening to everything — favorite albums and singles below.
+Hey, I'm XVSVT — a software engineering sophomore who'd rather build it myself than settle for almost right. Attack on Titan and Clannad live rent-free in my head, Battlefield 6 owns my evenings lately, and music is always on: shoegaze, ambient, whatever hits. Favorites below.
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 

@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-سلام، من XVSVT هستم، دانشجوی سال دوم مهندسی نرم‌افزار. دوست دارم کارها درست انجام شوند و ترجیح می‌دهم خودم بسازم تا به «تقریباً درست» رضایت دهم. انیمه‌های مورد علاقه: حمله به تایتان و Clannad. این روزها Battlefield 6 بازی می‌کنم. عاشق موسیقی‌ام و همه‌چیز گوش می‌دهم — آلبوم‌ها و تک‌آهنگ‌های مورد علاقه در ادامه.
+من XVSVT هستم، دانشجوی سال دوم مهندسی نرم‌افزار. کار یا درست انجام می‌شود یا خودم می‌سازمش؛ به «تقریباً درست» رضایت نمی‌دهم. حمله به تایتان و Clannad از ذهنم نمی‌روند، شب‌ها هم Battlefield 6. هدفون تقریباً همیشه روی گوشم است و همه‌چیز گوش می‌دهم — مورد علاقه‌ها در ادامه.
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
