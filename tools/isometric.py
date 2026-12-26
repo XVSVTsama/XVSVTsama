@@ -126,11 +126,19 @@ def snake_overlay(row, col, x, y):
                   f'<animate attributeName="fill" dur="{DUR}s" repeatCount="indefinite" '
                   f'begin="{-t_head * DUR:.2f}s" keyTimes="0;0.2;0.4;0.6;0.8;1" '
                   f'values="{colors};{SNAKE_SHADES[-1][order]}"/></polygon>')
+    # eyes on the front face, oriented by this cell's movement direction
+    nxt = _path[(idx + 1) % n]
+    ddx = (nxt[1] - col) - (nxt[0] - row)
+    ddy = ((nxt[1] - col) + (nxt[0] - row)) / 2
+    norm = (ddx * ddx + ddy * ddy) ** 0.5 or 1
+    ux, uy = ddx / norm, ddy / norm
+    cx, cyy = x + ux * 3.4, cy - ch / 2 + uy * 3.4
+    px, py = -uy * 2.2, ux * 2.2
     eyes = (f'<g opacity="0"><animate attributeName="opacity" dur="{DUR}s" repeatCount="indefinite" '
             f'keyTimes="0;{t_head:.4f};{min(t_head+0.002,1):.4f};{min(t_head+BODY/n,1):.4f};1" '
             f'values="0;0;1;0;0"/>'
-            f'<circle cx="{x-2.4}" cy="{cy-ch+th/2-1}" r="1.2" fill="#241b2e"/>'
-            f'<circle cx="{x+2.4}" cy="{cy-ch+th/2-1}" r="1.2" fill="#241b2e"/></g>')
+            f'<circle cx="{cx-px:.1f}" cy="{cyy-py:.1f}" r="1.3" fill="#241b2e"/>'
+            f'<circle cx="{cx+px:.1f}" cy="{cyy+py:.1f}" r="1.3" fill="#241b2e"/></g>')
     return f'<g opacity="0">{anim}{faces}</g>' + eyes
 
 
