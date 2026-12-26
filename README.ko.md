@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-안녕하세요, XVSVT입니다. 휴대폰으로 프록시 설정을 만지작거리고, 세 가지 언어로 문서를 쓰고, 저를 위한 작은 텔레그램 플러그인을 만듭니다. 여기 있는 대부분은 제가 필요했는데 마음에 드는 기성품을 찾지 못해 직접 만든 것들입니다.
+안녕하세요, XVSVT입니다. 일을 제대로 하는 걸 좋아하고, '대충 맞는' 것에 만족하느니 직접 만들겠습니다.
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
 [![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)

@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-こんにちは、XVSVT です。スマホでプロキシ設定をいじったり、三言語でドキュメントを書いたり、自分用の Telegram プラグインを作ったりしています。ここにあるものの多くは、自分に必要で、気に入る既製品がなかったから作ったものです。
+こんにちは、XVSVT です。物事をきちんとやるのが好きで、「だいたい合っている」で妥協するくらいなら自分で作ります。
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
 [![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)

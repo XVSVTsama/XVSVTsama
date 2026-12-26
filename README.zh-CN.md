@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-你好，我是 XVSVT。平时在手机上折腾代理配置，用三种语言写文档，也给自己做些 Telegram 小插件。这里的大多数东西，都是我自己需要、又找不到合心意现成的，才动手做的。
+你好，我是 XVSVT。喜欢把事情做对，宁愿自己动手，也不将就差不多。
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
 [![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)

@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Ciao, sono XVSVT. Armeggio con le configurazioni proxy sul telefono, scrivo documentazione in tre lingue e creo piccoli plugin Telegram per me. La maggior parte delle cose qui è nata da qualcosa che mi serviva e che non trovavo fatto come volevo.
+Ciao, sono XVSVT. Mi piace che le cose siano fatte bene e preferisco costruirle da me piuttosto che accontentarmi di quasi giusto.
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
 [![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)

@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Привет, я XVSVT. Копаюсь в прокси-конфигах на телефоне, пишу документацию на трёх языках и делаю для себя небольшие плагины для Telegram. Большинство того, что здесь есть, началось с того, что мне было нужно, а готового по вкусу не нашлось.
+Привет, я XVSVT. Люблю, когда всё сделано как следует, и предпочту сделать сам, чем мириться с «почти правильно».
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
 [![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)

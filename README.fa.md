@@ -2,7 +2,7 @@
 
 ![XVSVT](assets/aurora.svg)
 
-سلام، من XVSVT هستم. روی گوشی‌ام با تنظیمات پروکسی ور می‌روم، به سه زبان مستندات می‌نویسم و برای خودم افزونه‌های کوچک تلگرام می‌سازم. بیشتر چیزهایی که اینجاست از نیازی شروع شد که نمونهٔ آمادهٔ دلخواهم را پیدا نکردم.
+سلام، من XVSVT هستم. دوست دارم کارها درست انجام شود و ترجیح می‌دهم خودم بسازم تا به «تقریباً درست» رضایت دهم.
 
 [![Site](https://img.shields.io/badge/Concord%20Wiki-concord--wiki.sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/)
 [![GitHub followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=informational)](https://github.com/XVSVTsama?tab=followers)
