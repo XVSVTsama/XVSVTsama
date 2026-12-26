@@ -85,6 +85,8 @@ def _score(cell, heading, eaten_at, step):
 _path = [(3, 20)]
 _heading = (0, 1)
 _eaten = {(3, 20): 0}
+_states = {((3, 20), _heading)}
+_breaks = 0
 for _step in range(1, 420):
     # full-graph analysis: score every cell, pick the best target
     _target, _best = None, -1e18
@@ -132,8 +134,19 @@ for _step in range(1, 420):
             if _d != (-_heading[0], -_heading[1]) and (_path[-1][0] + _d[0], _path[-1][1] + _d[1]) in cells:
                 _first = _d
                 break
-    _heading = _first
+    # self-break loops: if next state repeats history, take another direction
     _next = (_path[-1][0] + _first[0], _path[-1][1] + _first[1])
+    if (_next, _first) in _states:  # any historical start point
+        for _d in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
+            if _d == (-_heading[0], -_heading[1]) or _d == _first:
+                continue
+            _alt = (_path[-1][0] + _d[0], _path[-1][1] + _d[1])
+            if _alt in cells and (_alt, _d) not in _states and _alt not in _path[-5:]:
+                _first, _next = _d, _alt
+                _breaks += 1
+                break
+    _heading = _first
+    _states.add((_next, _heading))
     _path.append(_next)
     _eaten[_next] = _step
 _indices = {}
