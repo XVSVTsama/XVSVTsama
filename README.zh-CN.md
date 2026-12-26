@@ -15,11 +15,11 @@
 
 |  |  |
 | --- | --- |
-| [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) | Mihomo (Clash Meta) 自用 YAML 配置与 JS 脚本 |
+| [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) | Mihomo（Clash Meta）自用 YAML 配置与 JS 脚本 |
 | [XVSVT-Clash-Rules](https://github.com/XVSVTsama/XVSVT-Clash-Rules) | 个人维护的 mihomo 规则集：同步上游并自定义增删，自动构建 mrs |
-| [Concord-Wiki](https://github.com/XVSVTsama/Concord-Wiki) | Unofficial documentation for the Concord core (zh/en/ru): configuration reference for inbound, outbound, proxy groups, DNS, rules, MITM, Mesh and API |
+| [Concord-Wiki](https://github.com/XVSVTsama/Concord-Wiki) | Concord 内核非官方文档（中/英/俄）：入站、出站、代理组、DNS、规则、MITM、Mesh 与 API 配置参考 |
 | [XVSVT-Telegram-Plugins](https://github.com/XVSVTsama/XVSVT-Telegram-Plugins) | 自用 · Telegram 客户端插件 · 可复现构建 · 签名发行 |
-| [XVSVT-Telegram-Private-Relay](https://github.com/XVSVTsama/XVSVT-Telegram-Private-Relay) | Lightweight self-hosted Telegram private-message relay with Reply Keyboard contact switching, SQLite routing, offline tests, and source auditing |
+| [XVSVT-Telegram-Private-Relay](https://github.com/XVSVTsama/XVSVT-Telegram-Private-Relay) | 轻量自托管 Telegram 私聊中继：Reply Keyboard 联系人切换、SQLite 路由、离线测试与源码审计 |
 
 ## 常用
 

@@ -15,11 +15,11 @@
 
 |  |  |
 | --- | --- |
-| [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) | Mihomo (Clash Meta) 自用 YAML 配置与 JS 脚本 |
-| [XVSVT-Clash-Rules](https://github.com/XVSVTsama/XVSVT-Clash-Rules) | 个人维护的 mihomo 规则集：同步上游并自定义增删，自动构建 mrs |
-| [Concord-Wiki](https://github.com/XVSVTsama/Concord-Wiki) | Unofficial documentation for the Concord core (zh/en/ru): configuration reference for inbound, outbound, proxy groups, DNS, rules, MITM, Mesh and API |
-| [XVSVT-Telegram-Plugins](https://github.com/XVSVTsama/XVSVT-Telegram-Plugins) | 自用 · Telegram 客户端插件 · 可复现构建 · 签名发行 |
-| [XVSVT-Telegram-Private-Relay](https://github.com/XVSVTsama/XVSVT-Telegram-Private-Relay) | Lightweight self-hosted Telegram private-message relay with Reply Keyboard contact switching, SQLite routing, offline tests, and source auditing |
+| [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) | پیکربندی‌های YAML و اسکریپت‌های JS شخصی Mihomo (Clash Meta) |
+| [XVSVT-Clash-Rules](https://github.com/XVSVTsama/XVSVT-Clash-Rules) | مجموعه‌قوانین mihomo با نگهداری شخصی: همگام‌سازی از بالادست با افزودن و حذف سفارشی، ساخت خودکار mrs |
+| [Concord-Wiki](https://github.com/XVSVTsama/Concord-Wiki) | مستندات غیررسمی هستهٔ Concord (چینی/انگلیسی/روسی): مرجع پیکربندی inbound، outbound، گروه‌های پروکسی، DNS، قوانین، MITM، Mesh و API |
+| [XVSVT-Telegram-Plugins](https://github.com/XVSVTsama/XVSVT-Telegram-Plugins) | استفادهٔ شخصی · افزونه‌های کلاینت تلگرام · ساخت قابل‌تکرار · انتشار امضاشده |
+| [XVSVT-Telegram-Private-Relay](https://github.com/XVSVTsama/XVSVT-Telegram-Private-Relay) | رلهٔ پیام خصوصی تلگرام سبک و خودمیزبان: تعویض مخاطب با Reply Keyboard، مسیریابی SQLite، تست آفلاین و ممیزی کد منبع |
 
 ## فناوری‌ها
 

@@ -15,10 +15,10 @@ Hi, I'm XVSVT. I like things done properly and would rather build it myself than
 
 |  |  |
 | --- | --- |
-| [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) | Mihomo (Clash Meta) 自用 YAML 配置与 JS 脚本 |
-| [XVSVT-Clash-Rules](https://github.com/XVSVTsama/XVSVT-Clash-Rules) | 个人维护的 mihomo 规则集：同步上游并自定义增删，自动构建 mrs |
+| [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) | Mihomo (Clash Meta) personal YAML configs and JS scripts |
+| [XVSVT-Clash-Rules](https://github.com/XVSVTsama/XVSVT-Clash-Rules) | Personally maintained mihomo rule sets: synced from upstream with custom additions and removals, auto-built mrs |
 | [Concord-Wiki](https://github.com/XVSVTsama/Concord-Wiki) | Unofficial documentation for the Concord core (zh/en/ru): configuration reference for inbound, outbound, proxy groups, DNS, rules, MITM, Mesh and API |
-| [XVSVT-Telegram-Plugins](https://github.com/XVSVTsama/XVSVT-Telegram-Plugins) | 自用 · Telegram 客户端插件 · 可复现构建 · 签名发行 |
+| [XVSVT-Telegram-Plugins](https://github.com/XVSVTsama/XVSVT-Telegram-Plugins) | Personal use · Telegram client plugins · reproducible builds · signed releases |
 | [XVSVT-Telegram-Private-Relay](https://github.com/XVSVTsama/XVSVT-Telegram-Private-Relay) | Lightweight self-hosted Telegram private-message relay with Reply Keyboard contact switching, SQLite routing, offline tests, and source auditing |
 
 ## Stack
