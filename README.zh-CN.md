@@ -36,8 +36,8 @@
 
 ![Typing](assets/typing.svg)
 
-![Language towers](assets/lang-towers.svg)
+![Language towers](assets/lang-towers-08214540.svg)
 
-![Star history](assets/star-history.svg)
+![Star history](assets/star-history-cd665910.svg)
 
 </div>

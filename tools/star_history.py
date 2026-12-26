@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate assets/star-history.svg: cumulative stars for XVSVT-Clash-Config."""
-import json, os, pathlib, urllib.request
+import hashlib, json, os, pathlib, re, urllib.request
 from datetime import datetime, timezone
 
 REPO = "XVSVTsama/XVSVT-Clash-Config"; ACCENT = "#8b5cf6"; MUTED = "#9a8fb5"
@@ -61,6 +61,17 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <text x="{W-R}" y="{H-10}" text-anchor="end" fill="{MUTED}" font-size="11">{t1:%Y-%m-%d}</text>
 </svg>
 '''
-path = pathlib.Path(__file__).resolve().parent.parent / "assets" / "star-history.svg"
+root = pathlib.Path(__file__).resolve().parent.parent
+digest = hashlib.sha256(svg.encode()).hexdigest()[:8]
+name = f"star-history-{digest}.svg"
+for old_file in (root / "assets").glob("star-history-*.svg"):
+    if old_file.name != name:
+        old_file.unlink()
+path = root / "assets" / name
 path.write_text(svg, encoding="utf-8")
-print(f"wrote {path}: {len(times)} stars since {t0:%Y-%m-%d}")
+for readme in root.glob("README*.md"):
+    text = readme.read_text(encoding="utf-8")
+    text = re.sub(r"assets/star-history-[A-Za-z0-9-]+\.svg", f"assets/{name}", text)
+    text = text.replace("assets/star-history.svg", f"assets/{name}")
+    readme.write_text(text, encoding="utf-8")
+print(f"wrote {path}")

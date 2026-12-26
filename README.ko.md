@@ -36,8 +36,8 @@ mihomo 설정과 규칙 세트를 유지하고, Concord 3개 언어 문서를 �
 
 ![Typing](assets/typing.svg)
 
-![Language towers](assets/lang-towers.svg)
+![Language towers](assets/lang-towers-08214540.svg)
 
-![Star history](assets/star-history.svg)
+![Star history](assets/star-history-cd665910.svg)
 
 </div>

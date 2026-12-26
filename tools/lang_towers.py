@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate assets/lang-towers.svg: isometric language towers."""
-import json, math, os, pathlib, urllib.request
+import hashlib, json, math, os, pathlib, re, urllib.request
 from xml.sax.saxutils import escape
 
 USER = "XVSVTsama"; ACCENT = "#8b5cf6"; MUTED = "#9a8fb5"
@@ -43,6 +43,17 @@ for i, (name, size) in enumerate(top):
         f'<text x="{cx}" y="{y-h-10}" text-anchor="middle" fill="{ACCENT}" font-size="12" font-weight="700">{size/total*100:.0f}%</text>')
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
        f'font-family="\'Segoe UI\', Ubuntu, sans-serif">' + "".join(parts) + "</svg>\n")
-path = pathlib.Path(__file__).resolve().parent.parent / "assets" / "lang-towers.svg"
+root = pathlib.Path(__file__).resolve().parent.parent
+digest = hashlib.sha256(svg.encode()).hexdigest()[:8]
+name = f"lang-towers-{digest}.svg"
+for old_file in (root / "assets").glob("lang-towers-*.svg"):
+    if old_file.name != name:
+        old_file.unlink()
+path = root / "assets" / name
 path.write_text(svg, encoding="utf-8")
-print(f"wrote {path}: {[(n, round(v/total*100)) for n, v in top]}")
+for readme in root.glob("README*.md"):
+    text = readme.read_text(encoding="utf-8")
+    text = re.sub(r"assets/lang-towers-[A-Za-z0-9-]+\.svg", f"assets/{name}", text)
+    text = text.replace("assets/lang-towers.svg", f"assets/{name}")
+    readme.write_text(text, encoding="utf-8")
+print(f"wrote {path}")
