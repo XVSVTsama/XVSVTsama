@@ -32,12 +32,12 @@
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=05547495&lang=ru" width="100%" alt="Изометрический вклад">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=509703be&lang=ru" width="100%" alt="Изометрический вклад">
 
 
 <img src="assets/lang-towers-be809fce.svg" width="100%" alt="Языковые башни">
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=05547495" width="100%" alt="График истории звёзд"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=509703be&lang=ru" width="100%" alt="График истории звёзд"></a>
 
 
 </div>
