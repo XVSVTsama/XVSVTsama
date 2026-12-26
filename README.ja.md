@@ -32,7 +32,7 @@ mihomo の設定とルールセットを保守し、Concord の三言語ドキ�
 
 <div align="center">
 
-![Isometric contributions](assets/contributions-0e0f8077.svg)
+![Isometric contributions](assets/contributions-c0c7c043.svg)
 
 ![Typing](assets/typing.svg)
 
