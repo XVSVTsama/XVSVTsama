@@ -22,7 +22,7 @@ export default {
     const total = list.reduce((a,c)=>a+c.count,0);
     const maxCount = Math.max(...list.map(c=>c.count),1);
     const maxCol = Math.max(...list.map(c=>c.col));
-    const TW=15, TH=7.5, W=Math.floor((maxCol+7)*TW/2+60), baseY=92;
+    const TW=17, TH=10, W=Math.floor((maxCol+7)*TW/2+60), baseY=92;
     const H=Math.floor(baseY+(maxCol+7)*TH/2+56), ox=30+6*TW/2;
     const ease=t=>{const u=t-1;return 1+2.2*u**3+1.2*u**2;};
     const BASE={1:"#8f6fe0",2:"#b79ced",3:"#d3b8fa",4:"#f5eaff"};
