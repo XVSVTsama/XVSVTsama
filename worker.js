@@ -1,7 +1,13 @@
 const SHADES = {0:["#3a3348","#2c2638","#241e30"],1:["#7c3aed","#6d28d9","#5b21b6"],
 2:["#8b5cf6","#7c3aed","#6d28d9"],3:["#a78bfa","#8b5cf6","#7c3aed"],4:["#c4b5fd","#a78bfa","#8b5cf6"]};
 export default {
-  async fetch() {
+  async fetch(request) {
+    if (new URL(request.url).pathname === "/stars") {
+      const repos = "XVSVTsama/XVSVT-Clash-Config,XVSVTsama/Concord-Wiki,XVSVTsama/Concord-Wiki-Demo,XVSVTsama/XVSVT-Clash-Rules,XVSVTsama/XVSVT-Telegram-Plugins,XVSVTsama/XVSVT-Telegram-Private-Relay,XVSVTsama/XVSVTsama,XVSVTsama/-netease-export";
+      let svg = await (await fetch(`https://api.star-history.com/svg?repos=${repos}&type=Date&theme=dark`)).text();
+      svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{background:#fff !important;filter:invert(1) hue-rotate(180deg)}}</style></defs>`);
+      return new Response(svg, {headers: {"Content-Type":"image/svg+xml","Cache-Control":"no-cache, no-store, must-revalidate"}});
+    }
     const html = await (await fetch("https://github.com/users/XVSVTsama/contributions",
       {headers: {"User-Agent": "Mozilla/5.0"}})).text();
     const cells = new Map();
