@@ -32,13 +32,13 @@ Maintaining mihomo configs and rule sets, writing trilingual Concord documentati
 
 <div align="center">
 
-![Isometric contributions](https://xvsvt-contributions.shjjkkmju.workers.dev/?v=6e62fabf)
+![Isometric contributions](https://xvsvt-contributions.shjjkkmju.workers.dev/?v=ea6344b6)
 
 ![Typing](assets/typing.svg)
 
 ![Language towers](assets/lang-towers-08214540.svg)
 
-[![Star History Chart](https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=6e62fabf)](https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date)
+[![Star History Chart](https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=ea6344b6)](https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date)
 
 
 </div>
