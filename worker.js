@@ -29,7 +29,8 @@ export default {
     for (const c of list.sort((a,b)=>(a.row+a.col)-(b.row+b.col)||a.col-b.col)) {
       const x=ox+(c.col-c.row)*TW/2, y=baseY+(c.col+c.row)*TH/2;
       polys+=`<polygon points="${x},${y} ${x+TW/2},${y+TH/2} ${x},${y+TH} ${x-TW/2},${y+TH/2}" fill="${SHADES[0][0]}"/>`;
-      if (c.level) polys+=`<ellipse cx="${x+3}" cy="${y+TH-1}" rx="${TW*0.62}" ry="${TH*0.62}" fill="#2a1a4a" opacity="0.28"/>`;
+      if (c.level) { const hh=6+54*Math.sqrt(c.count/maxCount), dx=hh*0.35, dy=hh*0.18;
+        polys+=`<polygon points="${x-TW/2+dx},${y+TH/2+dy} ${x+dx},${y+TH+dy} ${x+TW/2+dx},${y+TH/2+dy} ${x+TW/2},${y+TH/2} ${x},${y+TH} ${x-TW/2},${y+TH/2}" fill="#1e1038" opacity="0.35" filter="url(#shadow)"/>`; }
       if (!c.level) continue;
       const h=6+54*Math.sqrt(c.count/maxCount), [tc,lc,rc]=SHADES[c.level];
       const pts=f=>{const hh=2+(h-2)*f;return {
@@ -42,7 +43,7 @@ export default {
             +`<polygon points="${pts(0.01).right}" fill="${rc}">${rise("right")}</polygon>`
             +`<polygon points="${pts(0.01).top}" fill="${tc}">${rise("top")}</polygon>`;
     }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">XVSVTsama Contributions</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} contributions in the last year</text>${polys}</svg>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><defs><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">XVSVTsama Contributions</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} contributions in the last year</text>${polys}</svg>`;
     return new Response(svg, {headers: {"Content-Type":"image/svg+xml",
       "Cache-Control":"no-cache, no-store, must-revalidate"}});
   }
