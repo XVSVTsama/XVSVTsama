@@ -38,7 +38,7 @@
 
 ![Language towers](assets/lang-towers-08214540.svg)
 
-[![Star History Chart](https://api.star-history.com/svg?repos=XVSVTsama/XVSVT-Clash-Config,XVSVTsama/Concord-Wiki,XVSVTsama/Concord-Wiki-Demo,XVSVTsama/XVSVT-Clash-Rules,XVSVTsama/XVSVT-Telegram-Plugins,XVSVTsama/XVSVT-Telegram-Private-Relay,XVSVTsama/XVSVTsama,XVSVTsama/-netease-export&type=Date)](https://star-history.com/#XVSVTsama/XVSVT-Clash-Config,XVSVTsama/Concord-Wiki,XVSVTsama/Concord-Wiki-Demo,XVSVTsama/XVSVT-Clash-Rules,XVSVTsama/XVSVT-Telegram-Plugins,XVSVTsama/XVSVT-Telegram-Private-Relay,XVSVTsama/XVSVTsama,XVSVTsama/-netease-export&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=XVSVTsama/XVSVT-Clash-Config,XVSVTsama/Concord-Wiki,XVSVTsama/Concord-Wiki-Demo,XVSVTsama/XVSVT-Clash-Rules,XVSVTsama/XVSVT-Telegram-Plugins,XVSVTsama/XVSVT-Telegram-Private-Relay,XVSVTsama/XVSVTsama,XVSVTsama/-netease-export&type=Date&theme=dark)](https://star-history.com/#XVSVTsama/XVSVT-Clash-Config,XVSVTsama/Concord-Wiki,XVSVTsama/Concord-Wiki-Demo,XVSVTsama/XVSVT-Clash-Rules,XVSVTsama/XVSVT-Telegram-Plugins,XVSVTsama/XVSVT-Telegram-Private-Relay,XVSVTsama/XVSVTsama,XVSVTsama/-netease-export&Date)
 
 
 </div>
