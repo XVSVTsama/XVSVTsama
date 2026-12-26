@@ -10,6 +10,9 @@ export default {
       svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{color:#111}text{fill:#111 !important}}</style></defs>`);
       return new Response(svg, {headers: {"Content-Type":"image/svg+xml","Cache-Control":"no-cache, no-store, must-revalidate"}});
     }
+    const lang = new URL(request.url).searchParams.get("lang") || "en";
+    const TITLES={en:["XVSVTsama Contributions","contributions in the last year"],"zh-CN":["XVSVTsama 的贡献","过去一年的贡献"],"zh-TW":["XVSVTsama 的貢獻","過去一年的貢獻"],ja:["XVSVTsama のコントリビューション","過去1年のコントリビューション"],ru:["Вклад XVSVTsama","вкладов за последний год"],fa:["مشارکت‌های XVSVTsama","مشارکت در سال گذشته"],ko:["XVSVTsama 기여","지난 1년간의 기여"],fr:["Contributions de XVSVTsama","contributions l'année dernière"],it:["Contributi di XVSVTsama","contributi nell'ultimo anno"]};
+    const [titleText,subText]=TITLES[lang]||TITLES.en;
     const html = await (await fetch("https://github.com/users/XVSVTsama/contributions",
       {headers: {"User-Agent": "Mozilla/5.0"}})).text();
     const cells = new Map();
@@ -52,7 +55,7 @@ export default {
             +`<polygon points="${pts(0.01).top}" fill="${tc}" stroke="#3d2878" stroke-width="0.005" stroke-linejoin="round">${rise("top")}</polygon>`
 ;
     }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/></linearGradient></defs><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">XVSVTsama Contributions</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} contributions in the last year</text>${polys}</svg>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="'Segoe UI',Ubuntu,sans-serif"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/></linearGradient></defs><text x="28" y="36" fill="#9d7bea" font-size="19" font-weight="700">${titleText}</text><text x="28" y="60" fill="#9a8fb5" font-size="13">${total} ${subText}</text>${polys}</svg>`;
     return new Response(svg, {headers: {"Content-Type":"image/svg+xml",
       "Cache-Control":"no-cache, no-store, must-revalidate"}});
   }
