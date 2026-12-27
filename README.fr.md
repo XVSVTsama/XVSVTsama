@@ -14,9 +14,6 @@ Moi c'est XVSVT, deuxième année de génie logiciel. J'aime que les choses soie
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="Albums et singles préférés sur un mur de pochettes incliné">
 
-<p><sub><b>Singles</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
-<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
-
 </div>
 
 ## Projets
@@ -51,4 +48,3 @@ Moi c'est XVSVT, deuxième année de génie logiciel. J'aime que les choses soie
 
 
 </div>
-

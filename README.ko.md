@@ -14,9 +14,6 @@ XVSVT입니다. 소프트웨어공학 2학년. 할 거면 제대로, 대충 맞�
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="기울어진 레코드 월 위의 좋아하는 앨범과 싱글">
 
-<p><sub><b>싱글</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
-<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
-
 </div>
 
 ## 프로젝트
@@ -51,4 +48,3 @@ XVSVT입니다. 소프트웨어공학 2학년. 할 거면 제대로, 대충 맞�
 
 
 </div>
-

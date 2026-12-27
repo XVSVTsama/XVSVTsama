@@ -14,9 +14,6 @@
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="斜向唱片牆：喜歡的專輯與單曲">
 
-<p><sub><b>單曲</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
-<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
-
 </div>
 
 ## 專案
@@ -51,4 +48,3 @@
 
 
 </div>
-

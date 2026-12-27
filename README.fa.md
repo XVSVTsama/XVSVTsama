@@ -14,9 +14,6 @@
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="آلبوم‌ها و تک‌آهنگ‌های محبوب روی دیوار کج">
 
-<p><sub><b>تک‌آهنگ‌ها</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
-<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
-
 </div>
 
 ## پروژه‌ها
@@ -51,4 +48,3 @@
 
 
 </div>
-

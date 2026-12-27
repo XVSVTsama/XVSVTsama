@@ -14,9 +14,6 @@ Hi, I'm XVSVT — a software engineering sophomore. I like things done properly 
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="Favorite albums and singles on a tilted record wall">
 
-<p><sub><b>Singles</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
-<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
-
 </div>
 
 ## Projects
@@ -51,4 +48,3 @@ Hi, I'm XVSVT — a software engineering sophomore. I like things done properly 
 
 
 </div>
-

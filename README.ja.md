@@ -14,9 +14,6 @@ XVSVT です。ソフトウェア工学の2年生。やるならきちんと、�
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="傾いたレコードウォールに並ぶ、お気に入りのアルバムとシングル">
 
-<p><sub><b>シングル</b> · <b>Solar</b> — hélix × THÉOS × METAHESH × Øneheart × bonjr × arael × Open Ocean × Antent<br>
-<b>stay with me</b> — odneme · <b>Blinkmoth (July Mix)</b> — james K</sub></p>
-
 </div>
 
 ## プロジェクト
@@ -51,4 +48,3 @@ XVSVT です。ソフトウェア工学の2年生。やるならきちんと、�
 
 
 </div>
-
