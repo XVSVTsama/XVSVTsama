@@ -2,13 +2,30 @@
 
 ![XVSVT](assets/aurora.svg)
 
-من XVSVT هستم، دانشجوی سال دوم مهندسی نرم‌افزار. دوست دارم کارها درست انجام شوند؛ ترجیح می‌دهم خودم بسازم تا اینکه به «تقریباً درست» راضی شوم. حمله به تایتان و Clannad از ذهنم بیرون نمی‌روند و شب‌ها درگیر Battlefield 6 هستم. عاشق موسیقی‌ام و همه‌چیز گوش می‌دهم — آلبوم‌ها و تک‌آهنگ‌های محبوبم روی دیوار زیر است.
+</div>
+
+من XVSVT هستم، دانشجوی سال دوم مهندسی نرم‌افزار. دوست دارم کارها درست انجام شوند؛ ترجیح می‌دهم خودم بسازم تا اینکه به «تقریباً درست» راضی شوم.
+
+<sub><b>انیمه‌های محبوب</b></sub> — حمله به تایتان · Clannad<br>
+<sub><b>در حال بازی</b></sub> — Battlefield 6
+
+<b>ترانه‌های سال ۲۰۲۶ من</b><br>
+Light — Ryan Leahan<br>
+ADRENOCHROME — Juelz<br>
+Bring Them All / Holy Grime — Wiley/Devlin<br>
+Blinkmoth (July Mix) — james K<br>
+Chasm — Hudson Lee<br>
+idiot — kmoe<br>
+Easy — Present<br>
+imaginarium — marchpane/PAXNKOXD<br>
+stay with me — odneme<br>
+All Night — Lore
+
+<sub>برخی از آلبوم‌ها و تک‌آهنگ‌های محبوبم روی دیوار زیر هستند.</sub>
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Italiano](README.it.md)
-
-</div>
 
 <div align="center">
 

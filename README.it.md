@@ -2,13 +2,30 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Sono XVSVT, secondo anno di ingegneria del software. Le cose o si fanno bene o me le costruisco da solo, niente quasi giusto. L'Attacco dei Giganti e Clannad non mi escono dalla testa, la sera è di Battlefield 6, e la musica è sempre accesa — ascolto di tutto. I miei album e singoli preferiti sono sul muro qui sotto.
+</div>
+
+Sono XVSVT, secondo anno di ingegneria del software. Le cose o si fanno bene o me le costruisco da solo, niente quasi giusto.
+
+<sub><b>ANIME PREFERITI</b></sub> — L'Attacco dei Giganti · Clannad<br>
+<sub><b>GIOCO DEL MOMENTO</b></sub> — Battlefield 6
+
+<b>Le mie canzoni dell'anno 2026</b><br>
+Light — Ryan Leahan<br>
+ADRENOCHROME — Juelz<br>
+Bring Them All / Holy Grime — Wiley/Devlin<br>
+Blinkmoth (July Mix) — james K<br>
+Chasm — Hudson Lee<br>
+idiot — kmoe<br>
+Easy — Present<br>
+imaginarium — marchpane/PAXNKOXD<br>
+stay with me — odneme<br>
+All Night — Lore
+
+<sub>Alcuni dei miei album e singoli preferiti sono sul muro qui sotto.</sub>
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Italiano](README.it.md)
-
-</div>
 
 <div align="center">
 

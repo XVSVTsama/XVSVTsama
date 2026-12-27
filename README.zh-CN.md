@@ -2,13 +2,30 @@
 
 ![XVSVT](assets/aurora.svg)
 
-你好，我是 XVSVT，软件工程大二。喜欢把事情做对，宁愿自己动手，也不将就差不多。《进击的巨人》和《Clannad》（团子大家族）常驻脑海，最近晚上都在战地 6。是个音乐迷，什么都听——喜欢的专辑和单曲都在下面的唱片墙里。
+</div>
+
+你好，我是 XVSVT，软件工程大二。我在意把事情做对，宁愿自己动手，也不将就“差不多”。
+
+<sub><b>最喜欢的动漫</b></sub> — 《进击的巨人》 · 《Clannad》（团子大家族）<br>
+<sub><b>最近在玩</b></sub> — 战地 6
+
+<b>我的 2026 年度歌曲</b><br>
+Light — Ryan Leahan<br>
+ADRENOCHROME — Juelz<br>
+Bring Them All / Holy Grime — Wiley/Devlin<br>
+Blinkmoth (July Mix) — james K<br>
+Chasm — Hudson Lee<br>
+idiot — kmoe<br>
+Easy — Present<br>
+imaginarium — marchpane/PAXNKOXD<br>
+stay with me — odneme<br>
+All Night — Lore
+
+<sub>一些喜欢的专辑和单曲在下面的唱片墙里。</sub>
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Italiano](README.it.md)
-
-</div>
 
 <div align="center">
 

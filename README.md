@@ -2,13 +2,30 @@
 
 ![XVSVT](assets/aurora.svg)
 
-Hi, I'm XVSVT — a software engineering sophomore. I like things done properly and would rather build it myself than settle for almost right. Attack on Titan and Clannad (团子大家族) live rent-free in my head, Battlefield 6 owns my evenings, and music is always on — I listen to all kinds of it. Favorite albums and singles are on the wall below.
+</div>
+
+Hi, I'm XVSVT — a software engineering sophomore. I care about doing things properly, and I'd rather build them myself than settle for almost right.
+
+<sub><b>FAVORITE ANIME</b></sub> — Attack on Titan · Clannad (团子大家族)<br>
+<sub><b>PLAYING</b></sub> — Battlefield 6
+
+<b>MY 2026 SONGS OF THE YEAR</b><br>
+Light — Ryan Leahan<br>
+ADRENOCHROME — Juelz<br>
+Bring Them All / Holy Grime — Wiley/Devlin<br>
+Blinkmoth (July Mix) — james K<br>
+Chasm — Hudson Lee<br>
+idiot — kmoe<br>
+Easy — Present<br>
+imaginarium — marchpane/PAXNKOXD<br>
+stay with me — odneme<br>
+All Night — Lore
+
+<sub>Some of my favorite albums and singles are on the wall below.</sub>
 
 [![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Italiano](README.it.md)
-
-</div>
 
 <div align="center">
 
