@@ -4,11 +4,11 @@
 
 </div>
 
-[![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
-
-<div align="center"><sub><b>ENCRYPTED</b> · 敏感内容请走加密邮箱：<a href="mailto:significant196751546fgg@proton.me">significant196751546fgg@proton.me</a></sub></div>
-
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Italiano](README.it.md)
+<div align="center">
+<a href="https://concord-wiki.sinking.top/"><img alt="Wiki" src="https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square"></a> <a href="https://github.com/XVSVTsama?tab=followers"><img alt="Followers" src="https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6"></a> <a href="https://t.me/XVSVT"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white"></a> <a href="mailto:shjjkkmju@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white"></a><br>
+<sub><b>ENCRYPTED</b> · 敏感内容请走加密邮箱：<a href="mailto:significant196751546fgg@proton.me">significant196751546fgg@proton.me</a></sub><br>
+<sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
+</div>
 
 你好，我是 XVSVT，软件工程大二。我在意把事情做对，宁愿自己动手，也不将就“差不多”。
 
