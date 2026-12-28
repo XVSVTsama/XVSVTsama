@@ -15,6 +15,8 @@ XVSVT입니다. 소프트웨어공학 2학년. 할 거면 제대로, 대충 맞�
 <sub><b>좋아하는 애니메이션</b></sub> — 진격의 거인 · 클라나드(CLANNAD)<br>
 <sub><b>플레이 중</b></sub> — Battlefield 6
 
+<img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
+
 <b>2026년 나의 올해의 노래</b><br>
 Light — Ryan Leahan<br>
 ADRENOCHROME — Juelz<br>

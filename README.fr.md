@@ -15,6 +15,8 @@ Moi c'est XVSVT, deuxième année de génie logiciel. J'aime que les choses soie
 <sub><b>ANIMES PRÉFÉRÉS</b></sub> — L'Attaque des Titans · Clannad<br>
 <sub><b>JEU DU MOMENT</b></sub> — Battlefield 6
 
+<img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
+
 <b>Mes chansons de l'année 2026</b><br>
 Light — Ryan Leahan<br>
 ADRENOCHROME — Juelz<br>

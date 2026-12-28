@@ -15,6 +15,8 @@ XVSVT です。ソフトウェア工学の2年生。やるならきちんと、�
 <sub><b>好きなアニメ</b></sub> — 『進撃の巨人』 · 『CLANNAD』<br>
 <sub><b>プレイ中</b></sub> — Battlefield 6
 
+<img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
+
 <b>2026年、私の年間ベストソング</b><br>
 Light — Ryan Leahan<br>
 ADRENOCHROME — Juelz<br>

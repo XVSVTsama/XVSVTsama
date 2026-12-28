@@ -15,6 +15,8 @@
 <sub><b>انیمه‌های محبوب</b></sub> — حمله به تایتان · Clannad<br>
 <sub><b>در حال بازی</b></sub> — Battlefield 6
 
+<img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
+
 <b>ترانه‌های سال ۲۰۲۶ من</b><br>
 Light — Ryan Leahan<br>
 ADRENOCHROME — Juelz<br>

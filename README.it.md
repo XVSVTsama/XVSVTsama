@@ -15,6 +15,8 @@ Sono XVSVT, secondo anno di ingegneria del software. Le cose o si fanno bene o m
 <sub><b>ANIME PREFERITI</b></sub> — L'Attacco dei Giganti · Clannad<br>
 <sub><b>GIOCO DEL MOMENTO</b></sub> — Battlefield 6
 
+<img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
+
 <b>Le mie canzoni dell'anno 2026</b><br>
 Light — Ryan Leahan<br>
 ADRENOCHROME — Juelz<br>

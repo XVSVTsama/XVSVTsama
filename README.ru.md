@@ -15,6 +15,8 @@
 <sub><b>ЛЮБИМОЕ АНИМЕ</b></sub> — «Атака титанов» · «Clannad»<br>
 <sub><b>ИГРАЮ</b></sub> — Battlefield 6
 
+<img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
+
 <b>Мои песни года — 2026</b><br>
 Light — Ryan Leahan<br>
 ADRENOCHROME — Juelz<br>

@@ -15,6 +15,8 @@
 <sub><b>最喜歡的動漫</b></sub> — 《進擊的巨人》 · 《Clannad》（糰子大家族）<br>
 <sub><b>最近在玩</b></sub> — 戰地 6
 
+<img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
+
 <b>我的 2026 年度歌曲</b><br>
 Light — Ryan Leahan<br>
 ADRENOCHROME — Juelz<br>

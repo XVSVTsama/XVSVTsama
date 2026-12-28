@@ -15,6 +15,8 @@ Hi, I'm XVSVT — a software engineering sophomore. I care about doing things pr
 <sub><b>FAVORITE ANIME</b></sub> — Attack on Titan · Clannad (团子大家族)<br>
 <sub><b>PLAYING</b></sub> — Battlefield 6
 
+<img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
+
 <b>MY 2026 SONGS OF THE YEAR</b><br>
 Light — Ryan Leahan<br>
 ADRENOCHROME — Juelz<br>
