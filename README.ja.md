@@ -4,6 +4,12 @@
 
 </div>
 
+[![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
+
+機密性の高い内容について連絡する場合は、この暗号化メールアドレスをご利用ください：[significant196751546fgg@proton.me](mailto:significant196751546fgg@proton.me)
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Italiano](README.it.md)
+
 XVSVT です。ソフトウェア工学の2年生。やるならきちんと、妥協するくらいなら自分で作る。
 
 <sub><b>好きなアニメ</b></sub> — 『進撃の巨人』 · 『CLANNAD』<br>
@@ -22,12 +28,6 @@ stay with me — odneme<br>
 All Night — Lore
 
 <sub>お気に入りのアルバムとシングルの一部は下のレコードウォールに。</sub>
-
-[![Wiki](https://img.shields.io/badge/Concord_Wiki-sinking.top-8b5cf6?style=flat-square)](https://concord-wiki.sinking.top/) [![Followers](https://img.shields.io/github/followers/XVSVTsama?style=flat-square&label=followers&color=8b5cf6)](https://github.com/XVSVTsama?tab=followers) [![Telegram](https://img.shields.io/badge/Telegram-%40XVSVT-8b5cf6?style=flat-square&logo=telegram&logoColor=white)](https://t.me/XVSVT) [![Email](https://img.shields.io/badge/Email-shjjkkmju-8b5cf6?style=flat-square&logo=gmail&logoColor=white)](mailto:shjjkkmju@gmail.com)
-
-機密性の高い内容について連絡する場合は、この暗号化メールアドレスをご利用ください：[significant196751546fgg@proton.me](mailto:significant196751546fgg@proton.me)
-
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Italiano](README.it.md)
 
 <div align="center">
 
