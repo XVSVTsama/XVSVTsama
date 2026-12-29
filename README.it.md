@@ -31,7 +31,7 @@ All Night — Lore
 
 <div align="center">
 
-<img src="assets/music-wall-6658f146.webp" width="72%" alt="Album e singoli preferiti su un muro di copertine inclinato">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="Album e singoli preferiti su un muro di copertine inclinato">
 
 </div>
 

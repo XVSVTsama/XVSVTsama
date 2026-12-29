@@ -31,7 +31,7 @@ All Night — Lore
 
 <div align="center">
 
-<img src="assets/music-wall-6658f146.webp" width="72%" alt="آلبوم‌ها و تک‌آهنگ‌های محبوب روی دیوار کج">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="آلبوم‌ها و تک‌آهنگ‌های محبوب روی دیوار کج">
 
 </div>
 

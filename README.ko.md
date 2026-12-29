@@ -31,7 +31,7 @@ All Night — Lore
 
 <div align="center">
 
-<img src="assets/music-wall-6658f146.webp" width="72%" alt="기울어진 레코드 월 위의 좋아하는 앨범과 싱글">
+<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="기울어진 레코드 월 위의 좋아하는 앨범과 싱글">
 
 </div>
 
