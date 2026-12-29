@@ -10,10 +10,7 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-Я XVSVT, второкурсник программной инженерии. Люблю, когда всё сделано как следует, и предпочту собрать сам, чем согласиться на «почти готово».
-
-<sub><b>ЛЮБИМОЕ АНИМЕ</b></sub> — «Атака титанов» · «Clannad»<br>
-<sub><b>ИГРАЮ</b></sub> — Battlefield 6
+Я XVSVT, второкурсник программной инженерии. Моё любимое аниме это «Атака титанов» и «Clannad», сейчас играю в Battlefield 6. Ещё люблю исследовать самую разную музыку и звуки.
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 
@@ -29,7 +26,7 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-<sub>Некоторые из моих любимых альбомов и синглов — на стене ниже.</sub>
+Некоторые из моих любимых альбомов и синглов — на стене ниже.
 
 <div align="center">
 

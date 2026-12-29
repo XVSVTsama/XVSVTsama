@@ -10,10 +10,7 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-你好，我是 XVSVT，軟體工程大二。我在意把事情做對，寧願自己動手，也不將就「差不多」。
-
-<sub><b>最喜歡的動漫</b></sub> — 《進擊的巨人》 · 《Clannad》（糰子大家族）<br>
-<sub><b>最近在玩</b></sub> — 戰地 6
+你好，我是 XVSVT，軟體工程大二。最喜歡的動漫是《進擊的巨人》和《Clannad》（糰子大家族），最近在玩戰地 6。我同時也愛好探索各種各樣的音樂聲音。
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 
@@ -29,7 +26,7 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-<sub>一些喜歡的專輯和單曲在下面的唱片牆裡。</sub>
+一些喜歡的專輯和單曲在下面的唱片牆裡。
 
 <div align="center">
 

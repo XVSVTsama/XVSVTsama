@@ -10,10 +10,7 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-Sono XVSVT, secondo anno di ingegneria del software. Le cose o si fanno bene o me le costruisco da solo, niente quasi giusto.
-
-<sub><b>ANIME PREFERITI</b></sub> — L'Attacco dei Giganti · Clannad<br>
-<sub><b>GIOCO DEL MOMENTO</b></sub> — Battlefield 6
+Sono XVSVT, secondo anno di ingegneria del software. I miei anime preferiti sono L'Attacco dei Giganti e Clannad, e al momento gioco a Battlefield 6. Amo anche esplorare ogni tipo di musica e suono.
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 
@@ -29,7 +26,7 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-<sub>Alcuni dei miei album e singoli preferiti sono sul muro qui sotto.</sub>
+Alcuni dei miei album e singoli preferiti sono sul muro qui sotto.
 
 <div align="center">
 

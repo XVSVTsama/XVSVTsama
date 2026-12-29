@@ -10,10 +10,7 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-XVSVT です。ソフトウェア工学の2年生。やるならきちんと、妥協するくらいなら自分で作る。
-
-<sub><b>好きなアニメ</b></sub> — 『進撃の巨人』 · 『CLANNAD』<br>
-<sub><b>プレイ中</b></sub> — Battlefield 6
+XVSVT です。ソフトウェア工学の2年生。好きなアニメは『進撃の巨人』と『CLANNAD』で、今は Battlefield 6 をプレイしています。いろいろな音楽や音を探るのも好きです。
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 
@@ -29,7 +26,7 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-<sub>お気に入りのアルバムとシングルの一部は下のレコードウォールに。</sub>
+お気に入りのアルバムとシングルの一部は下のレコードウォールに。
 
 <div align="center">
 

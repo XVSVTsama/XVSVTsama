@@ -10,10 +10,7 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-Hi, I'm XVSVT — a software engineering sophomore. I care about doing things properly, and I'd rather build them myself than settle for almost right.
-
-<sub><b>FAVORITE ANIME</b></sub> — Attack on Titan · Clannad (团子大家族)<br>
-<sub><b>PLAYING</b></sub> — Battlefield 6
+Hi, I'm XVSVT, a software engineering sophomore. My favorite anime are Attack on Titan and Clannad (团子大家族), and I'm currently playing Battlefield 6. I also love exploring all kinds of music and sound.
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 
@@ -29,7 +26,7 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-<sub>Some of my favorite albums and singles are on the wall below.</sub>
+Some of my favorite albums and singles are on the wall below.
 
 <div align="center">
 
