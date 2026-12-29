@@ -31,7 +31,7 @@ All Night — Lore
 
 <div align="center">
 
-<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="Favorite albums and singles on a tilted record wall">
+<img src="assets/music-wall-e210264f.webp" width="72%" alt="Favorite albums and singles on a tilted record wall">
 
 </div>
 

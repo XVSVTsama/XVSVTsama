@@ -31,7 +31,7 @@ All Night — Lore
 
 <div align="center">
 
-<img src="assets/music-wall-8a05cd37.webp" width="72%" alt="斜向唱片墙：喜欢的专辑与单曲">
+<img src="assets/music-wall-e210264f.webp" width="72%" alt="斜向唱片墙：喜欢的专辑与单曲">
 
 </div>
 
