@@ -31,7 +31,7 @@ All Night — Lore
 
 <div align="center">
 
-<img src="assets/music-wall-e210264f.webp" width="72%" alt="Любимые альбомы и синглы на наклонной стене обложек">
+<img src="assets/music-wall-6658f146.webp" width="72%" alt="Любимые альбомы и синглы на наклонной стене обложек">
 
 </div>
 

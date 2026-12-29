@@ -31,7 +31,7 @@ All Night — Lore
 
 <div align="center">
 
-<img src="assets/music-wall-e210264f.webp" width="72%" alt="傾いたレコードウォールに並ぶ、お気に入りのアルバムとシングル">
+<img src="assets/music-wall-6658f146.webp" width="72%" alt="傾いたレコードウォールに並ぶ、お気に入りのアルバムとシングル">
 
 </div>
 
