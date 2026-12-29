@@ -10,8 +10,10 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-Hi, I'm XVSVT, a software engineering sophomore. My favorite anime are Attack on Titan and Clannad (团子大家族), and I'm currently playing Battlefield 6.<br>
-I also love exploring all kinds of music and sound.
+<div align="center">
+Hi, I'm XVSVT, a software engineering sophomore. My favorite anime are Attack on Titan and Clannad<br>
+(团子大家族), and I'm currently playing Battlefield 6. I also love exploring all kinds of music and sound.
+</div>
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 

@@ -10,8 +10,10 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-XVSVT입니다. 소프트웨어공학 2학년. 좋아하는 애니메이션은 진격의 거인과 클라나드(CLANNAD)이고, 요즘은 Battlefield 6를 플레이하고 있습니다.<br>
-다양한 음악과 소리를 탐험하는 것도 좋아합니다.
+<div align="center">
+XVSVT입니다. 소프트웨어공학 2학년. 좋아하는 애니메이션은 진격의 거인과 클라나드(CLANNAD)이고,<br>
+요즘은 Battlefield 6를 플레이하고 있습니다. 다양한 음악과 소리를 탐험하는 것도 좋아합니다.
+</div>
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 

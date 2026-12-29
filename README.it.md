@@ -10,8 +10,10 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-Sono XVSVT, secondo anno di ingegneria del software. I miei anime preferiti sono L'Attacco dei Giganti e Clannad, e al momento gioco a Battlefield 6.<br>
-Amo anche esplorare ogni tipo di musica e suono.
+<div align="center">
+Sono XVSVT, secondo anno di ingegneria del software. I miei anime preferiti sono L'Attacco dei<br>
+Giganti e Clannad, e al momento gioco a Battlefield 6. Amo anche esplorare ogni tipo di musica e suono.
+</div>
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 
