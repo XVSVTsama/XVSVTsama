@@ -29,8 +29,6 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-برخی از آلبوم‌ها و تک‌آهنگ‌های محبوبم روی دیوار زیر هستند.
-
 <div align="center">
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="آلبوم‌ها و تک‌آهنگ‌های محبوب روی دیوار کج">

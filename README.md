@@ -29,8 +29,6 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-Some of my favorite albums and singles are on the wall below.
-
 <div align="center">
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="Favorite albums and singles on a tilted record wall">

@@ -29,8 +29,6 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-一些喜歡的專輯和單曲在下面的唱片牆裡。
-
 <div align="center">
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="斜向唱片牆：喜歡的專輯與單曲">

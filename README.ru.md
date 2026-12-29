@@ -29,8 +29,6 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-Некоторые из моих любимых альбомов и синглов — на стене ниже.
-
 <div align="center">
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="Любимые альбомы и синглы на наклонной стене обложек">

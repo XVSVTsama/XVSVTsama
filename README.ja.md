@@ -29,8 +29,6 @@ imaginarium — marchpane/PAXNKOXD<br>
 stay with me — odneme<br>
 All Night — Lore
 
-お気に入りのアルバムとシングルの一部は下のレコードウォールに。
-
 <div align="center">
 
 <img src="assets/music-wall-8a05cd37.webp" width="72%" alt="傾いたレコードウォールに並ぶ、お気に入りのアルバムとシングル">
