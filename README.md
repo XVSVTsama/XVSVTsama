@@ -12,7 +12,7 @@
 
 <div align="center">
 Hi, I'm XVSVT, a software engineering sophomore. My favorite anime are Attack on Titan and Clannad<br>
-(团子大家族), and I'm currently playing Battlefield 6. I also love exploring all kinds of music and sound.
+and I'm currently playing Battlefield 6. I also love exploring all kinds of music and sound.
 </div>
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">

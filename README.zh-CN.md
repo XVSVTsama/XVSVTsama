@@ -12,7 +12,7 @@
 
 <div align="center">
 你好，我是 XVSVT，软件工程大二。最喜欢的动漫是《进击的巨人》<br>
-和《Clannad》（团子大家族），最近在玩战地 6。我同时也爱好探索各种各样的音乐声音。
+和《Clannad》，最近在玩战地 6。我同时也爱好探索各种各样的音乐声音。
 </div>
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
