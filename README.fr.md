@@ -1,6 +1,6 @@
 <div align="center">
 
-![XVSVT](assets/aurora.svg)
+![XVSVT](assets/aurora-2b9e8cf1.svg)
 
 </div>
 
