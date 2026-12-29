@@ -56,14 +56,14 @@ All Night — Lore
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=76f3e1b9&amp;lang=ja" width="100%" alt="等角投影コントリビューション">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=bc5ddd67&amp;lang=ja" width="100%" alt="等角投影コントリビューション">
 
 
 
 
 
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=76f3e1b9&amp;lang=ja" width="100%" alt="スター履歴チャート"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=bc5ddd67&amp;lang=ja" width="100%" alt="スター履歴チャート"></a>
 
 
 </div>

@@ -56,14 +56,14 @@ All Night — Lore
 
 <div align="center">
 
-<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=76f3e1b9&amp;lang=ko" width="100%" alt="등각 기여도">
+<img src="https://xvsvt-contributions.shjjkkmju.workers.dev/?v=bc5ddd67&amp;lang=ko" width="100%" alt="등각 기여도">
 
 
 
 
 
 
-<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=76f3e1b9&amp;lang=ko" width="100%" alt="스타 히스토리 차트"></a>
+<a href="https://star-history.com/#XVSVTsama/XVSVT-Clash-Config&Date"><img src="https://xvsvt-contributions.shjjkkmju.workers.dev/stars?v=bc5ddd67&amp;lang=ko" width="100%" alt="스타 히스토리 차트"></a>
 
 
 </div>

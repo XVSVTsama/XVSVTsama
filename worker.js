@@ -1,18 +1,35 @@
 const SHADES = {0:["#4c4464","#3d3654","#322b47"],1:["#7c5cd6","#6547b8","#4e3494"],
 2:["#9d7bea","#8463d6","#6d4fc2"],3:["#c4a6f5","#a985e8","#8f68d8"],4:["#eedcff","#d8bcff","#bd94f5"]};
 export default {
-  async fetch(request) {
+  async fetch(request, env, ctx) {
     if (new URL(request.url).pathname === "/stars") {
+      const cache = caches.default;
+      const cacheKey = new Request(new URL(request.url).origin + "/stars-cache-v2?lang=" + (new URL(request.url).searchParams.get("lang") || "en"));
+      const cached = await cache.match(cacheKey);
+      if (cached) return cached;
       const repos = "XVSVTsama/XVSVT-Clash-Config,XVSVTsama/Concord-Wiki,XVSVTsama/Concord-Wiki-Demo,XVSVTsama/XVSVT-Clash-Rules,XVSVTsama/XVSVT-Telegram-Plugins,XVSVTsama/XVSVT-Telegram-Private-Relay,XVSVTsama/XVSVTsama";
-      let svg = await (await fetch(`https://api.star-history.com/svg?repos=${repos}&type=Date&theme=dark`)).text();
+      let svg = "";
+      for (let attempt = 0; attempt < 2 && !svg.includes("<svg"); attempt++) {
+        try {
+          const upstream = await fetch(`https://api.star-history.com/svg?repos=${repos}&type=Date&theme=dark`,
+            {signal: AbortSignal.timeout(8000)});
+          if (upstream.ok) svg = await upstream.text();
+        } catch {}
+      }
+      if (!svg.includes("<svg"))
+        return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200"></svg>',
+          {headers: {"Content-Type":"image/svg+xml","Cache-Control":"public, max-age=60"}});
       svg = svg.replace("background:#0d1117","background:transparent;color:#fff");
       svg = svg.replaceAll("fill:#0d1117","fill:transparent");
       const slang = new URL(request.url).searchParams.get("lang") || "en";
       const STAR={en:["Star History","GitHub Stars","Date"],"zh-CN":["星星历史","GitHub 星标","日期"],"zh-TW":["星星歷史","GitHub 星標","日期"],ja:["スター履歴","GitHub スター","日付"],ru:["История звёзд","Звёзды GitHub","Дата"],fa:["تاریخچهٔ ستاره‌ها","ستاره‌های GitHub","تاریخ"],ko:["스타 히스토리","GitHub 스타","날짜"],fr:["Historique des étoiles","Étoiles GitHub","Date"],it:["Storia stelle","Stelle GitHub","Data"]};
       const [st,sa,sd]=STAR[slang]||STAR.en;
       svg = svg.replaceAll("Star History",st).replaceAll("GitHub Stars",sa).replaceAll(">Date<",`>${sd}<`);
-      svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{color:#111}text{fill:#111 !important}}path[fill="none"]{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 6s 1s cubic-bezier(.65,0,.35,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}</style></defs>`);
-      return new Response(svg, {headers: {"Content-Type":"image/svg+xml","Cache-Control":"no-cache, no-store, must-revalidate"}});
+      svg = svg.replace("</defs>", `<style>@media (prefers-color-scheme: light){:root{color:#111}text{fill:#111 !important}}path[fill="none"]{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.5s 0s cubic-bezier(.65,0,.35,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}</style></defs>`);
+      const response = new Response(svg, {headers: {"Content-Type":"image/svg+xml",
+        "Cache-Control":"public, max-age=3600, s-maxage=43200, stale-while-revalidate=86400"}});
+      ctx.waitUntil(cache.put(cacheKey, response.clone()));
+      return response;
     }
     const lang = new URL(request.url).searchParams.get("lang") || "en";
     const TITLES={en:["XVSVTsama Contributions","contributions in the last year"],"zh-CN":["XVSVTsama 的贡献","过去一年的贡献"],"zh-TW":["XVSVTsama 的貢獻","過去一年的貢獻"],ja:["XVSVTsama のコントリビューション","過去1年のコントリビューション"],ru:["Вклад XVSVTsama","вкладов за последний год"],fa:["مشارکت‌های XVSVTsama","مشارکت در سال گذشته"],ko:["XVSVTsama 기여","지난 1년간의 기여"],fr:["Contributions de XVSVTsama","contributions l'année dernière"],it:["Contributi di XVSVTsama","contributi nell'ultimo anno"]};
