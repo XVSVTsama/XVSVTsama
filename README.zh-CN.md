@@ -10,7 +10,8 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-你好，我是 XVSVT，软件工程大二。最喜欢的动漫是《进击的巨人》和《Clannad》（团子大家族），最近在玩战地 6。我同时也爱好探索各种各样的音乐声音。
+你好，我是 XVSVT，软件工程大二。最喜欢的动漫是《进击的巨人》和《Clannad》（团子大家族），最近在玩战地 6。<br>
+我同时也爱好探索各种各样的音乐声音。
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 

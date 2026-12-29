@@ -10,7 +10,8 @@
 <sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.fa.md">فارسی</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a></sub>
 </div>
 
-من XVSVT هستم، دانشجوی سال دوم مهندسی نرم‌افزار. انیمه‌های محبوبم حمله به تایتان و Clannad هستند و این روزها Battlefield 6 بازی می‌کنم. همچنین عاشق کشف انواع موسیقی و صدا هستم.
+من XVSVT هستم، دانشجوی سال دوم مهندسی نرم‌افزار. انیمه‌های محبوبم حمله به تایتان و Clannad هستند و این روزها Battlefield 6 بازی می‌کنم.<br>
+همچنین عاشق کشف انواع موسیقی و صدا هستم.
 
 <img align="right" width="42%" src="assets/wing-0f516aa6.svg" alt="">
 
